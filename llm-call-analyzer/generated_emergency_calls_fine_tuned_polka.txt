@@ -1,0 +1,399 @@
+Dane zgłaszającego: Renata Nowak, tel. 517 353 173
+Lokalizacja: ul. Główna 22, 26-600 Bydgoszcz
+Opis: Drzewo obniża drogę, konieczność zejścia z chodnika.
+
+Dane zgłaszającego: Krystian Lewandowski, tel. 597 547 590
+Lokalizacja: ul. Zielona 16, 97-100 Płońsk
+Opis: Dachówki spadają na trawnik, duże straty.
+
+Dane zgłaszającego: Patryk Śmiech, tel. 549 237 622
+Lokalizacja: ul. Piaskowa 4, 43-300 Raszyn
+Opis: Zapach spalin w garażu, prawdopodobnie silnik w samochodzie.
+
+Dane zgłaszającego: Natalia Szymczak, tel. 592 790 756
+Lokalizacja: ul. Główna 12, 26-600 Płońsk
+Opis: Kłęby dymu z lasu, możliwy pożar ściółki.
+
+Dane zgłaszającego: Anna Lewandowska, tel. 583 106 523
+Lokalizacja: ul. Wiśniowa 16, 64-920 Płońsk
+Opis: Kłęby dymu z lasu, podejrzenie spalenia budynku.
+
+Dane zgłaszającego: Ewa Kamińska, tel. 534 239 575
+Lokalizacja: ul. Spacerowa 15, 05-400 Toruń
+Opis: Niepokojące odgłosy z piwnicy,
+
+Dane zgłaszającego: Lucyna Borko, tel. 516 743 685
+Lokalizacja: ul. Kwiatowa 4, 05-400 Piła
+Opis: Niepokojący zapach w budynku mieszkalnym.
+
+Dane zgłaszającego: Katarzyna Czech, tel. 500 575 730
+Lokalizacja: ul. Kwiatowa 16, 05-090 Luboń
+Opis: Zapach spalenizny na zboczach góry, brak ognia.
+
+Dane zgłaszającego: Krzysztof Grzeli, tel. 577 737 593
+Lokalizacja: ul. Kościuszki 50, 62-030 Ostrzeszów
+Opis: Dachówki spadają na asfaltowe drogi, zagrożenie dla ruchu.
+
+Dane zgłaszającego: Patryk Kopeć, tel. 574 811 147
+Lokalizacja: ul. Kwiatowa 15, 87-100 Rzeszów
+Opis: Dachówki spadają na chodnik, zagrożenie dla pieszych.
+
+Dane zgłaszającego: Tomasz Pawlak, tel. 590 793 246
+Lokalizacja: ul. Jana ze Szyma 10, 32-500 Raszyn
+Opis: Motocykl wypadł z drogi, kierowca nieprzytomny.
+
+Dane zgłaszającego: Tomasz Wojciechowski, tel. 576 324 938
+Lokalizacja: ul. Zielona 12, 26-600 Płońsk
+Opis: Niepokojące odgłosy z kotłowni, podejrzenie wycieku.
+
+Dane zgłaszającego: Marcin Dźwigaj, tel. 577 986 145
+Lokalizacja: ul. Pogodna 26, 98-100 Olsztyn
+Opis: Pali się grób w jednej z kamienic, ryzyko przedostania się ognia do piwnicy.
+
+Dane zgłaszającego: Ewelina Lisek, tel. 597 740 498
+Lokalizacja: ul. Słoneczna 26, 09-100 Radom
+Opis: Osoba nieprzytomna w śpiączce, nie można się do niej dostać.
+
+Dane zgłaszającego: Patryk Zieliński, tel. 517 158 899
+Lokalizacja: ul. Kwiatowa 14, 32-500 Raszyn
+Opis: Uwięzione ptaszyń w studni, zagrożenie dla mieszkańców.
+
+Dane zgłaszającego: Barbara Więcek, tel. 594 874 637
+Lokalizacja: ul. Polna 39, 87-100 Włocławek
+Opis: Wypadek motocykla, brak kierunku uderzenia.
+
+Dane zgłaszającego: Krystian Małecki, tel. 571 387 493
+Lokalizacja: ul. Tęczowa 1, 05-090 Płońsk
+Opis: Niepokojące odgłosy z kotłowni, zgłaszający strażaków z płonącymi ślimakami.
+
+Dane zgłaszającego: Jan Kowalski, tel. 509 767 980
+Lokalizacja: ul. Polna 13, 64-920 Siemiaty
+Opis: Silne opady, zalanie części parku.
+
+Dane zgłaszającego: Natalia Łabędź, tel. 521 707 979
+Lokalizacja: ul. Długa 25, 87-100 Toruń
+Opis: Zapach spalin w parterze budynku.
+
+Dane zgłaszającego: Marek Piotrowski, tel. 547 412 455
+Lokalizacja: ul. Słoneczna 29, 62-030 Szczecin
+Opis: Dwie osoby we krwi we własnym mieszkaniu.
+
+Dane zgłaszającego: Tomasz Lewandowski, tel. 554 794 969
+Lokalizacja: ul. Zielona w miejscowości Sokołów Małopolski, 3w miejscu, gdzie rzeka wypływa z lasu na ścieżkę rowerową
+Opis: Pożar w mieszkaniu, palą się włączniki, brak widocznych ognia.
+
+Dane zgłaszającego: Monika Piotrowska, tel. 531 795 318
+Lokalizacja: ul. Polna 14, 34-500 Raszyn
+Opis: Zapach spalenizny w głębi ogrodu, podejrzenie pożar w komisariacie.
+
+Dane zgłaszającego: Tomasz Ochendowski, tel. 574 750 224
+Lokalizacja: ul. Leśna 11, 09-100 Turek
+Opis: Pęknięta linia, strumień dość duży.
+
+Dane zgłaszającego: Marcin Gajewski, tel. 503 949 998
+Lokalizacja: ul. Spacerowa 9, 26-600 Radom
+Opis: Zalana stodoła, mała wysokość zalań.
+
+Dane zgłaszającego: Patryk Zieliński, tel. 519 342 833
+Lokalizacja: ul. Główna 6, 05-400 Płońsk
+Opis: Zderzenie trzech pojazdów, jedna osoba zabita.
+
+Dane zgłaszającego: Anna Nowak, tel. 576 569 820
+Lokalizacja: ul. Bieguna północnego; 82-500 Toruń
+Opis: Pęknięte linie elektryczne, zagrożenie dla dzieci w przedszkolu.
+
+Dane zgłaszającego: Marcin Wawrzyniak, tel. 512 489 442
+Lokalizacja: ul. Polna 17, 64-920 Radom
+Opis: Uderzenie w klamrę, bezpośrednio przed blokiem.
+
+Dane zgłaszającego: Katarzyna Nowak, tel. 585 265 642
+Lokalizacja: ul. Kwiatowa 5, 87-100 Sosnowiec
+Opis: Dym w piwnicy, podejrzenie ognia w obiekcie.
+
+Dane zgłaszającego: Monika Korzeń, tel. 556 083 639
+Lokalizacja: ul. Kolejowa 38, 64-920 Płońsk
+Opis: Ciężarówka uderzyła w słup, kabina przewrócona.
+
+Dane zgłaszającego: Monika Kubis, tel. 580 740 819
+Lokalizacja: ul. Długa 10, 09-100 Gniezno
+Opis: Auto spada na chodnik, ryzyko zderzenia.
+
+Dane zgłaszającego: Krystian Kozłowski, tel. 520 342 161
+Lokalizacja: ul. Główna 21, 32-500 Bielsko-Bia
+
+Dane zgłaszającego: Ewelina Nowak, tel. 527 410 377
+Lokalizacja: ul. Zielona 14, 26-600 Słupsk
+Opis: Zapach spalenizny w lesie między torami a nieopodal remontów sieci wodociągowej.
+
+Dane zgłaszającego: Jolanta Szczepkowska, tel. 594 886 512
+Lokalizacja: ul. Reja w Łodzi, kolizja z szybami
+Opis: Wybuchł samochód, strażacy z płonącego auta wywołali użyciem węża ognioochronnego.
+
+Dane zgłaszającego: Tomasz Wojak, tel. 578 943 636
+Lokalizacja: ul. Kwiatowa 29, 09-100 Radom
+Opis: Niepokojące świetlne sygnały w rurach kanalizacyjnych.
+
+Dane zgłaszającego: Rafał Małecki, tel. 502 892 466
+Lokalizacja: ul. Główna 17, 62-030 Nowe Miasto
+Opis: Motocykl uderzył w latarnię i stanął w płot.
+
+Dane zgłaszającego: Paweł Małecki, tel. 527 561 783
+Lokalizacja: ul. Spacerowa 16, 32-500 Bielsko-Biała
+Opis: Ciężarówka zatrzymała się, sparaliżowany silnik.
+
+Dane zgłaszającego: Marcin Różalski, tel. 554 292 111
+Lokalizacja: ul. Długa 14, 05-400 Bydgoszcz
+Opis: Osoba nieprzytomna w zbiorniku rowerowym.
+
+Dane zgłaszającego: Ewelina Szymańska, tel. 567 855 440
+Lokalizacja: ul. Płocka 42, 05-090 Płońsk
+Opis: Pali się ogródek działkowców, prawdopodobnie wskutek zwarcia w instalacji.
+
+Dane zgłaszającego: Bartosz Wojtas, tel. 539 501 511
+Lokalizacja: ul. Spacerowa 6, 26-600 Płońsk
+Opis: Uwięzione zwierzę w studzience kanalizacyjnej.
+
+Dane zgłaszającego: Katarzyna Małecka, tel. 585 518 129
+Lokalizacja: ul. Główna 6, 87-100 Otwock
+Opis: Drzewo przewróciło się na lokal i ogród jest zalany.
+
+Dane zgłaszającego: Ewelina Piotrowska, tel. 550 433 429
+Lokalizacja: ul. Powstańców Warszawy 8, 30-050 Radom
+Opis: Zapach spalenizny na ogrodzonym terenie wydarzenia rowerowe.
+
+Dane zgłaszającego: Bartosz Szturek, tel. 506 507 120
+Lokalizacja: ul. Spacerowa 12, 26-600 Radom
+Opis: Zderzenie trzech pojazdów, jedna osoba zakleszczona.
+
+Dane zgłaszającego: Krzysztof Piotrowski, tel. 572 811 249
+Lokalizacja: ul. Tęczowa 12, 64-920 Nowe Miasto
+Opis: Zatoczyna rzeka, poważne zagrożenie dla otoczenia.
+
+Dane zgłaszającego: Bartosz Kempski, tel. 578 949 359
+Lokalizacja: ul. Spacerowa 27, 32-500 Otwock
+Opis: Kłęby dymu z lasu, możliwa iskra.
+
+Dane zgłaszającego: Radosław Zieliński, tel. 533 755 470
+Lokalizacja: ul. Słoneczna 23, 62-030 Luboń
+Opis: Wyciek z rury kanalizacyjnej, przenoszone zwapniałe ziarna.
+
+Dane zgłaszającego: Robert Świętek, tel. 554 906 342
+Lokalizacja: ul. Zielona 16, 26-600 Włocławek
+Opis: Kłęby dymu z lasu, możliwy pożar ściółki.
+
+Dane zgłaszającego: Ewelina Nowak, tel. 537 420 930
+Lokalizacja: ul. Polna 26, 96-200 Płońsk
+Opis: Zapach spalenizny w lesie między Płoński a Szrekiem, brak iskry.
+
+Dane zgłaszającego: Bartosz Rzepka, tel. 509 763 542
+Lokalizacja: ul. Leśna 10, 87-100 Świecie
+Opis: Kłęby dymu z lasu, podejrzenie zapalenia się trawy.
+
+Dane zgłaszającego: Joanna Brzezińska, tel. 570 078 954
+Lokalizacja: ul. Polna 19, 05-400 Otwock
+Opis: Ciężarówka wypadła z drogi, osoby zakleszczone w środku.
+
+Dane zgłaszającego: Anna Sobczyk, tel. 544 270 843
+Lokalizacja: ul. Wiśniowa 9, 62-030 Ząbki
+Opis: Osoba nieprzytomna w rozbitym samochodzie.
+
+Dane zgłaszającego: Beata Kwiatkowska, tel. 563 640 153
+Lokalizacja: ul. Północna 32, 70-001 Toruń
+Opis: Zapach spalenizny w lesie między miejscowościami Radziejowo a Sierakowice, bezpośrednio przy drodze.
+
+Dane zgłaszającego: Tomasz Pawłowski, tel. 520 363 716
+Lokalizacja: ul. Wodna 15, 31-100 Olsztyn
+Opis: Pożar w mieszkaniu, płomienie w okolicy kaloryferów.
+
+Dane zgłaszającego: Grzegorz Lewandowski, tel. 503 285 317
+Lokalizacja: ul. Długa 8, 64-920 Choszcze
+Opis: Samochód rozbity, kierowca nie uszkodzony.
+
+Dane zgłaszającego: Andrzej Zaborowski, tel. 543 278 334
+Lokalizacja: ul. Zbożowa 9, 32-500 Ostróda
+Opis: Zderzenie trzech pojazdów, jedna osoba zakleszczona.
+
+Dane zgłaszającego: Krystian Rzepka, tel. 564 890 001
+Lokalizacja: ul. Kolejowa 16, 05-090 Legionowo
+Opis: Ciężarówka przewróciła się na torach w pobliżu stacji PKP.
+
+Dane zgłaszającego: Katarzyna Zalewska, tel. 575 732 712
+Lokalizacja: ul. Kwiatowa 16, 05-090 Bielsko-Biała
+Opis: Dym w piwnicy, podejrzenie zaprószenia w domu.
+
+Dane zgłaszającego: Renata Kacprzyk, tel. 543 250 656
+Lokalizacja: ul. Słoneczna 29, 62-030 Łódź
+Opis: Zalana piwnica po intensywnych opadach.
+
+Dane zgłaszającego: Rafał Drab, tel. 541 491 238
+Lokalizacja: ul. Spacerowa 1, 26-600 Raszyn
+Opis: Niepokojące odgłosy z piwnicy, podejrzenie zawilgocenia.
+
+Dane zgłaszającego: Marta Wojciechowska, tel. 515 152 928
+Lokalizacja: ul. Kościuszki 16, 43-300 Luboń
+Opis: Drzewo straci 2 m w kierunku ulicy Wierzbowej.
+
+Dane zgłaszającego: Lucyna Nowak, tel. 546 666 968
+Lokalizacja: ul. Długa 21, 62-030 Bielsko-Biała
+Opis: Zderzenie trzech pojazdów, jedna osoba zakleszczona.
+
+Dane zgłaszającego: Michał Lewandowski, tel. 583 386 283
+Lokalizacja: ul. Mickiewicza 15, 09-100 Bielsko-Biała
+Opis: Osoba nieprzytomna w przypadku wypadku komunikacyjnego.
+
+Dane zgłaszającego: Rafał Szostak, tel. 566 759 916
+Lokalizacja: ul. Słoneczna 34, 97-100 Bielsko-Biała
+Opis: Silne opady, lód na drodze.
+
+Dane zgłaszającego: Paweł Ochendowski, tel. 505 108 643
+Lokalizacja: ul. Polna 32, 62-030 Piła
+Opis: Pali się altanka na ogrodzie rodziców dzieci z klasy 1.
+
+Dane zgłaszającego: Patryk Barsz, tel. 588 781 740
+Lokalizacja: ul. Spacerowa 13, 33-300 Bielsko-Biała
+Opis: Samochód skutecznie spada z drogi, ryzyko utraty kontaktu z kierowcą.
+
+Dane zgłaszającego: Anna Czech, tel. 541 224 545
+Lokalizacja: ul. Długa 16, 26-600 Radom
+Opis: Zapach spalin w górach, niespokojne środowisko.
+
+Dane zgłaszającego: Marcin Nowak, tel. 546 967 493
+Lokalizacja: ul. Zielona 22, 43-300 Częstochowa
+Opis: Ulatnia się paliwo w piwnicach, mogą występować zawirowania.
+
+Dane zgłaszającego: Joanna Mąka, tel. 596 108 333
+Lokalizacja: ul. Kwiatowa 12, 87-100 Bielsko-Biała
+Opis: Pożar w mieszkaniu, płomienie widoczne w oknach.
+
+Dane zgłaszającego: Krystian Jabłoński, tel. 508 178 822
+Lokalizacja: ul. Zielona 12, 26-600 Olsztyn
+Opis: Zderzenie trzech samochodów, jedna osoba zakleszczona.
+
+Dane zgłaszającego: Natalia Kowalska, tel. 528 725 286
+Lokalizacja: ul. Spacerowa 10, 05-400 Płońsk
+Opis: Zderzenie trzech samochodów, jedna osoba nie zyskała szczęśliwego finału.
+
+Dane zgłaszającego: Paweł Gajda, tel. 512 825 191
+Lokalizacja: ul. Spacerowa 4, 26-600 Szczecin
+Opis: Zderzenie trzech pojazdów, jedna osoba zakleszczona.
+
+Dane zgłaszającego: Krystian Wróblewski, tel. 525 889 414
+Lokalizacja: ul. Kwiatowa 13, 64-920 Raszyn
+Opis: Niepokojące odgłosy z klatki, psie odchody.
+
+Dane zgłaszającego: Jerzy Nowak, tel. 578 333 143
+Lokalizacja: ul. Długa 19, 63-030 Piła
+Opis: Wycieka paliwo z instalacji, ogień w rurach.
+
+Dane zgłaszającego: Ewelina Nowak, tel. 555 711 479
+Lokalizacja: ul. Górnolotna 8, 09-100 Bielsko-Biała
+Opis: Dachówka spada na chodnik, bezpieczeństwo w ruchliwej pobliżu stacji PKP.
+
+Dane zgłaszającego: Jan Kowalski, tel. 549 256 718
+Lokalizacja: ul. Słoneczna 13, 32-500 Toruń
+Opis: Zawrotne ostatnie mniej, niż puste gniazdko w trawie, na wyciągnięcie ręki.
+
+Dane zgłaszającego: Joanna Zielińska, tel. 585 138 415
+Lokalizacja: ul. Spółdzielcza 5, 05-400 Płock
+Opis: Niepokojące odgłosy z komina, dym w górnych korytarzach.
+
+Dane zgłaszającego: Ewa Szymańska, tel. 560 928 638
+Lokalizacja: ul. Kwiatowa 4, 26-600 Bydgoszcz
+Opis: Kłęby dymu z lasu, możliwy pożar ściółki.
+
+Dane zgłaszającego: Bartosz Zieliński, tel. 554 733 584
+Lokalizacja: ul. Wielka 45, 32-500 Rawa Mazowiecka
+Opis: Zapach spalin w parterze budynku, widoczne dym w jednym z pomieszczeń.
+
+Dane zgłaszającego: Marcin Zieliński, tel. 509 488 356
+Lokalizacja: ul. Leśna 5, 05-090 Bielsk Podlaski
+Opis: Pęknięta rura, zalanie całego parteru budynku.
+
+Dane zgłaszającego: Anna Zając, tel. 553 515 557
+Lokalizacja: ul. Kwiatowa 3, 26-600 Płońsk
+Opis: Dachówka spada na chodnik, ryzyko upadku z wysokości 1 m.
+
+Dane zgłaszającego: Marcin Wójcik, tel. 532 522 951
+Lokalizacja: ul. Polna 31, 87-100 Płońsk
+Opis: Ciężarówka oderwała się od drogi, zagrożenie dla ruchu.
+
+Dane zgłaszającego: Anna Nowak, tel. 550 758 956
+Lokalizacja: ul. Główna 26, 26-600 Płock
+Opis: Pali się altanka w ogródku piwnym budynku mieszkalnego.
+
+Dane zgłaszającego: Natalia Grzyb, tel. 598 699 804
+Lokalizacja: ul. Słoneczna 18, 87-100 Szczecin
+Opis: Samochód wypadł z góry, ktoś w niego wsiadł.
+
+Dane zgłaszającego: Joanna Jabłońska, tel. 510 781 558
+Lokalizacja: ul. Długa 21, 64-920 Skarżysko Kamienna
+Opis: Zalana piwnica po intensywnych ulewnych deszczach.
+
+Dane zgłaszającego: Krystian Wydra, tel. 561 205 555
+Lokalizacja: ul. Mickiewicza 5, 43-300 Plese
+Opis: Pęknięty przewód, zalanie całego parkingu.
+
+Dane zgłaszającego: Bartosz Kamiński, tel. 515 313 363
+Lokalizacja: ul. Słoneczna 14, 32-500 Luboń
+Opis: Pożar w mieszkaniu, dzieci w szpitalu.
+
+Dane zgłaszającego: Jan Kowalski, tel. 537 745 418
+Lokalizacja: ul. Główna 26, 62-030 Bielsko-Biała
+Opis: Zderzenie trzech samochodów, jedna osoba zakleszczona.
+
+Dane zgłaszającego: Bartosz Rutkowski, tel. 505 146 767
+Lokalizacja: ul. Polna 15, 32-500 Raszyn
+Opis: Wypadek motocykla, brak ograniczeń prędkości.
+
+Dane zgłaszającego: Barbara Nowak, tel. 544 654 414
+Lokalizacja: ul. Tadeusza 22, 70-001 Szczecin
+Opis: Wypadek rowerzysty, brak kontaktu z poszkodowanym.
+
+Dane zgłaszającego: Bartosz Błoch, tel. 519 616 508
+Lokalizacja: ul. Mickiewicza 34, 70-001 Szczecin
+Opis: Czyarte instalacje elektryczne, ogień w korycie.
+
+Dane zgłaszającego: Bartosz Gajewski, tel. 521 227 740
+Lokalizacja: ul. Tkacka 9, 96-300 Szczecin
+Opis: Motocykl przewrócił się w rowie, kierowca jest nieprzytomny.
+
+Dane zgłaszającego: Rafał Nowak, tel. 572 804 290
+Lokalizacja: ul. Zielona 14, 62-030 Piła
+Opis: Zapach spalin wokół budynku prywatnej stacji paliw.
+
+Dane zgłaszającego: Agnieszka Kamińska, tel. 559 404 076
+Lokalizacja: ul. Gwiaździsta 49, 64-920 Szczecin
+Opis: Kłęby dymu z lasu, możliwy pożar ściółki.
+
+Dane zgłaszającego: Jerzy Korol, tel. 561 476 496
+Lokalizacja: ul. Leśna 11, 05-090 Luboń
+Opis: Pożar pojazdu na trasie w kierunku Poznania.
+
+Dane zgłaszającego: Katarzyna Kozłowska, tel. 574 683 199
+Lokalizacja: ul. Gwiaździsta 39, 43-300 Rzeszów
+Opis: Dym w piwnicy, podejrzenie spalenia.
+
+Dane zgłaszającego: Tomasz Kamiński, tel. 527 968 768
+Lokalizacja: ul. Kościuszki 53, 64-920 Płońsk
+Opis: Drzewo przewróciło się na linię energetyczną.
+
+Dane zgłaszającego: Barbara Nowak, tel. 593 945 281
+Lokalizacja: ul. Polna 3, 05-090 Szczecin
+Opis: Pali się trawnik na osiedlu Zaułek, brak widocznych śladów po pożarze.
+
+Dane zgłaszającego: Katarzyna Zając, tel. 545 111 851
+Lokalizacja: ul. Polna 18, 26-600 Szczecin
+Opis: Wyciekały przez rurę spuszczając wodę z kuchni, możliwe wymywanie.
+
+Dane zgłaszającego: Katarzyna Maksymiuk, tel. 517 137 610
+Lokalizacja: ul. Mickiewicza 13, 26-600 Raszyn
+Opis: Zderzenie trzech samochodów, jedna osoba poszkodowana.
+
+Dane zgłaszającego: Grzegorz Cholewa, tel. 552 770 585
+Lokalizacja: ul. Zielona 3, 05-400 Płońsk
+Opis: Zapach spalenizny w lesie między Lubiewą a Krośniewami, brak ognia.
+
+Dane zgłaszającego: Katarzyna Nowak, tel. 543 621 532
+Lokalizacja: ul. Zielonych 4, 62-030 Szczecin
+Opis: Odkręcane prącie wodociągu, lokalizacja pod rondem.
+
