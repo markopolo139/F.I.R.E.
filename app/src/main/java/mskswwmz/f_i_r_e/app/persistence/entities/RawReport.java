@@ -1,4 +1,4 @@
-package mskswwmz.f_i_r_e.app.persistence;
+package mskswwmz.f_i_r_e.app.persistence.entities;
 
 import jakarta.persistence.*;
 import jakarta.validation.constraints.NotNull;
@@ -6,7 +6,6 @@ import lombok.*;
 import lombok.experimental.FieldDefaults;
 import org.hibernate.annotations.ColumnDefault;
 
-import java.time.Instant;
 import java.time.LocalDateTime;
 import java.util.Objects;
 
@@ -18,6 +17,7 @@ import java.util.Objects;
 @Getter
 public class RawReport {
     @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "id", nullable = false)
     Integer id;
 
