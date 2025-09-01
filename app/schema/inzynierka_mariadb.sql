@@ -7,7 +7,6 @@ CREATE TABLE IF NOT EXISTS raw_report (
 
 CREATE TABLE IF NOT EXISTS processed_report (
     id INT AUTO_INCREMENT PRIMARY KEY,
-    report_time TIMESTAMP NOT NULL,
     casualty_quantity_type ENUM('NO_INFO', 'ZERO', 'ONE', 'TWO_THREE', 'FOUR_SIX', 'SIX_PLUS', 'MASS') NOT NULL,
     raw_report_id INT,
     FOREIGN KEY (raw_report_id) REFERENCES raw_report(id)
