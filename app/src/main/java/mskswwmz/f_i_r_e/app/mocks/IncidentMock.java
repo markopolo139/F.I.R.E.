@@ -1,17 +1,51 @@
 package mskswwmz.f_i_r_e.app.mocks;
 
-import mskswwmz.f_i_r_e.app.persistence.entities.Incident;
-import mskswwmz.f_i_r_e.app.persistence.entities.ProcessedReport;
+import mskswwmz.f_i_r_e.app.persistence.entities.*;
 
+import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.HashSet;
+import java.util.stream.Collectors;
+import java.util.stream.Stream;
 
 public class IncidentMock {
     public static ArrayList<Incident> getMockedIncidents() {
         ArrayList<Incident> incidents = new ArrayList<>();
         ArrayList<ProcessedReport> processedReports = ProcessedReportMock.getMockedProcessedReports();
+        ArrayList<Unit> units = UnitMock.getMockedUnits();
+        ArrayList<Vehicle> vehicles = VehicleMock.getMockedVehicles();
+        ArrayList<Firefighter> firefighters = FirefighterMock.getMockedFirefighters();
 
         Incident incident1 = new Incident(1, false, processedReports.get(0), new HashSet<>());
+        IncidentDeployment incident1Deployment1 = new IncidentDeployment(1,
+                null,
+                units.get(0),
+                LocalDateTime.of(2025, 1, 1, 17, 45),
+                new HashSet<>());
+        IncidentDeploymentVehicle incident1Deployment1Vehicle1 = new IncidentDeploymentVehicle(1,
+                null,
+                vehicles.get(0),
+                LocalDateTime.of(2025, 1, 1, 17, 49),
+                LocalDateTime.of(2025, 1, 1, 17, 52),
+                Stream.of(0, 2, 4, 5, 7, 8).map(firefighters::get).collect(Collectors.toSet()));
+        incident1Deployment1.addDeployedVehicle(incident1Deployment1Vehicle1);
+        incident1.addDeployment(incident1Deployment1);
+
+        IncidentDeployment incident1Deployment2 = new IncidentDeployment(2,
+                null,
+                units.get(1),
+                LocalDateTime.of(2025, 1, 1, 17, 45),
+                new HashSet<>());
+        IncidentDeploymentVehicle incident1Deployment2Vehicle1 = new IncidentDeploymentVehicle(2,
+                null,
+                vehicles.get(4),
+                LocalDateTime.of(2025, 1, 1, 17, 48),
+                LocalDateTime.of(2025, 1, 1, 18, 2),
+                Stream.of(10, 11, 12, 14, 15).map(firefighters::get).collect(Collectors.toSet()));
+        incident1Deployment2.addDeployedVehicle(incident1Deployment2Vehicle1);
+        incident1.addDeployment(incident1Deployment2);
+
+
         Incident incident2 = new Incident(2, false, processedReports.get(1), new HashSet<>());
         Incident incident3 = new Incident(3, false, processedReports.get(2), new HashSet<>());
         Incident incident4 = new Incident(4, false, processedReports.get(3), new HashSet<>());

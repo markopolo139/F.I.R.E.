@@ -26,6 +26,12 @@ public class FirefighterMock {
 
              mockedFirefighters.add(new Firefighter(i, null, trainingsCopy));
          }
+         /*
+         0 - 9 Ceradz
+         10 - 19 Duszniki
+         20 - 29 Bytyn
+         30 - 39 Podrzewie
+          */
 
          return mockedFirefighters;
      }
