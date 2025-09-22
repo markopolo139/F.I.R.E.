@@ -12,7 +12,7 @@ public class RawReportMock {
         RawReport rawReport1 = new RawReport(1, LocalDateTime.of(2025, 1, 1, 17, 45), "Lipowa 60, Grzebienisko", "Wypadek, samochód osobowy uderzył w traktor, 1 poszkodowany");
         RawReport rawReport2 = new RawReport(2, LocalDateTime.of(2025, 1, 5, 16, 59), "Topolowa 1A, Grzebienisko", "Pożar gałęzi");
         RawReport rawReport3 = new RawReport(3, LocalDateTime.of(2025, 2, 10, 6, 17), "Wierzeja", "Dachowanie auta osobowego");
-        RawReport rawReport4 = new RawReport(4, LocalDateTime.of(2025, 5, 5, 12, 31), "Country Park, Gaj Wielki", "Pożar warsztatu");
+        RawReport rawReport4 = new RawReport(4, LocalDateTime.of(2025, 5, 5, 12, 30), "Country Park, Gaj Wielki", "Pożar warsztatu");
         RawReport rawReport5 = new RawReport(5, LocalDateTime.of(2025, 6, 26, 22, 2), "Polna, Duszniki", "Pożar stogu");
         RawReport rawReport6 = new RawReport(6, LocalDateTime.of(2024, 1, 2, 16, 27), "Ceradz Dolny, ul. Powstancow Wielkopolskich", "Zalana posesja i skrzynka elektryczna");
         RawReport rawReport7 = new RawReport(7, LocalDateTime.of(2024, 1, 16, 16, 1), "os Przy Stawie 3, Ceradz Dolny", "Pożar sadzy");

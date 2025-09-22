@@ -92,6 +92,84 @@ public class IncidentMock {
 
 
         Incident incident4 = new Incident(4, false, processedReports.get(3), new HashSet<>());
+        IncidentDeployment incident4Deployment1 = new IncidentDeployment(6,
+                null,
+                units.get(0),
+                LocalDateTime.of(2025, 5, 5, 12, 30),
+                new HashSet<>());
+        IncidentDeploymentVehicle incident4Deployment1Vehicle1 = new IncidentDeploymentVehicle(6,
+                null,
+                vehicles.get(0),
+                LocalDateTime.of(2025, 5, 5, 12, 34),
+                LocalDateTime.of(2025, 5, 5, 15, 29),
+                Stream.of(0, 2, 4, 5, 7, 9).map(firefighters::get).collect(Collectors.toSet()));
+        IncidentDeploymentVehicle incident4Deployment1Vehicle2 = new IncidentDeploymentVehicle(7,
+                null,
+                vehicles.get(1),
+                LocalDateTime.of(2025, 5, 5, 12, 36),
+                LocalDateTime.of(2025, 5, 5, 15, 29),
+                Stream.of(1, 3, 6, 8).map(firefighters::get).collect(Collectors.toSet()));
+        incident4Deployment1.addDeployedVehicle(incident4Deployment1Vehicle1);
+        incident4Deployment1.addDeployedVehicle(incident4Deployment1Vehicle2);
+        incident4.addDeployment(incident4Deployment1);
+
+        IncidentDeployment incident4Deployment2 = new IncidentDeployment(7,
+                null,
+                units.get(1),
+                LocalDateTime.of(2025, 5, 5, 12, 30),
+                new HashSet<>());
+        IncidentDeploymentVehicle incident4Deployment2Vehicle1 = new IncidentDeploymentVehicle(8,
+                null,
+                vehicles.get(2),
+                LocalDateTime.of(2025, 5, 5, 12, 33),
+                LocalDateTime.of(2025, 5, 5, 15, 35),
+                Stream.of(10, 12, 14, 15, 17).map(firefighters::get).collect(Collectors.toSet()));
+        IncidentDeploymentVehicle incident4Deployment2Vehicle2 = new IncidentDeploymentVehicle(9,
+                null,
+                vehicles.get(3),
+                LocalDateTime.of(2025, 5, 5, 12, 35),
+                LocalDateTime.of(2025, 5, 5, 15, 35),
+                Stream.of(11, 13, 16, 18, 19).map(firefighters::get).collect(Collectors.toSet()));
+        incident4Deployment2.addDeployedVehicle(incident4Deployment2Vehicle1);
+        incident4Deployment2.addDeployedVehicle(incident4Deployment2Vehicle2);
+        incident4.addDeployment(incident4Deployment2);
+
+        IncidentDeployment incident4Deployment3 = new IncidentDeployment(8,
+                null,
+                units.get(3),
+                LocalDateTime.of(2025, 5, 5, 12, 31),
+                new HashSet<>());
+        IncidentDeploymentVehicle incident4Deployment3Vehicle1 = new IncidentDeploymentVehicle(10,
+                null,
+                vehicles.get(7),
+                LocalDateTime.of(2025, 5, 5, 12, 36),
+                LocalDateTime.of(2025, 5, 5, 15, 33),
+                Stream.of(30, 31, 32, 33, 36).map(firefighters::get).collect(Collectors.toSet()));
+        incident4Deployment3.addDeployedVehicle(incident4Deployment3Vehicle1);
+        incident4.addDeployment(incident4Deployment3);
+
+        IncidentDeployment incident4Deployment4 = new IncidentDeployment(9,
+                null,
+                units.get(2),
+                LocalDateTime.of(2025, 5, 5, 12, 45),
+                new HashSet<>());
+        IncidentDeploymentVehicle incident4Deployment4Vehicle1 = new IncidentDeploymentVehicle(11,
+                null,
+                vehicles.get(5),
+                LocalDateTime.of(2025, 5, 5, 12, 47),
+                LocalDateTime.of(2025, 5, 5, 15, 31),
+                Stream.of(21, 22, 24, 25, 28, 29).map(firefighters::get).collect(Collectors.toSet()));
+        IncidentDeploymentVehicle incident4Deployment4Vehicle2 = new IncidentDeploymentVehicle(12,
+                null,
+                vehicles.get(6),
+                LocalDateTime.of(2025, 5, 5, 12, 53),
+                LocalDateTime.of(2025, 5, 5, 15, 31),
+                Stream.of(23, 26, 27).map(firefighters::get).collect(Collectors.toSet()));
+        incident4Deployment4.addDeployedVehicle(incident4Deployment4Vehicle1);
+        incident4Deployment4.addDeployedVehicle(incident4Deployment4Vehicle2);
+        incident4.addDeployment(incident4Deployment4);
+
+
         Incident incident5 = new Incident(5, false, processedReports.get(4), new HashSet<>());
         Incident incident6 = new Incident(6, false, processedReports.get(5), new HashSet<>());
         Incident incident7 = new Incident(7, false, processedReports.get(6), new HashSet<>());
