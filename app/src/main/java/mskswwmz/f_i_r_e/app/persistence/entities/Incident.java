@@ -7,7 +7,6 @@ import lombok.experimental.FieldDefaults;
 import org.hibernate.annotations.OnDelete;
 import org.hibernate.annotations.OnDeleteAction;
 
-import java.util.List;
 import java.util.Objects;
 import java.util.Set;
 
@@ -35,12 +34,12 @@ public class Incident {
     @OneToMany(mappedBy = "incident")
     Set<IncidentDeployment> deployments;
 
-    public void addDeployedVehicle(IncidentDeployment d) {
+    public void addDeployment(IncidentDeployment d) {
         deployments.add(d);
         d.setIncident(this);
     }
 
-    public void removeDeployedVehicle(IncidentDeployment d) {
+    public void removeDeployment(IncidentDeployment d) {
         deployments.remove(d);
         d.setIncident(null);
     }

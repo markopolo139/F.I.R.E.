@@ -58,12 +58,12 @@ public class Unit {
         v.setUnit(null);
     }
 
-    public void addVehicle(IncidentDeployment i) {
+    public void addIncidentDeployment(IncidentDeployment i) {
         incidentHistory.add(i);
         i.setUnit(this);
     }
 
-    public void removeVehicle(IncidentDeployment i) {
+    public void removeIncidentDeployment(IncidentDeployment i) {
         incidentHistory.remove(i);
         i.setUnit(null);
     }
