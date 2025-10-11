@@ -3,7 +3,7 @@
 # --- Path Configuration ---
 # Assuming the script is run from the 'app' directory
 PYTHON_DIR="./python"
-PYTHON_SCRIPT="useAiModel.py"
+PYTHON_SCRIPT="LlmClassificationServer.py"
 GRADLE_WRAPPER="./gradlew" # Use the standard gradlew wrapper
 
 # Cleanup function - essential for safely stopping the Python process

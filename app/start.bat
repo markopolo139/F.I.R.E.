@@ -2,7 +2,7 @@
 REM --- Path Configuration ---
 REM Assuming the script is run from the 'app' directory
 SET PYTHON_DIR=python
-SET PYTHON_SCRIPT=useAiModel.py
+SET PYTHON_SCRIPT=LlmClassificationServer.py
 SET GRADLE_WRAPPER=.\gradlew.bat
 
 echo.
