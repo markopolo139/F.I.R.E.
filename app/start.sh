@@ -24,10 +24,10 @@ trap cleanup EXIT
 # 1. Start the LLM Python Service in the background
 # ----------------------------------------------------
 echo "--- 1. Starting LLM Python Service ---"
-nohup python "$PYTHON_DIR/$PYTHON_SCRIPT" > "$PYTHON_DIR/python.log" 2>&1 &
+nohup python "$PYTHON_DIR/$PYTHON_SCRIPT" > /dev/null 2>&1 &
 
 PYTHON_PID=$!
-echo "Python service started in the background (PID: $PYTHON_PID). Logs are in: $PYTHON_DIR/python.log"
+echo "Python service started in the background (PID: $PYTHON_PID)"
 
 
 # ----------------------------------------------------
