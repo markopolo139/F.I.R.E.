@@ -7,7 +7,7 @@ from typing import Dict, Any
 
 # --- Configuration ---
 MODEL_NAME = "eryk-mazus/polka-1.1b"
-ADAPTER_PATH = "../model/checkpoint-1395"
+ADAPTER_PATH = "model/checkpoint-1395"
 DEVICE = "cuda" if torch.cuda.is_available() else "cpu"
 
 # --- Global variables ---
