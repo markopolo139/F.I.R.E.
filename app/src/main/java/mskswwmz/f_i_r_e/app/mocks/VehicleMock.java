@@ -1,14 +1,17 @@
 package mskswwmz.f_i_r_e.app.mocks;
 
+import lombok.experimental.UtilityClass;
+import lombok.val;
 import mskswwmz.f_i_r_e.app.persistence.entities.Vehicle;
 import mskswwmz.f_i_r_e.businness.value.VehicleOffroadCapability;
 import mskswwmz.f_i_r_e.businness.value.VehicleType;
 
 import java.util.ArrayList;
 
+@UtilityClass
 public class VehicleMock {
-    public static ArrayList<Vehicle> getMockedVehicles() {
-        ArrayList<Vehicle> mockedVehicles = new ArrayList<>();
+    public ArrayList<Vehicle> getMockedVehicles() {
+        val mockedVehicles = new ArrayList<Vehicle>();
 
         mockedVehicles.add(new Vehicle(1, null, VehicleType.GLBA, VehicleOffroadCapability.URBAN));      // ceradz
         mockedVehicles.add(new Vehicle(2, null, VehicleType.GCBA, VehicleOffroadCapability.CROSSROAD));  // ceradz
