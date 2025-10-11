@@ -36,7 +36,7 @@ public class TestController {
         val processedReport = processedReportRepository.save(new ProcessedReport(null, CasualtyQuantity.FOUR_SIX, rawReport, Set.of(IncidentType.FLOOD, IncidentType.HAZMAT)));
         val incident = incidentRepository.save(new Incident(null, false, processedReport, null));
         val unit = unitRepository.save(new Unit(null, "Unit", "HERE", null, null, null));
-        val firefighter = firefighterRepository.save(new Firefighter(null, unit, Set.of(TrainingTypes.COMMAND, TrainingTypes.HAZMAT)));
+        val firefighter = firefighterRepository.save(new Firefighter(null, unit, Set.of(TrainingTypes.KDR, TrainingTypes.KPP)));
         val vehicle = vehicleRepository.save(new Vehicle(null, unit, VehicleType.GBA, VehicleOffroadCapability.OFFROAD));
         val incidentDeployment = incidentDeploymentRepository.save(new IncidentDeployment(null, incident, unit, LocalDateTime.now(), null));
         incidentDeploymentVehicleRepository.save(new IncidentDeploymentVehicle(null, incidentDeployment, vehicle, null, null, Set.of(firefighter)));
