@@ -19,7 +19,7 @@ import java.util.List;
 @Service
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 public class LlmClassificationService {
-    static String PYTHON_API_URL = "http://127.0.0.1:5000/classify_reports";
+    static String PYTHON_API_URL = "http://127.0.0.1:5000/classify_description";
 
     RestTemplate restTemplate;
 

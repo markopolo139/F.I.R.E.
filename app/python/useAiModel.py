@@ -95,10 +95,10 @@ def parse_result_line(result_text: str) -> Dict[str, Any]:
     }
 
 
-@app.route('/classify_reports', methods=['POST'])
-def classify_reports():
+@app.route('/classify_description', methods=['POST'])
+def classify_description():
     """
-    Flask endpoint to classify a list of reports.
+    Flask endpoint to classify a list of description.
     """
     data = request.get_json()
     if not data or 'entries' not in data or not isinstance(data['entries'], list):
