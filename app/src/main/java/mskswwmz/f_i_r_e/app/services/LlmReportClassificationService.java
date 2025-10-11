@@ -15,23 +15,22 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Service;
 import org.springframework.web.client.RestTemplate;
 
-import java.util.Collections;
 import java.util.List;
 
 @Service
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
-public class LlmDescriptionClassificationService {
+public class LlmReportClassificationService {
     static String PYTHON_API_URL = "http://127.0.0.1:5000/classify_description";
 
     RestTemplate restTemplate;
 
     @Autowired
-    public LlmDescriptionClassificationService(RestTemplate restTemplate) {
+    public LlmReportClassificationService(RestTemplate restTemplate) {
         this.restTemplate = restTemplate;
     }
 
     @SneakyThrows
-    public ClassificationResult classifyReport(String description) {
+    public ClassificationResult classifyDescription(String description) {
         ClassificationRequest requestPayload = new ClassificationRequest(List.of(description));
 
         HttpHeaders headers = new HttpHeaders();
