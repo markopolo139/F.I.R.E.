@@ -4,8 +4,11 @@ from transformers import AutoModelForCausalLM, AutoTokenizer
 from flask import Flask, request, jsonify
 import re
 from typing import Dict, Any
+import os
 
 # --- Configuration ---
+os.environ["PYTORCH_CUDA_ALLOC_CONF"] = "expandable_segments:True"
+
 MODEL_NAME = "eryk-mazus/polka-1.1b"
 ADAPTER_PATH = "model/checkpoint-1395"
 DEVICE = "cuda" if torch.cuda.is_available() else "cpu"
@@ -25,7 +28,7 @@ def load_model_and_tokenizer():
     global model, tokenizer
     try:
         print(f"Loading base model '{MODEL_NAME}' and adapter '{ADAPTER_PATH}'...")
-        model = AutoModelForCausalLM.from_pretrained(ADAPTER_PATH).to("cuda")
+        model = AutoModelForCausalLM.from_pretrained(ADAPTER_PATH, device_map="auto").to("cuda")
         tokenizer = AutoTokenizer.from_pretrained(MODEL_NAME)
         tokenizer.pad_token = tokenizer.eos_token
 
