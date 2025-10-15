@@ -6,6 +6,9 @@ import lombok.AccessLevel;
 import lombok.SneakyThrows;
 import lombok.experimental.FieldDefaults;
 import mskswwmz.f_i_r_e.app.entities.ClassificationResult;
+import mskswwmz.f_i_r_e.businness.value.CasualtyQuantity;
+import mskswwmz.f_i_r_e.businness.value.IncidentType;
+import mskswwmz.f_i_r_e.infrastructure.exceptions.InvalidResponseTypesException;
 import mskswwmz.f_i_r_e.infrastructure.exceptions.LlmApiUnavailableException;
 import mskswwmz.f_i_r_e.app.services.LlmReportClassificationService;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -49,11 +52,16 @@ public class LlmReportClassificationServiceImpl implements LlmReportClassificati
 
             if (responses != null && responses.length > 0) {
                 ClassificationResponse firstResponse = responses[0];
-                return new ClassificationResult(firstResponse.injuries(), firstResponse.eventTypes());
+                return new ClassificationResult(
+                        CasualtyQuantity.fromString(firstResponse.injuries()),
+                        firstResponse.eventTypes().stream().map(IncidentType::fromString).toList()
+                );
             } else {
                 throw new LlmApiUnavailableException();
             }
 
+        } catch (IllegalArgumentException ex) {
+            throw new InvalidResponseTypesException();
         } catch (Exception e) {
             throw new LlmApiUnavailableException();
         }

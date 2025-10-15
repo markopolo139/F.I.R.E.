@@ -1,11 +1,36 @@
 package mskswwmz.f_i_r_e.businness.value;
 
+import lombok.AccessLevel;
+import lombok.experimental.FieldDefaults;
+
+@FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 public enum CasualtyQuantity {
-    NO_INFO,
-    ZERO,
-    ONE,
-    TWO_THREE,
-    FOUR_SIX,
-    SIX_PLUS,
-    MASS,
+    NO_INFO("brak danych"),
+    ZERO("0"),
+    ONE("1"),
+    TWO_THREE("2-3"),
+    FOUR_SIX("4-6"),
+    SIX_PLUS("6+"),
+    MASS("bardzo dużo/katastrofa"),
+    ;
+
+    String castString;
+
+    CasualtyQuantity(String castString) {
+        this.castString = castString;
+    }
+
+    public static CasualtyQuantity fromString(String castString) {
+        for (CasualtyQuantity casualtyQuantity : CasualtyQuantity.values()) {
+            if (casualtyQuantity.castString.equalsIgnoreCase(castString) || casualtyQuantity.toString().equalsIgnoreCase(castString)) {
+                return casualtyQuantity;
+            }
+        }
+        throw new IllegalArgumentException("Unknown casualty quantity: " + castString);
+    }
+
+    @Override
+    public String toString() {
+        return name().replace("_", " ");
+    }
 }
