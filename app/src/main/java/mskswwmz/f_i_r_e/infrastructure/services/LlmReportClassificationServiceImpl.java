@@ -6,7 +6,7 @@ import lombok.AccessLevel;
 import lombok.SneakyThrows;
 import lombok.experimental.FieldDefaults;
 import mskswwmz.f_i_r_e.app.entities.ClassificationResult;
-import mskswwmz.f_i_r_e.app.exceptions.LlmApiUnavailableException;
+import mskswwmz.f_i_r_e.infrastructure.exceptions.LlmApiUnavailableException;
 import mskswwmz.f_i_r_e.app.services.LlmReportClassificationService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpEntity;
