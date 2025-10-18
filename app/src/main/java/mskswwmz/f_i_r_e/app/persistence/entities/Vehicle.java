@@ -4,12 +4,11 @@ import jakarta.persistence.*;
 import jakarta.validation.constraints.NotNull;
 import lombok.*;
 import lombok.experimental.FieldDefaults;
+import mskswwmz.f_i_r_e.app.persistence.entities.base.BaseEntity;
 import mskswwmz.f_i_r_e.businness.value.VehicleOffroadCapability;
 import mskswwmz.f_i_r_e.businness.value.VehicleType;
 import org.hibernate.annotations.OnDelete;
 import org.hibernate.annotations.OnDeleteAction;
-
-import java.util.Objects;
 
 @Entity
 @Table(name = "vehicle")
@@ -17,11 +16,13 @@ import java.util.Objects;
 @AllArgsConstructor
 @NoArgsConstructor(access = AccessLevel.PROTECTED)
 @Getter
-public class Vehicle {
-    @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
-    @Column(name = "id", nullable = false)
-    Integer id;
+public class Vehicle extends BaseEntity {
+    public Vehicle(Integer id, Unit unit, VehicleType type, VehicleOffroadCapability offroadCapability) {
+        super(id);
+        this.unit = unit;
+        this.type = type;
+        this.offroadCapability = offroadCapability;
+    }
 
     @ManyToOne(fetch = FetchType.LAZY)
     @OnDelete(action = OnDeleteAction.CASCADE)
@@ -38,16 +39,4 @@ public class Vehicle {
     @Column(name = "offroad_capability", nullable = false)
     @Enumerated(EnumType.STRING)
     VehicleOffroadCapability offroadCapability;
-
-    @Override
-    public boolean equals(Object o) {
-        if (o == null || getClass() != o.getClass()) return false;
-        Vehicle vehicle = (Vehicle) o;
-        return Objects.equals(getId(), vehicle.getId());
-    }
-
-    @Override
-    public int hashCode() {
-        return Objects.hashCode(getId());
-    }
 }

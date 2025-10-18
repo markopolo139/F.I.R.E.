@@ -1,0 +1,62 @@
+package mskswwmz.f_i_r_e.app.services;
+
+import lombok.AccessLevel;
+import lombok.experimental.FieldDefaults;
+import mskswwmz.f_i_r_e.app.persistence.entities.IncidentDeployment;
+import mskswwmz.f_i_r_e.app.persistence.entities.Unit;
+import mskswwmz.f_i_r_e.app.persistence.entities.Vehicle;
+import mskswwmz.f_i_r_e.app.persistence.repositories.IncidentDeploymentRepository;
+import mskswwmz.f_i_r_e.app.persistence.repositories.UnitRepository;
+import mskswwmz.f_i_r_e.app.services.base.BaseService;
+import mskswwmz.f_i_r_e.businness.value.VehicleType;
+import mskswwmz.f_i_r_e.app.persistence.repositories.VehicleRepository;
+import mskswwmz.f_i_r_e.businness.value.utils.TimeUtils;
+import org.springframework.stereotype.Service;
+
+import java.time.Duration;
+import java.time.LocalTime;
+import java.util.List;
+
+@Service
+@FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
+public class UnitService extends BaseService<Unit, UnitRepository> {
+    VehicleRepository vehicleRepository;
+    IncidentDeploymentRepository incidentDeploymentRepository;
+
+    public UnitService(
+        UnitRepository unitRepository,
+        VehicleRepository vehicleRepository,
+        IncidentDeploymentRepository incidentDeploymentRepository
+    ) {
+        super(unitRepository);
+        this.vehicleRepository = vehicleRepository;
+        this.incidentDeploymentRepository = incidentDeploymentRepository;
+    }
+
+    public List<VehicleType> getAvailableVehicleTypes(Integer unitId) {
+        return vehicleRepository.findByUnitId(unitId).stream()
+            .map(Vehicle::getType)
+            .distinct()
+            .toList();
+    }
+
+    public Double calculateEstimatedDispatchTime(Integer unitId, int hoursWindow) {
+        if (hoursWindow < 0 || hoursWindow > 12) throw new IllegalArgumentException("Hours window must be >0 and <12");
+
+        final LocalTime now = LocalTime.now();
+        final LocalTime from = now.minusHours(hoursWindow);
+        final LocalTime to = now.plusHours(hoursWindow);
+
+        List<IncidentDeployment> deployments = incidentDeploymentRepository.findByUnitId(unitId);
+
+        return deployments.stream()
+            .filter(id -> TimeUtils.isBetween(id.getAlertTime().toLocalTime(), from, to))
+            .flatMap(id -> id.getDeployedVehicles().stream()
+            .filter(idv -> idv.getDepartureTime() != null)
+            .map(idv -> Duration.between(id.getAlertTime(), idv.getDepartureTime()).toSeconds()))
+            .mapToLong(Long::longValue)
+            .average()
+            .orElse(0);
+    }
+
+}

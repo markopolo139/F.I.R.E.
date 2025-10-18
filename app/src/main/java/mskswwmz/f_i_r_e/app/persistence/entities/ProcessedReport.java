@@ -4,10 +4,10 @@ import jakarta.persistence.*;
 import jakarta.validation.constraints.NotNull;
 import lombok.*;
 import lombok.experimental.FieldDefaults;
+import mskswwmz.f_i_r_e.app.persistence.entities.base.BaseEntity;
 import mskswwmz.f_i_r_e.businness.value.CasualtyQuantity;
 import mskswwmz.f_i_r_e.businness.value.IncidentType;
 
-import java.util.Objects;
 import java.util.Set;
 
 @Entity
@@ -16,11 +16,13 @@ import java.util.Set;
 @AllArgsConstructor
 @NoArgsConstructor(access = AccessLevel.PROTECTED)
 @Getter
-public class ProcessedReport {
-    @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
-    @Column(name = "id", nullable = false)
-    Integer id;
+public class ProcessedReport extends BaseEntity {
+    public ProcessedReport(Integer id, CasualtyQuantity casualtyQuantityType, RawReport rawReport, Set<IncidentType> incidentTypes) {
+        super(id);
+        this.casualtyQuantityType = casualtyQuantityType;
+        this.rawReport = rawReport;
+        this.incidentTypes = incidentTypes;
+    }
 
     @NotNull
     @Column(name = "casualty_quantity_type", nullable = false)
@@ -36,16 +38,4 @@ public class ProcessedReport {
     @Column(name = "incident_type", nullable = false)
     @Enumerated(EnumType.STRING)
     Set<IncidentType> incidentTypes;
-
-    @Override
-    public boolean equals(Object o) {
-        if (o == null || getClass() != o.getClass()) return false;
-        ProcessedReport that = (ProcessedReport) o;
-        return Objects.equals(getId(), that.getId());
-    }
-
-    @Override
-    public int hashCode() {
-        return Objects.hashCode(getId());
-    }
 }

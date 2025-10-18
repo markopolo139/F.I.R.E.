@@ -1,0 +1,32 @@
+package mskswwmz.f_i_r_e.app.services.base;
+
+import lombok.AllArgsConstructor;
+import mskswwmz.f_i_r_e.app.persistence.entities.base.BaseEntity;
+import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.transaction.annotation.Transactional;
+
+@AllArgsConstructor
+public abstract class BaseService<TEntity extends BaseEntity, TRepository extends JpaRepository<TEntity, Integer>> {
+    protected final TRepository repository;
+
+    @Transactional
+    public TEntity create(TEntity entity) {
+        if (entity.getId() != null && repository.existsById(entity.getId())) {
+            throw new IllegalArgumentException("Entity already exists with id: " + entity.getId());
+        }
+        TEntity savedEntity = repository.save(entity);
+        onAfterCreate(savedEntity);
+        return savedEntity;
+    }
+
+    @Transactional
+    public void delete(Integer id) {
+        if (!repository.existsById(id)) return;
+
+        repository.deleteById(id);
+        onAfterDelete(id);
+    }
+
+    protected void onAfterCreate(TEntity entity) {}
+    protected void onAfterDelete(Integer id) {}
+}
