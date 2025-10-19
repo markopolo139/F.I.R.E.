@@ -16,6 +16,8 @@ import org.springframework.stereotype.Service;
 import java.time.Duration;
 import java.time.LocalTime;
 import java.util.List;
+import java.util.Map;
+import java.util.stream.Collectors;
 
 @Service
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
@@ -33,11 +35,9 @@ public class UnitService extends BaseService<Unit, UnitRepository> {
         this.incidentDeploymentRepository = incidentDeploymentRepository;
     }
 
-    public List<VehicleType> getAvailableVehicleTypes(Integer unitId) {
+    public Map<Integer, VehicleType> getAvailableVehicles(Integer unitId) {
         return vehicleRepository.findByUnitId(unitId).stream()
-            .map(Vehicle::getType)
-            .distinct()
-            .toList();
+                .collect(Collectors.toMap(Vehicle::getId, Vehicle::getType));
     }
 
     public Double calculateEstimatedDispatchTime(Integer unitId, int hoursWindow) {
