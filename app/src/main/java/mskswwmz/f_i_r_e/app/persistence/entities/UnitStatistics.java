@@ -51,13 +51,13 @@ public class UnitStatistics extends BaseEntity {
     }
 
     public UnitStatisticsDispatchEstimation getOrCreateDispatchEstimation(TimeSlot timeSlot) {
-        return this.dispatchEstimations.stream()
+        return dispatchEstimations.stream()
                 .filter(de -> de.getTimeSlot() == timeSlot)
                 .findFirst()
                 .orElseGet(() -> {
                     UnitStatisticsDispatchEstimation newDispatchEstimation = new UnitStatisticsDispatchEstimation();
                     newDispatchEstimation.setTimeSlot(timeSlot);
-                    this.addDispatchEstimation(newDispatchEstimation);
+                    addDispatchEstimation(newDispatchEstimation);
                     return newDispatchEstimation;
                 });
     }

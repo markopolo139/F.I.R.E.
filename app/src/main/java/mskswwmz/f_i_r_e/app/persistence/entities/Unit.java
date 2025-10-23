@@ -45,11 +45,11 @@ public class Unit extends BaseEntity {
 
     public void setStatistics(UnitStatistics unitStatistics) {
         // Detaching both sides
-        if (this.statistics != null) {
-            this.statistics.setUnit(null);
+        if (statistics != null) {
+            statistics.setUnit(null);
         }
 
-        this.statistics = unitStatistics;
+        statistics = unitStatistics;
 
         if (unitStatistics != null && unitStatistics.getUnit() != this) {
             unitStatistics.setUnit(this);
@@ -58,10 +58,10 @@ public class Unit extends BaseEntity {
 
     @NotNull
     public UnitStatistics getOrCreateStatistics() {
-        if (this.statistics == null) {
-            this.setStatistics(new UnitStatistics());
+        if (statistics == null) {
+            setStatistics(new UnitStatistics());
         }
-        return this.statistics;
+        return statistics;
     }
 
     @OneToMany(mappedBy = "unit")
