@@ -37,6 +37,7 @@ public class IncidentDeploymentVehicle extends BaseEntity {
     Vehicle vehicle;
 
     @Column(name = "departure_time")
+    @Setter
     LocalDateTime departureTime;
 
     @Column(name = "arrival_time")

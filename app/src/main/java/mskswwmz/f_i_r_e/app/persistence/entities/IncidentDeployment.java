@@ -42,6 +42,7 @@ public class IncidentDeployment extends BaseEntity {
     @NotNull
     @ColumnDefault("CURRENT_TIMESTAMP")
     @Column(name = "alert_time", nullable = false)
+    @Setter
     LocalDateTime alertTime;
 
     @OneToMany(mappedBy = "incidentDeployment")

@@ -27,17 +27,11 @@ public class IncidentService extends BaseService<Incident, IncidentRepository> {
         this.incidentDeploymentRepository = incidentDeploymentRepository;
     }
 
-    @Override
-    protected void onAfterCreate(Incident incident) {
-        super.onAfterCreate(incident);
+    public void calculateAllUnitsDispatchEstimations() {
+        record UnitEstimatedDispatchTimes(Unit unit, TimeSlot timeSlot, long seconds) {
+        }
 
-        this.calculateEstimatedUnitsDispatchTime(incident.getId());
-    }
-
-    private void calculateEstimatedUnitsDispatchTime(Integer incidentId) {
-        record UnitEstimatedDispatchTimes(Unit unit, TimeSlot timeSlot, long seconds) {}
-
-        List<IncidentDeployment> incidentDeployments = incidentDeploymentRepository.findAllByIncidentIdWithUnitStatistics(incidentId);
+        List<IncidentDeployment> incidentDeployments = incidentDeploymentRepository.findAllWithUnitStatistics();
 
         Map<Unit, Map<TimeSlot, Double>> unitsDispatchEstimationsMap = incidentDeployments.stream()
                 .flatMap(id -> id.getDeployedVehicles().stream()

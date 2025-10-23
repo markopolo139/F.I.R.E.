@@ -50,13 +50,13 @@ class IncidentServiceTest {
     }
 
     @Test
-    void testCalculateEstimatedUnitsDispatchTime_AlgorithmFinishedWithoutErrors() {
-        when(incidentDeploymentRepository.findAllByIncidentIdWithUnitStatistics(4))
+    void testCalculateAllUnitsDispatchEstimations_AlgorithmFinishedWithoutErrors() {
+        when(incidentDeploymentRepository.findAllWithUnitStatistics())
                 .thenReturn(incidentDeployments.stream().toList());
 
-        incidentService.onAfterCreate(incident);
+        incidentService.calculateAllUnitsDispatchEstimations();
 
-        verify(incidentDeploymentRepository, times(1)).findAllByIncidentIdWithUnitStatistics(4);
+        verify(incidentDeploymentRepository, times(1)).findAllWithUnitStatistics();
         verify(unitRepository, times(1)).saveAll(captorUnits.capture());
 
         verifyNoMoreInteractions(unitRepository, incidentDeploymentRepository, incidentRepository);
@@ -64,8 +64,8 @@ class IncidentServiceTest {
 
 
     @Test
-    void testCalculateEstimatedUnitsDispatchTime_AverageProperlyComputed() {
-        when(incidentDeploymentRepository.findAllByIncidentIdWithUnitStatistics(4))
+    void testCalculateAllUnitsDispatchEstimations_AverageProperlyComputed() {
+        when(incidentDeploymentRepository.findAllWithUnitStatistics())
                 .thenReturn(incidentDeployments.stream().toList());
 
         final var year = 2025;
@@ -82,7 +82,7 @@ class IncidentServiceTest {
 //        299 + 154 = 453
 //        453 / 2 ~ 227
 
-        incidentService.onAfterCreate(incident);
+        incidentService.calculateAllUnitsDispatchEstimations();
 
         verify(unitRepository).saveAll(captorUnits.capture());
         var savedUnits = captorUnits.getValue();

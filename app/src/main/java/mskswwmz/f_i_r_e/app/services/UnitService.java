@@ -26,9 +26,9 @@ public class UnitService extends BaseService<Unit, UnitRepository> {
     IncidentDeploymentRepository incidentDeploymentRepository;
 
     public UnitService(
-        UnitRepository unitRepository,
-        VehicleRepository vehicleRepository,
-        IncidentDeploymentRepository incidentDeploymentRepository
+            UnitRepository unitRepository,
+            VehicleRepository vehicleRepository,
+            IncidentDeploymentRepository incidentDeploymentRepository
     ) {
         super(unitRepository);
         this.vehicleRepository = vehicleRepository;
@@ -50,13 +50,13 @@ public class UnitService extends BaseService<Unit, UnitRepository> {
         List<IncidentDeployment> deployments = incidentDeploymentRepository.findByUnitId(unitId);
 
         return deployments.stream()
-            .filter(id -> TimeUtils.isBetween(id.getAlertTime().toLocalTime(), from, to))
-            .flatMap(id -> id.getDeployedVehicles().stream()
-            .filter(idv -> idv.getDepartureTime() != null)
-            .map(idv -> Duration.between(id.getAlertTime(), idv.getDepartureTime()).toSeconds()))
-            .mapToLong(Long::longValue)
-            .average()
-            .orElse(0);
+                .filter(id -> TimeUtils.isBetween(id.getAlertTime().toLocalTime(), from, to))
+                .flatMap(id -> id.getDeployedVehicles().stream()
+                        .filter(idv -> idv.getDepartureTime() != null)
+                        .map(idv -> Duration.between(id.getAlertTime(), idv.getDepartureTime()).toSeconds()))
+                .mapToLong(Long::longValue)
+                .average()
+                .orElse(0);
     }
 
 }
