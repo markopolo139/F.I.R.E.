@@ -56,10 +56,10 @@ public class UnitService extends BaseService<Unit, UnitRepository> {
         List<IncidentDeployment> deployments = incidentDeploymentRepository.findByUnitId(unitId);
 
         return deployments.stream()
-                .filter(id -> TimeUtils.isBetween(id.getAlertTime().toLocalTime(), from, to))
-                .flatMap(id -> id.getDeployedVehicles().stream()
-                        .filter(idv -> idv.getDepartureTime() != null)
-                        .map(idv -> Duration.between(id.getAlertTime(), idv.getDepartureTime()).toSeconds()))
+                .filter(deployment -> TimeUtils.isBetween(deployment.getAlertTime().toLocalTime(), from, to))
+                .flatMap(deployment -> deployment.getDeployedVehicles().stream()
+                        .filter(deploymentVehicle -> deploymentVehicle.getDepartureTime() != null)
+                        .map(deploymentVehicle -> Duration.between(deployment.getAlertTime(), deploymentVehicle.getDepartureTime()).toSeconds()))
                 .mapToLong(Long::longValue)
                 .average()
                 .orElse(0);

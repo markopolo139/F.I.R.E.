@@ -34,13 +34,13 @@ public class IncidentService extends BaseService<Incident, IncidentRepository> {
         List<IncidentDeployment> incidentDeployments = incidentDeploymentRepository.findAllWithUnitStatistics();
 
         Map<Unit, Map<TimeSlot, Double>> unitsDispatchEstimationsMap = incidentDeployments.stream()
-                .flatMap(id -> id.getDeployedVehicles().stream()
-                        .filter(idv -> idv.getDepartureTime() != null)
-                        .map(idv ->
+                .flatMap(deployment -> deployment.getDeployedVehicles().stream()
+                        .filter(deploymentVehicle -> deploymentVehicle.getDepartureTime() != null)
+                        .map(deploymentVehicle ->
                                 new UnitEstimatedDispatchTimes(
-                                        id.getUnit(),
-                                        TimeSlot.fromTime(id.getAlertTime().toLocalTime()),
-                                        Duration.between(id.getAlertTime(), idv.getDepartureTime()).getSeconds()
+                                        deployment.getUnit(),
+                                        TimeSlot.fromTime(deployment.getAlertTime().toLocalTime()),
+                                        Duration.between(deployment.getAlertTime(), deploymentVehicle.getDepartureTime()).getSeconds()
                                 )
                         )
                 )
