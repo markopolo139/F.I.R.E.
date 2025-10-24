@@ -4,23 +4,25 @@ import jakarta.persistence.*;
 import jakarta.validation.constraints.NotNull;
 import lombok.*;
 import lombok.experimental.FieldDefaults;
+import mskswwmz.f_i_r_e.app.persistence.entities.base.BaseEntity;
 import org.hibernate.annotations.OnDelete;
 import org.hibernate.annotations.OnDeleteAction;
 
-import java.util.Objects;
 import java.util.Set;
 
 @Entity
 @Table(name = "incident")
 @FieldDefaults(level = AccessLevel.PRIVATE)
 @AllArgsConstructor
-@NoArgsConstructor(access = AccessLevel.PROTECTED)
+@NoArgsConstructor(access = AccessLevel.PROTECTED, force = true)
 @Getter
-public class Incident {
-    @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
-    @Column(name = "id", nullable = false)
-    Integer id;
+public class Incident extends BaseEntity {
+    public Incident(Integer id, Boolean isFalseAlarm, ProcessedReport processedReport, Set<IncidentDeployment> deployments) {
+        super(id);
+        this.isFalseAlarm = isFalseAlarm;
+        this.processedReport = processedReport;
+        this.deployments = deployments;
+    }
 
     @NotNull
     @Column(name = "is_false_alarm", nullable = false)
@@ -42,17 +44,5 @@ public class Incident {
     public void removeDeployment(IncidentDeployment d) {
         deployments.remove(d);
         d.setIncident(null);
-    }
-
-    @Override
-    public boolean equals(Object o) {
-        if (o == null || getClass() != o.getClass()) return false;
-        Incident incident = (Incident) o;
-        return Objects.equals(getId(), incident.getId());
-    }
-
-    @Override
-    public int hashCode() {
-        return Objects.hashCode(getId());
     }
 }

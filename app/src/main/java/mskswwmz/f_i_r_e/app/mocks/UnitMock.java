@@ -15,7 +15,7 @@ public class UnitMock {
         val mockedVehicles = VehicleMock.getMockedVehicles();
         val mockedFirefighters = FirefighterMock.getMockedFirefighters();
 
-        val unit1 = new Unit(1, "OSP Ceradz Dolny", "Ceradz Dolny, Powstancow Wielkopolskich 8, 64-553", null, null, null);
+        val unit1 = new Unit(1, "OSP Ceradz Dolny", "Ceradz Dolny, Powstancow Wielkopolskich 8, 64-553");
         unit1.addVehicle(mockedVehicles.get(0));
         unit1.addVehicle(mockedVehicles.get(1));
         for (int i = 0; i < 10; i++) {
@@ -23,7 +23,7 @@ public class UnitMock {
         }
         mockedUnits.add(unit1);
 
-        val unit2 = new Unit(2, "OSP Duszniki", "Duszniki, Swietego Floriana 5, 64-550", null, null, null);
+        val unit2 = new Unit(2, "OSP Duszniki", "Duszniki, Swietego Floriana 5, 64-550");
         unit2.addVehicle(mockedVehicles.get(2));
         unit2.addVehicle(mockedVehicles.get(3));
         unit2.addVehicle(mockedVehicles.get(4));
@@ -32,7 +32,7 @@ public class UnitMock {
         }
         mockedUnits.add(unit2);
 
-        val unit3 = new Unit(3, "OSP Bytyn", "Bytyn, Lipowa 7, 64-542", null, null, null);
+        val unit3 = new Unit(3, "OSP Bytyn", "Bytyn, Lipowa 7, 64-542");
         unit3.addVehicle(mockedVehicles.get(5));
         unit3.addVehicle(mockedVehicles.get(6));
         for (int i = 20; i < 30; i++) {
@@ -40,7 +40,7 @@ public class UnitMock {
         }
         mockedUnits.add(unit3);
 
-        val unit4 = new Unit(4, "OSP Podrzewie", "Podrzewie, Dluga 41, 64-541", null, null, null);
+        val unit4 = new Unit(4, "OSP Podrzewie", "Podrzewie, Dluga 41, 64-541");
         unit4.addVehicle(mockedVehicles.get(7));
         unit4.addVehicle(mockedVehicles.get(8));
         for (int i = 30; i < 40; i++) {

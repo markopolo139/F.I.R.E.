@@ -5,8 +5,6 @@ import lombok.val;
 import mskswwmz.f_i_r_e.app.persistence.entities.*;
 import mskswwmz.f_i_r_e.app.persistence.repositories.*;
 import mskswwmz.f_i_r_e.businness.value.*;
-import org.springframework.http.MediaType;
-import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.CrossOrigin;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -32,14 +30,14 @@ public class TestController {
 
     @GetMapping
     public String test() {
-        val rawReport = rawReportRepository.save(new RawReport(null, LocalDateTime.now(), "HERE", "D"));
+        val rawReport = rawReportRepository.save(new RawReport(LocalDateTime.now(), "HERE", "D"));
         val processedReport = processedReportRepository.save(new ProcessedReport(null, CasualtyQuantity.FOUR_SIX, rawReport, Set.of(IncidentType.FLOOD, IncidentType.HAZMAT)));
-        val incident = incidentRepository.save(new Incident(null, false, processedReport, null));
-        val unit = unitRepository.save(new Unit(null, "Unit", "HERE", null, null, null));
-        val firefighter = firefighterRepository.save(new Firefighter(null, unit, Set.of(TrainingTypes.KDR, TrainingTypes.KPP)));
-        val vehicle = vehicleRepository.save(new Vehicle(null, unit, VehicleType.GBA, VehicleOffroadCapability.OFFROAD));
-        val incidentDeployment = incidentDeploymentRepository.save(new IncidentDeployment(null, incident, unit, LocalDateTime.now(), null));
-        incidentDeploymentVehicleRepository.save(new IncidentDeploymentVehicle(null, incidentDeployment, vehicle, null, null, Set.of(firefighter)));
+        val incident = incidentRepository.save(new Incident(false, processedReport, null));
+        val unit = unitRepository.save(new Unit("Unit", "HERE", null, null, null, null));
+        val firefighter = firefighterRepository.save(new Firefighter(unit, Set.of(TrainingTypes.KDR, TrainingTypes.KPP)));
+        val vehicle = vehicleRepository.save(new Vehicle(unit, VehicleType.GBA, VehicleOffroadCapability.OFFROAD));
+        val incidentDeployment = incidentDeploymentRepository.save(new IncidentDeployment(incident, unit, LocalDateTime.now(), null));
+        incidentDeploymentVehicleRepository.save(new IncidentDeploymentVehicle(incidentDeployment, vehicle, null, null, Set.of(firefighter)));
         return "OK";
     }
 

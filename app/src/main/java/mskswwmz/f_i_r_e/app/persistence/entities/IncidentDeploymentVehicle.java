@@ -3,12 +3,11 @@ package mskswwmz.f_i_r_e.app.persistence.entities;
 import jakarta.persistence.*;
 import lombok.*;
 import lombok.experimental.FieldDefaults;
+import mskswwmz.f_i_r_e.app.persistence.entities.base.BaseEntity;
 import org.hibernate.annotations.OnDelete;
 import org.hibernate.annotations.OnDeleteAction;
 
-import java.time.Instant;
 import java.time.LocalDateTime;
-import java.util.Objects;
 import java.util.Set;
 
 @Entity
@@ -17,11 +16,15 @@ import java.util.Set;
 @AllArgsConstructor
 @NoArgsConstructor(access = AccessLevel.PROTECTED)
 @Getter
-public class IncidentDeploymentVehicle {
-    @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
-    @Column(name = "id", nullable = false)
-    Integer id;
+public class IncidentDeploymentVehicle extends BaseEntity {
+    public IncidentDeploymentVehicle(Integer id, IncidentDeployment incidentDeployment, Vehicle vehicle, LocalDateTime departureTime, LocalDateTime arrivalTime, Set<Firefighter> firefighters) {
+        super(id);
+        this.incidentDeployment = incidentDeployment;
+        this.vehicle = vehicle;
+        this.departureTime = departureTime;
+        this.arrivalTime = arrivalTime;
+        this.firefighters = firefighters;
+    }
 
     @ManyToOne(fetch = FetchType.LAZY)
     @OnDelete(action = OnDeleteAction.CASCADE)
@@ -34,6 +37,7 @@ public class IncidentDeploymentVehicle {
     Vehicle vehicle;
 
     @Column(name = "departure_time")
+    @Setter
     LocalDateTime departureTime;
 
     @Column(name = "arrival_time")
@@ -45,16 +49,4 @@ public class IncidentDeploymentVehicle {
             inverseJoinColumns = @JoinColumn(name = "firefighter_id")
     )
     Set<Firefighter> firefighters;
-
-    @Override
-    public boolean equals(Object o) {
-        if (o == null || getClass() != o.getClass()) return false;
-        IncidentDeploymentVehicle that = (IncidentDeploymentVehicle) o;
-        return Objects.equals(getId(), that.getId());
-    }
-
-    @Override
-    public int hashCode() {
-        return Objects.hashCode(getId());
-    }
 }

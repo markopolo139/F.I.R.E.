@@ -4,10 +4,10 @@ import jakarta.persistence.*;
 import jakarta.validation.constraints.NotNull;
 import lombok.*;
 import lombok.experimental.FieldDefaults;
+import mskswwmz.f_i_r_e.app.persistence.entities.base.BaseEntity;
 import org.hibernate.annotations.ColumnDefault;
 
 import java.time.LocalDateTime;
-import java.util.Objects;
 
 @Entity
 @Table(name = "raw_report")
@@ -15,14 +15,16 @@ import java.util.Objects;
 @AllArgsConstructor
 @NoArgsConstructor(access = AccessLevel.PROTECTED)
 @Getter
-public class RawReport {
-    @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
-    @Column(name = "id", nullable = false)
-    Integer id;
+public class RawReport extends BaseEntity {
+    public RawReport(Integer id, LocalDateTime reportTime, String location, String description) {
+        super(id);
+        this.reportTime = reportTime;
+        this.location = location;
+        this.description = description;
+    }
 
     @NotNull
-    @ColumnDefault("current_timestamp()")
+    @ColumnDefault("CURRENT_TIMESTAMP")
     @Column(name = "report_time", nullable = false)
     LocalDateTime reportTime;
 
@@ -33,16 +35,4 @@ public class RawReport {
     @NotNull
     @Column(name = "description", nullable = false)
     String description;
-
-    @Override
-    public boolean equals(Object o) {
-        if (o == null || getClass() != o.getClass()) return false;
-        RawReport rawReport = (RawReport) o;
-        return Objects.equals(getId(), rawReport.getId());
-    }
-
-    @Override
-    public int hashCode() {
-        return Objects.hashCode(getId());
-    }
 }
