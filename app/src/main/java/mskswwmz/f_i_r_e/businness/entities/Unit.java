@@ -13,7 +13,7 @@ import java.util.List;
 public class Unit {
     String name;
     String location;
-    @NonFinal @Setter UnitStatistics statistics;
+    @NonFinal @Setter protected UnitStatistics statistics;
     List<Firefighter> firefighters;
     List<Vehicle> vehicles;
     List<IncidentDeployment> incidentHistory;
