@@ -1,16 +1,16 @@
-package mskswwmz.f_i_r_e.app.mocks;
+package mskswwmz.f_i_r_e.app.services;
 
 import lombok.experimental.UtilityClass;
 import lombok.val;
-import mskswwmz.f_i_r_e.app.persistence.entities.Firefighter;
+import mskswwmz.f_i_r_e.app.entities.AppFirefighter;
 import mskswwmz.f_i_r_e.businness.value.TrainingTypes;
 
 import java.util.*;
 
 @UtilityClass
-public class FirefighterMock {
-     public ArrayList<Firefighter> getMockedFirefighters() {
-         val mockedFirefighters = new ArrayList<Firefighter>();
+class FirefighterMock {
+     ArrayList<AppFirefighter> getMockedFirefighters() {
+         val mockedFirefighters = new ArrayList<AppFirefighter>();
          val kdrs = EnumSet.of(TrainingTypes.KDR);
          val kpps = EnumSet.of(TrainingTypes.KPP);
          val none = EnumSet.noneOf(TrainingTypes.class);
@@ -27,7 +27,7 @@ public class FirefighterMock {
              // Copy the set so each firefighter has their own
              val trainingsCopy = EnumSet.copyOf(baseSet);
 
-             mockedFirefighters.add(new Firefighter(i, null, trainingsCopy));
+             mockedFirefighters.add(new AppFirefighter(i, trainingsCopy));
          }
          /*
          0 - 9 Ceradz

@@ -14,6 +14,7 @@ import java.util.List;
 @EqualsAndHashCode
 @Getter
 public class IncidentDeploymentVehicle {
+    Vehicle vehicle;
     LocalDateTime departureTime;
     LocalDateTime arrivalTime;
     List<Firefighter> firefighters;

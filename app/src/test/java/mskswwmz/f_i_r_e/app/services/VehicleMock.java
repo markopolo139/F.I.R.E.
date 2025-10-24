@@ -1,0 +1,28 @@
+package mskswwmz.f_i_r_e.app.services;
+
+import lombok.experimental.UtilityClass;
+import lombok.val;
+import mskswwmz.f_i_r_e.app.entities.AppVehicle;
+import mskswwmz.f_i_r_e.businness.value.VehicleOffroadCapability;
+import mskswwmz.f_i_r_e.businness.value.VehicleType;
+
+import java.util.ArrayList;
+
+@UtilityClass
+class VehicleMock {
+    public ArrayList<AppVehicle> getMockedVehicles() {
+        val mockedVehicles = new ArrayList<AppVehicle>();
+
+        mockedVehicles.add(new AppVehicle(1, VehicleType.GLBA, VehicleOffroadCapability.URBAN));      // ceradz
+        mockedVehicles.add(new AppVehicle(2, VehicleType.GCBA, VehicleOffroadCapability.CROSSROAD));  // ceradz
+        mockedVehicles.add(new AppVehicle(3, VehicleType.GBA, VehicleOffroadCapability.URBAN));       // duszniki
+        mockedVehicles.add(new AppVehicle(4, VehicleType.GBA, VehicleOffroadCapability.CROSSROAD));   // duszniki
+        mockedVehicles.add(new AppVehicle(5, VehicleType.SLRt, VehicleOffroadCapability.URBAN));      // duszniki
+        mockedVehicles.add(new AppVehicle(6, VehicleType.GCBA, VehicleOffroadCapability.URBAN));      // bytyn
+        mockedVehicles.add(new AppVehicle(7, VehicleType.GBA, VehicleOffroadCapability.URBAN));       // bytyn
+        mockedVehicles.add(new AppVehicle(8, VehicleType.GBA, VehicleOffroadCapability.CROSSROAD));   // podrzewie
+        mockedVehicles.add(new AppVehicle(9, VehicleType.SLRt, VehicleOffroadCapability.URBAN));      // podrzewie
+
+        return mockedVehicles;
+    }
+}

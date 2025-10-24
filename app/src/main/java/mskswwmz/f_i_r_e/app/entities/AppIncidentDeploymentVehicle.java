@@ -6,6 +6,7 @@ import lombok.Getter;
 import lombok.experimental.FieldDefaults;
 import mskswwmz.f_i_r_e.businness.entities.Firefighter;
 import mskswwmz.f_i_r_e.businness.entities.IncidentDeploymentVehicle;
+import mskswwmz.f_i_r_e.businness.entities.Vehicle;
 
 import java.time.LocalDateTime;
 import java.util.List;
@@ -16,8 +17,8 @@ import java.util.List;
 public class AppIncidentDeploymentVehicle extends IncidentDeploymentVehicle {
     Integer id;
 
-    public AppIncidentDeploymentVehicle(Integer id, LocalDateTime departureTime, LocalDateTime arrivalTime, List<Firefighter> firefighters) {
-        super(departureTime, arrivalTime, firefighters);
+    public AppIncidentDeploymentVehicle(Integer id, Vehicle vehicle, LocalDateTime departureTime, LocalDateTime arrivalTime, List<Firefighter> firefighters) {
+        super(vehicle, departureTime, arrivalTime, firefighters);
         this.id = id;
     }
 }
