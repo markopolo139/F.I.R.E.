@@ -22,6 +22,14 @@ public class AppUnit extends Unit {
         this.id = id;
     }
 
+    public AppUnit(
+            Integer id, String name, String location, List<Firefighter> firefighters,
+            List<Vehicle> vehicles, List<IncidentDeployment> incidentHistory
+    ) {
+        super(name, location, null, firefighters, vehicles, incidentHistory);
+        this.id = id;
+    }
+
     public void mapUnitStatisticsToApp() {
         if (!(statistics instanceof AppUnitStatistics)) {
             setStatistics( new AppUnitStatistics(statistics.getDispatchEstimations()));
