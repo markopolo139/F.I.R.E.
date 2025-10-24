@@ -31,6 +31,9 @@ public class AppUnit extends Unit {
     }
 
     public void mapUnitStatisticsToApp() {
+        if (getStatistics() == null)
+            return;
+
         if (!(getStatistics() instanceof AppUnitStatistics)) {
             setStatistics(new AppUnitStatistics(getStatistics().getDispatchEstimations()));
         }
