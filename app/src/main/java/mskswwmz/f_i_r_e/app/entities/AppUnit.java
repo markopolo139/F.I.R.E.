@@ -1,0 +1,30 @@
+package mskswwmz.f_i_r_e.app.entities;
+
+import lombok.AccessLevel;
+import lombok.EqualsAndHashCode;
+import lombok.Getter;
+import lombok.experimental.FieldDefaults;
+import mskswwmz.f_i_r_e.businness.entities.*;
+
+import java.util.List;
+
+@FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
+@EqualsAndHashCode(callSuper = true)
+@Getter
+public class AppUnit extends Unit {
+    Integer id;
+
+    public AppUnit(
+            Integer id, String name, String location, UnitStatistics statistics, List<Firefighter> firefighters,
+            List<Vehicle> vehicles, List<IncidentDeployment> incidentHistory
+    ) {
+        super(name, location, statistics, firefighters, vehicles, incidentHistory);
+        this.id = id;
+    }
+
+    public void mapUnitStatisticsToApp() {
+        if (!(statistics instanceof AppUnitStatistics)) {
+            setStatistics( new AppUnitStatistics(statistics.getDispatchEstimations()));
+        }
+    }
+}

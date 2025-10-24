@@ -1,17 +1,14 @@
 package mskswwmz.f_i_r_e.businness.entities;
 
-import lombok.AccessLevel;
-import lombok.AllArgsConstructor;
-import lombok.EqualsAndHashCode;
-import lombok.Getter;
+import lombok.*;
 import lombok.experimental.FieldDefaults;
 
 import java.util.List;
 
-@FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
+@FieldDefaults(level = AccessLevel.PROTECTED)
 @AllArgsConstructor
 @EqualsAndHashCode
 @Getter
 public class UnitStatistics {
-    protected List<UnitStatisticsDispatchEstimation> dispatchEstimations;
+    @Setter(AccessLevel.PROTECTED) List<UnitStatisticsDispatchEstimation> dispatchEstimations;
 }
