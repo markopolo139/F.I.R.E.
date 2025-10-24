@@ -1,10 +1,8 @@
 package mskswwmz.f_i_r_e.businness.entities;
 
-import lombok.AccessLevel;
-import lombok.AllArgsConstructor;
-import lombok.EqualsAndHashCode;
-import lombok.Getter;
+import lombok.*;
 import lombok.experimental.FieldDefaults;
+import lombok.experimental.NonFinal;
 import mskswwmz.f_i_r_e.businness.value.TimeSlot;
 
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
@@ -13,5 +11,5 @@ import mskswwmz.f_i_r_e.businness.value.TimeSlot;
 @Getter
 public class UnitStatisticsDispatchEstimation {
     TimeSlot timeSlot;
-    Integer seconds;
+    @Setter @NonFinal Integer seconds;
 }

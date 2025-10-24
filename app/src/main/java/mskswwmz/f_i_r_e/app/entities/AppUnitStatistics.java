@@ -26,7 +26,7 @@ public class AppUnitStatistics extends UnitStatistics {
         this.id = null;
     }
 
-    public void mapUnitStatisticsDispatchEstimationsToApp() {
+    void mapUnitStatisticsDispatchEstimationsToApp() {
          setDispatchEstimations(dispatchEstimations.stream()
                  .map(
                          it -> !(it instanceof AppUnitStatisticsDispatchEstimation)

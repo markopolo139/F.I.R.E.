@@ -1,10 +1,13 @@
 package mskswwmz.f_i_r_e.businness.entities;
 
+import jakarta.validation.constraints.NotNull;
 import lombok.*;
 import lombok.experimental.FieldDefaults;
 import lombok.experimental.NonFinal;
 
 import java.util.List;
+
+import static java.util.Collections.emptyList;
 
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @AllArgsConstructor
@@ -26,5 +29,13 @@ public class Unit {
     public void removeDeployment(IncidentDeployment d) {
         incidentHistory.remove(d);
         d.setUnit(null);
+    }
+
+    @NotNull
+    public UnitStatistics getOrCreateStatistics() {
+        if (statistics == null) {
+            setStatistics(new UnitStatistics(emptyList()));
+        }
+        return statistics;
     }
 }

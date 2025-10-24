@@ -2,64 +2,36 @@ package mskswwmz.f_i_r_e.app.services;
 
 import lombok.AccessLevel;
 import lombok.experimental.FieldDefaults;
-import mskswwmz.f_i_r_e.app.entities.AppIncidentDeployment;
+import lombok.val;
 import mskswwmz.f_i_r_e.app.entities.AppUnit;
-import mskswwmz.f_i_r_e.app.entities.AppUnitStatistics;
 import mskswwmz.f_i_r_e.app.services.repositories.IncidentDeploymentRepository;
 import mskswwmz.f_i_r_e.app.services.repositories.UnitRepository;
-import mskswwmz.f_i_r_e.businness.entities.Unit;
-import mskswwmz.f_i_r_e.businness.value.TimeSlot;
+import mskswwmz.f_i_r_e.businness.entities.IncidentDeployment;
+import mskswwmz.f_i_r_e.businness.services.IncidentService;
 import org.springframework.stereotype.Service;
-
-import java.time.Duration;
-import java.util.List;
-import java.util.Map;
-import java.util.stream.Collectors;
 
 @Service
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
-public class IncidentService {
+public class IncidentInteractor {
     UnitRepository unitRepository;
     IncidentDeploymentRepository incidentDeploymentRepository;
+    IncidentService incidentService;
 
-    public IncidentService(UnitRepository unitRepository, IncidentDeploymentRepository incidentDeploymentRepository) {
+    public IncidentInteractor(UnitRepository unitRepository, IncidentDeploymentRepository incidentDeploymentRepository, IncidentService incidentService) {
         this.unitRepository = unitRepository;
         this.incidentDeploymentRepository = incidentDeploymentRepository;
+        this.incidentService = incidentService;
     }
 
     public void calculateAllUnitsDispatchEstimations() {
-        record UnitEstimatedDispatchTimes(Unit unit, TimeSlot timeSlot, long seconds) { }
+        val incidentDeployments = incidentDeploymentRepository.getAllWithUnitStatistics().stream()
+                .map(IncidentDeployment.class::cast).toList();
 
-        List<AppIncidentDeployment> incidentDeployments = incidentDeploymentRepository.findAllWithUnitStatistics();
+        val businessResult = incidentService.calculateAllUnitsDispatchEstimations(incidentDeployments).stream()
+                .map(AppUnit.class::cast).toList();
 
-        Map<Unit, Map<TimeSlot, Double>> unitsDispatchEstimationsMap = incidentDeployments.stream()
-                .flatMap(deployment -> deployment.getDeployedVehicles().stream()
-                        .filter(deploymentVehicle -> deploymentVehicle.getDepartureTime() != null)
-                        .map(deploymentVehicle ->
-                                new UnitEstimatedDispatchTimes(
-                                        deployment.getUnit(),
-                                        TimeSlot.fromTime(deployment.getAlertTime().toLocalTime()),
-                                        Duration.between(deployment.getAlertTime(), deploymentVehicle.getDepartureTime()).getSeconds()
-                                )
-                        )
-                )
-                .collect(Collectors.groupingBy(
-                        UnitEstimatedDispatchTimes::unit,
-                        Collectors.groupingBy(
-                                UnitEstimatedDispatchTimes::timeSlot,
-                                Collectors.averagingLong(UnitEstimatedDispatchTimes::seconds)
-                        )
-                ));
+        businessResult.forEach(AppUnit::mapUnitStatisticsToApp);
 
-        unitsDispatchEstimationsMap.forEach((unit, timeSlotMap) -> {
-            AppUnitStatistics stats = unit.getOrCreateStatistics();
-
-            timeSlotMap.forEach((timeSlot, estimatedSeconds) -> {
-                UnitStatisticsDispatchEstimation dispatchEstimation = stats.getOrCreateDispatchEstimation(timeSlot);
-                dispatchEstimation.setSeconds((int) Math.round(estimatedSeconds));
-            });
-        });
-
-        unitRepository.saveAll(unitsDispatchEstimationsMap.keySet());
+        unitRepository.saveAll(businessResult);
     }
 }
