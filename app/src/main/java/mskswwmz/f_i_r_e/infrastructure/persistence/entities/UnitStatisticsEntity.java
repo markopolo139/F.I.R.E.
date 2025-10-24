@@ -7,7 +7,6 @@ import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.experimental.FieldDefaults;
 import mskswwmz.f_i_r_e.infrastructure.persistence.entities.base.BaseEntity;
-import mskswwmz.f_i_r_e.businness.value.TimeSlot;
 
 import java.util.HashSet;
 import java.util.Set;
@@ -48,17 +47,5 @@ public class UnitStatisticsEntity extends BaseEntity {
     public void addDispatchEstimation(UnitStatisticsDispatchEstimationEntity usde) {
         dispatchEstimations.add(usde);
         usde.setUnitStatistics(this);
-    }
-
-    public UnitStatisticsDispatchEstimationEntity getOrCreateDispatchEstimation(TimeSlot timeSlot) {
-        return dispatchEstimations.stream()
-                .filter(de -> de.getTimeSlot() == timeSlot)
-                .findFirst()
-                .orElseGet(() -> {
-                    UnitStatisticsDispatchEstimationEntity newDispatchEstimation = new UnitStatisticsDispatchEstimationEntity();
-                    newDispatchEstimation.setTimeSlot(timeSlot);
-                    addDispatchEstimation(newDispatchEstimation);
-                    return newDispatchEstimation;
-                });
     }
 }

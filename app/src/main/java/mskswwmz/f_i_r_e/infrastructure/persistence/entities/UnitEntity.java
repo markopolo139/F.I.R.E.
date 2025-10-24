@@ -56,14 +56,6 @@ public class UnitEntity extends BaseEntity {
         }
     }
 
-    @NotNull
-    public UnitStatisticsEntity getOrCreateStatistics() {
-        if (statistics == null) {
-            setStatistics(new UnitStatisticsEntity());
-        }
-        return statistics;
-    }
-
     @OneToMany(mappedBy = "unit")
     Set<FirefighterEntity> firefighters = new HashSet<>();
 
