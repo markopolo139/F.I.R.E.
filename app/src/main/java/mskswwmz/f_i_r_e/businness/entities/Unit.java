@@ -5,10 +5,6 @@ import lombok.AllArgsConstructor;
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
 import lombok.experimental.FieldDefaults;
-import mskswwmz.f_i_r_e.infrastructure.persistence.entities.Firefighter;
-import mskswwmz.f_i_r_e.infrastructure.persistence.entities.IncidentDeployment;
-import mskswwmz.f_i_r_e.infrastructure.persistence.entities.UnitStatistics;
-import mskswwmz.f_i_r_e.infrastructure.persistence.entities.Vehicle;
 
 import java.util.List;
 
