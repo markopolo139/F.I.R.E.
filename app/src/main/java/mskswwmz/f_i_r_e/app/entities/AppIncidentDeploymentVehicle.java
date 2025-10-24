@@ -16,7 +16,7 @@ import java.util.List;
 public class AppIncidentDeploymentVehicle extends IncidentDeploymentVehicle {
     Integer id;
 
-    public AppIncidentDeploymentVehicle( Integer id, LocalDateTime departureTime, LocalDateTime arrivalTime, List<Firefighter> firefighters) {
+    public AppIncidentDeploymentVehicle(Integer id, LocalDateTime departureTime, LocalDateTime arrivalTime, List<Firefighter> firefighters) {
         super(departureTime, arrivalTime, firefighters);
         this.id = id;
     }
