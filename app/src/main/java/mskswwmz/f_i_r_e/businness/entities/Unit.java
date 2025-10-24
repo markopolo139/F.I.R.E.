@@ -16,7 +16,7 @@ import static java.util.Collections.emptyList;
 public class Unit {
     String name;
     String location;
-    @NonFinal @Setter protected UnitStatistics statistics;
+    @NonFinal @Setter UnitStatistics statistics;
     List<Firefighter> firefighters;
     List<Vehicle> vehicles;
     List<IncidentDeployment> incidentHistory;

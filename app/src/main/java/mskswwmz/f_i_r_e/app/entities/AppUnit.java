@@ -31,9 +31,9 @@ public class AppUnit extends Unit {
     }
 
     public void mapUnitStatisticsToApp() {
-        if (!(statistics instanceof AppUnitStatistics)) {
-            setStatistics(new AppUnitStatistics(statistics.getDispatchEstimations()));
+        if (!(getStatistics() instanceof AppUnitStatistics)) {
+            setStatistics(new AppUnitStatistics(getStatistics().getDispatchEstimations()));
         }
-        ((AppUnitStatistics) (statistics)).mapUnitStatisticsDispatchEstimationsToApp();
+        ((AppUnitStatistics) (getStatistics())).mapUnitStatisticsDispatchEstimationsToApp();
     }
 }
