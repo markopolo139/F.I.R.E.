@@ -43,11 +43,11 @@ public class UnitService extends BaseService<Unit, UnitRepository> {
     }
 
     public Double calculateUnitDispatchEstimation(Integer unitId, int dispatchTimeWindowHours) {
-        val min = 0;
-        val max = 12;
+        val minWindowHour = 0;
+        val maxWindowHour = 12;
 
-        if (dispatchTimeWindowHours < 0 || dispatchTimeWindowHours > 12)
-            throw new InvalidDispatchTimeWindowHoursException(dispatchTimeWindowHours, min, max);
+        if (dispatchTimeWindowHours < minWindowHour || dispatchTimeWindowHours > maxWindowHour)
+            throw new InvalidDispatchTimeWindowHoursException(dispatchTimeWindowHours, minWindowHour, maxWindowHour);
 
         final LocalTime now = LocalTime.now();
         final LocalTime from = now.minusHours(dispatchTimeWindowHours);

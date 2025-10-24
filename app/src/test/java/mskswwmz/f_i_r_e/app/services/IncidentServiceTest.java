@@ -1,5 +1,8 @@
 package mskswwmz.f_i_r_e.app.services;
 
+import lombok.AccessLevel;
+import lombok.experimental.FieldDefaults;
+import lombok.val;
 import mskswwmz.f_i_r_e.app.mocks.IncidentMock;
 import mskswwmz.f_i_r_e.app.persistence.entities.*;
 import mskswwmz.f_i_r_e.app.persistence.repositories.IncidentDeploymentRepository;
@@ -16,31 +19,31 @@ import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 
 import java.time.LocalDateTime;
-import java.time.LocalTime;
 import java.util.Set;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.mockito.Mockito.*;
 
+@FieldDefaults(level = AccessLevel.PRIVATE)
 @ExtendWith(MockitoExtension.class)
 class IncidentServiceTest {
     @Mock
-    private IncidentRepository incidentRepository;
+    IncidentRepository incidentRepository;
 
     @Mock
-    private UnitRepository unitRepository;
+    UnitRepository unitRepository;
 
     @Mock
-    private IncidentDeploymentRepository incidentDeploymentRepository;
+    IncidentDeploymentRepository incidentDeploymentRepository;
 
     @InjectMocks
-    private IncidentService incidentService;
+    IncidentService incidentService;
 
     @Captor
-    private ArgumentCaptor<Iterable<Unit>> captorUnits;
+    ArgumentCaptor<Iterable<Unit>> captorUnits;
 
-    private Incident incident;
-    private Set<IncidentDeployment> incidentDeployments;
+    Incident incident;
+    Set<IncidentDeployment> incidentDeployments;
 
     @BeforeEach
     void setUp() {
@@ -68,9 +71,9 @@ class IncidentServiceTest {
         when(incidentDeploymentRepository.findAllWithUnitStatistics())
                 .thenReturn(incidentDeployments.stream().toList());
 
-        final var year = 2025;
-        final var month = 1;
-        final var day = 1;
+        val year = 2025;
+        val month = 1;
+        val day = 1;
 
         var incidentDeployment = incidentDeployments.stream().findFirst().orElseThrow();
 
@@ -89,11 +92,11 @@ class IncidentServiceTest {
 
         var unit = savedUnits.iterator().next();
         var stats = unit.getOrCreateStatistics();
-        var timeSlot = TimeSlot.fromTime(LocalTime.of(23, 57));
+        var timeSlot = TimeSlot.NIGHT;
 
         var dispatchEstimation = stats.getOrCreateDispatchEstimation(timeSlot);
 
         assertEquals(227, dispatchEstimation.getSeconds());
-        assertEquals(TimeSlot.NIGHT, dispatchEstimation.getTimeSlot());
+        assertEquals(timeSlot, dispatchEstimation.getTimeSlot());
     }
 }

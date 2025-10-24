@@ -1,5 +1,8 @@
 package mskswwmz.f_i_r_e.app.services;
 
+import lombok.AccessLevel;
+import lombok.experimental.FieldDefaults;
+import lombok.val;
 import mskswwmz.f_i_r_e.app.mocks.VehicleMock;
 import mskswwmz.f_i_r_e.app.persistence.repositories.VehicleRepository;
 import org.junit.jupiter.api.Test;
@@ -11,29 +14,30 @@ import org.mockito.junit.jupiter.MockitoExtension;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.mockito.Mockito.*;
 
+@FieldDefaults(level = AccessLevel.PRIVATE)
 @ExtendWith(MockitoExtension.class)
 class UnitServiceTest {
     @Mock
-    private VehicleRepository vehicleRepository;
+    VehicleRepository vehicleRepository;
 
     @InjectMocks
-    private UnitService unitService;
+    UnitService unitService;
 
     @Test
     void testGetAvailableVehicles() {
-        final var vehicles = VehicleMock.getMockedVehicles();
+        val vehicles = VehicleMock.getMockedVehicles();
 
         when(vehicleRepository.findByUnitId(1)).thenReturn(vehicles);
 
-        var result = unitService.getAvailableVehicles(1);
+        val result = unitService.getAvailableVehicles(1);
 
         assertEquals(vehicles.size(), result.size());
 
-        for (var vehicle : vehicles) {
+        for (val vehicle : vehicles) {
             assertEquals(
-                vehicle.getType(),
-                result.get(vehicle.getId()),
-                "Wrong mapping for vehicle with id: " + vehicle.getId()
+                    vehicle.getType(),
+                    result.get(vehicle.getId()),
+                    "Wrong mapping for vehicle with id: " + vehicle.getId()
             );
         }
 
