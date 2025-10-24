@@ -16,8 +16,8 @@ import java.util.Set;
 @AllArgsConstructor
 @NoArgsConstructor(access = AccessLevel.PROTECTED)
 @Getter
-public class ProcessedReport extends BaseEntity {
-    public ProcessedReport(Integer id, CasualtyQuantity casualtyQuantityType, RawReport rawReport, Set<IncidentType> incidentTypes) {
+public class ProcessedReportEntity extends BaseEntity {
+    public ProcessedReportEntity(Integer id, CasualtyQuantity casualtyQuantityType, RawReportEntity rawReport, Set<IncidentType> incidentTypes) {
         super(id);
         this.casualtyQuantityType = casualtyQuantityType;
         this.rawReport = rawReport;
@@ -31,7 +31,7 @@ public class ProcessedReport extends BaseEntity {
 
     @OneToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "raw_report_id")
-    RawReport rawReport;
+    RawReportEntity rawReport;
 
     @ElementCollection(fetch = FetchType.EAGER)
     @CollectionTable(name = "processed_report_incident_types", joinColumns = @JoinColumn(name = "report_id"))

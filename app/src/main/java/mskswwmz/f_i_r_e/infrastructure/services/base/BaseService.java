@@ -1,7 +1,7 @@
-package mskswwmz.f_i_r_e.app.services.base;
+package mskswwmz.f_i_r_e.infrastructure.services.base;
 
 import lombok.AllArgsConstructor;
-import mskswwmz.f_i_r_e.app.exceptions.EntityAlreadyExistsException;
+import mskswwmz.f_i_r_e.infrastructure.exceptions.EntityAlreadyExistsException;
 import mskswwmz.f_i_r_e.infrastructure.persistence.entities.base.BaseEntity;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.transaction.annotation.Transactional;

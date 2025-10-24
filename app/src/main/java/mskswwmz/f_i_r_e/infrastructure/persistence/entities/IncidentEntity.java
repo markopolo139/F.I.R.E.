@@ -16,8 +16,8 @@ import java.util.Set;
 @AllArgsConstructor
 @NoArgsConstructor(access = AccessLevel.PROTECTED, force = true)
 @Getter
-public class Incident extends BaseEntity {
-    public Incident(Integer id, Boolean isFalseAlarm, ProcessedReport processedReport, Set<IncidentDeployment> deployments) {
+public class IncidentEntity extends BaseEntity {
+    public IncidentEntity(Integer id, Boolean isFalseAlarm, ProcessedReportEntity processedReport, Set<IncidentDeploymentEntity> deployments) {
         super(id);
         this.isFalseAlarm = isFalseAlarm;
         this.processedReport = processedReport;
@@ -31,17 +31,17 @@ public class Incident extends BaseEntity {
     @OneToOne(fetch = FetchType.LAZY)
     @OnDelete(action = OnDeleteAction.CASCADE)
     @JoinColumn(name = "processed_report_id")
-    ProcessedReport processedReport;
+    ProcessedReportEntity processedReport;
 
     @OneToMany(mappedBy = "incident")
-    Set<IncidentDeployment> deployments;
+    Set<IncidentDeploymentEntity> deployments;
 
-    public void addDeployment(IncidentDeployment d) {
+    public void addDeployment(IncidentDeploymentEntity d) {
         deployments.add(d);
         d.setIncident(this);
     }
 
-    public void removeDeployment(IncidentDeployment d) {
+    public void removeDeployment(IncidentDeploymentEntity d) {
         deployments.remove(d);
         d.setIncident(null);
     }

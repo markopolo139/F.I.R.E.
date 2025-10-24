@@ -16,8 +16,8 @@ import org.hibernate.annotations.OnDeleteAction;
 @AllArgsConstructor
 @NoArgsConstructor(access = AccessLevel.PROTECTED)
 @Getter
-public class Vehicle extends BaseEntity {
-    public Vehicle(Integer id, Unit unit, VehicleType type, VehicleOffroadCapability offroadCapability) {
+public class VehicleEntity extends BaseEntity {
+    public VehicleEntity(Integer id, UnitEntity unit, VehicleType type, VehicleOffroadCapability offroadCapability) {
         super(id);
         this.unit = unit;
         this.type = type;
@@ -28,7 +28,7 @@ public class Vehicle extends BaseEntity {
     @OnDelete(action = OnDeleteAction.CASCADE)
     @JoinColumn(name = "unit_id")
     @Setter
-    Unit unit;
+    UnitEntity unit;
 
     @NotNull
     @Column(name = "type", nullable = false)

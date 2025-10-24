@@ -15,8 +15,8 @@ import java.util.Set;
 @AllArgsConstructor
 @NoArgsConstructor(access = AccessLevel.PROTECTED)
 @Getter
-public class Unit extends BaseEntity {
-    public Unit(Integer id, String name, String location, UnitStatistics statistics, Set<Firefighter> firefighters, Set<Vehicle> vehicles, Set<IncidentDeployment> incidentHistory) {
+public class UnitEntity extends BaseEntity {
+    public UnitEntity(Integer id, String name, String location, UnitStatisticsEntity statistics, Set<FirefighterEntity> firefighters, Set<VehicleEntity> vehicles, Set<IncidentDeploymentEntity> incidentHistory) {
         super(id);
         this.name = name;
         this.location = location;
@@ -26,7 +26,7 @@ public class Unit extends BaseEntity {
         this.incidentHistory = incidentHistory;
     }
 
-    public Unit(Integer id, String name, String location) {
+    public UnitEntity(Integer id, String name, String location) {
         super(id);
         this.name = name;
         this.location = location;
@@ -41,9 +41,9 @@ public class Unit extends BaseEntity {
     String location;
 
     @OneToOne(mappedBy = "unit", cascade = CascadeType.ALL, orphanRemoval = true)
-    UnitStatistics statistics;
+    UnitStatisticsEntity statistics;
 
-    public void setStatistics(UnitStatistics unitStatistics) {
+    public void setStatistics(UnitStatisticsEntity unitStatistics) {
         // Detaching both sides
         if (statistics != null) {
             statistics.setUnit(null);
@@ -57,48 +57,48 @@ public class Unit extends BaseEntity {
     }
 
     @NotNull
-    public UnitStatistics getOrCreateStatistics() {
+    public UnitStatisticsEntity getOrCreateStatistics() {
         if (statistics == null) {
-            setStatistics(new UnitStatistics());
+            setStatistics(new UnitStatisticsEntity());
         }
         return statistics;
     }
 
     @OneToMany(mappedBy = "unit")
-    Set<Firefighter> firefighters = new HashSet<>();
+    Set<FirefighterEntity> firefighters = new HashSet<>();
 
     @OneToMany(mappedBy = "unit")
-    Set<Vehicle> vehicles = new HashSet<>();
+    Set<VehicleEntity> vehicles = new HashSet<>();
 
     @OneToMany(mappedBy = "unit")
-    Set<IncidentDeployment> incidentHistory = new HashSet<>();
+    Set<IncidentDeploymentEntity> incidentHistory = new HashSet<>();
 
-    public void addFirefighter(Firefighter f) {
+    public void addFirefighter(FirefighterEntity f) {
         firefighters.add(f);
         f.setUnit(this);
     }
 
-    public void removeFirefighter(Firefighter f) {
+    public void removeFirefighter(FirefighterEntity f) {
         firefighters.remove(f);
         f.setUnit(null);
     }
 
-    public void addVehicle(Vehicle v) {
+    public void addVehicle(VehicleEntity v) {
         vehicles.add(v);
         v.setUnit(this);
     }
 
-    public void removeVehicle(Vehicle v) {
+    public void removeVehicle(VehicleEntity v) {
         vehicles.remove(v);
         v.setUnit(null);
     }
 
-    public void addIncidentDeployment(IncidentDeployment i) {
+    public void addIncidentDeployment(IncidentDeploymentEntity i) {
         incidentHistory.add(i);
         i.setUnit(this);
     }
 
-    public void removeIncidentDeployment(IncidentDeployment i) {
+    public void removeIncidentDeployment(IncidentDeploymentEntity i) {
         incidentHistory.remove(i);
         i.setUnit(null);
     }

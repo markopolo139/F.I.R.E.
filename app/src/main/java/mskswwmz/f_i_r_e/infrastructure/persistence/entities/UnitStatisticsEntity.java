@@ -18,8 +18,8 @@ import java.util.Set;
 @AllArgsConstructor
 @NoArgsConstructor(access = AccessLevel.PROTECTED)
 @Getter
-public class UnitStatistics extends BaseEntity {
-    public UnitStatistics(Integer id, Unit unit, Set<UnitStatisticsDispatchEstimation> dispatchEstimations) {
+public class UnitStatisticsEntity extends BaseEntity {
+    public UnitStatisticsEntity(Integer id, UnitEntity unit, Set<UnitStatisticsDispatchEstimationEntity> dispatchEstimations) {
         super(id);
         this.unit = unit;
         this.dispatchEstimations = dispatchEstimations;
@@ -27,9 +27,9 @@ public class UnitStatistics extends BaseEntity {
 
     @OneToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "unit_id", nullable = false, unique = true)
-    Unit unit;
+    UnitEntity unit;
 
-    public void setUnit(Unit unit) {
+    public void setUnit(UnitEntity unit) {
         // Detaching both sides
         if (this.unit != null) {
             this.unit.setStatistics(null);
@@ -43,19 +43,19 @@ public class UnitStatistics extends BaseEntity {
     }
 
     @OneToMany(mappedBy = "unitStatistics", cascade = CascadeType.ALL, orphanRemoval = true)
-    Set<UnitStatisticsDispatchEstimation> dispatchEstimations = new HashSet<>();
+    Set<UnitStatisticsDispatchEstimationEntity> dispatchEstimations = new HashSet<>();
 
-    public void addDispatchEstimation(UnitStatisticsDispatchEstimation usde) {
+    public void addDispatchEstimation(UnitStatisticsDispatchEstimationEntity usde) {
         dispatchEstimations.add(usde);
         usde.setUnitStatistics(this);
     }
 
-    public UnitStatisticsDispatchEstimation getOrCreateDispatchEstimation(TimeSlot timeSlot) {
+    public UnitStatisticsDispatchEstimationEntity getOrCreateDispatchEstimation(TimeSlot timeSlot) {
         return dispatchEstimations.stream()
                 .filter(de -> de.getTimeSlot() == timeSlot)
                 .findFirst()
                 .orElseGet(() -> {
-                    UnitStatisticsDispatchEstimation newDispatchEstimation = new UnitStatisticsDispatchEstimation();
+                    UnitStatisticsDispatchEstimationEntity newDispatchEstimation = new UnitStatisticsDispatchEstimationEntity();
                     newDispatchEstimation.setTimeSlot(timeSlot);
                     addDispatchEstimation(newDispatchEstimation);
                     return newDispatchEstimation;

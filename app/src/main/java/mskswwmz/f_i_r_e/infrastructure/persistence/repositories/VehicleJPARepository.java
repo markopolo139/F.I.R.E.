@@ -1,12 +1,13 @@
 package mskswwmz.f_i_r_e.infrastructure.persistence.repositories;
 
-import mskswwmz.f_i_r_e.infrastructure.persistence.entities.Vehicle;
+import mskswwmz.f_i_r_e.app.services.repositories.VehicleRepository;
+import mskswwmz.f_i_r_e.infrastructure.persistence.entities.VehicleEntity;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Repository;
 
 import java.util.List;
 
 @Repository
-public interface VehicleRepository extends JpaRepository<Vehicle, Integer> {
-    List<Vehicle> findByUnitId(Integer unitId);
+public interface VehicleJPARepository extends JpaRepository<VehicleEntity, Integer>, VehicleRepository {
+    List<VehicleEntity> findByUnitId(Integer unitId);
 }

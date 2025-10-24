@@ -17,8 +17,8 @@ import mskswwmz.f_i_r_e.businness.value.TimeSlot;
 @AllArgsConstructor
 @NoArgsConstructor(access = AccessLevel.PROTECTED)
 @Getter
-public class UnitStatisticsDispatchEstimation extends BaseEntity {
-    public UnitStatisticsDispatchEstimation(Integer id, UnitStatistics unitStatistics, TimeSlot timeSlot, Integer seconds) {
+public class UnitStatisticsDispatchEstimationEntity extends BaseEntity {
+    public UnitStatisticsDispatchEstimationEntity(Integer id, UnitStatisticsEntity unitStatistics, TimeSlot timeSlot, Integer seconds) {
         super(id);
         this.unitStatistics = unitStatistics;
         this.timeSlot = timeSlot;
@@ -28,7 +28,7 @@ public class UnitStatisticsDispatchEstimation extends BaseEntity {
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "unit_statistics_id", nullable = false)
     @Setter
-    UnitStatistics unitStatistics;
+    UnitStatisticsEntity unitStatistics;
 
     @Enumerated(value = EnumType.STRING)
     @Column(name = "time_slot", nullable = false)

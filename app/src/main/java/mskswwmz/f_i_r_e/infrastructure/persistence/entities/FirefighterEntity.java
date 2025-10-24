@@ -16,8 +16,8 @@ import java.util.Set;
 @AllArgsConstructor
 @NoArgsConstructor(access = AccessLevel.PROTECTED)
 @Getter
-public class Firefighter extends BaseEntity {
-    public Firefighter(Integer id, Unit unit, Set<TrainingTypes> trainings) {
+public class FirefighterEntity extends BaseEntity {
+    public FirefighterEntity(Integer id, UnitEntity unit, Set<TrainingTypes> trainings) {
         super(id);
         this.unit = unit;
         this.trainings = trainings;
@@ -27,7 +27,7 @@ public class Firefighter extends BaseEntity {
     @OnDelete(action = OnDeleteAction.CASCADE)
     @JoinColumn(name = "unit_id")
     @Setter
-    Unit unit;
+    UnitEntity unit;
 
     @ElementCollection(fetch = FetchType.EAGER)
     @CollectionTable(name = "firefighter_training_types", joinColumns = @JoinColumn(name = "firefighter_id"))

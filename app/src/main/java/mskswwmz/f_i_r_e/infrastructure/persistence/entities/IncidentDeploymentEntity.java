@@ -18,8 +18,8 @@ import java.util.Set;
 @AllArgsConstructor
 @NoArgsConstructor(access = AccessLevel.PROTECTED)
 @Getter
-public class IncidentDeployment extends BaseEntity {
-    public IncidentDeployment(Integer id, Incident incident, Unit unit, LocalDateTime alertTime, Set<IncidentDeploymentVehicle> deployedVehicles) {
+public class IncidentDeploymentEntity extends BaseEntity {
+    public IncidentDeploymentEntity(Integer id, IncidentEntity incident, UnitEntity unit, LocalDateTime alertTime, Set<IncidentDeploymentVehicleEntity> deployedVehicles) {
         super(id);
         this.incident = incident;
         this.unit = unit;
@@ -31,13 +31,13 @@ public class IncidentDeployment extends BaseEntity {
     @OnDelete(action = OnDeleteAction.CASCADE)
     @JoinColumn(name = "incident_id", nullable = false)
     @Setter
-    Incident incident;
+    IncidentEntity incident;
 
     @ManyToOne(fetch = FetchType.LAZY)
     @OnDelete(action = OnDeleteAction.CASCADE)
     @JoinColumn(name = "unit_id", nullable = false)
     @Setter
-    Unit unit;
+    UnitEntity unit;
 
     @NotNull
     @ColumnDefault("CURRENT_TIMESTAMP")
@@ -46,14 +46,14 @@ public class IncidentDeployment extends BaseEntity {
     LocalDateTime alertTime;
 
     @OneToMany(mappedBy = "incidentDeployment")
-    Set<IncidentDeploymentVehicle> deployedVehicles;
+    Set<IncidentDeploymentVehicleEntity> deployedVehicles;
 
-    public void addDeployedVehicle(IncidentDeploymentVehicle dv) {
+    public void addDeployedVehicle(IncidentDeploymentVehicleEntity dv) {
         deployedVehicles.add(dv);
         dv.setIncidentDeployment(this);
     }
 
-    public void removeDeployedVehicle(IncidentDeploymentVehicle dv) {
+    public void removeDeployedVehicle(IncidentDeploymentVehicleEntity dv) {
         deployedVehicles.remove(dv);
         dv.setIncidentDeployment(null);
     }

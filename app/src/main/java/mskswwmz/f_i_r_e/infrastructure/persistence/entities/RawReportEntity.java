@@ -15,8 +15,8 @@ import java.time.LocalDateTime;
 @AllArgsConstructor
 @NoArgsConstructor(access = AccessLevel.PROTECTED)
 @Getter
-public class RawReport extends BaseEntity {
-    public RawReport(Integer id, LocalDateTime reportTime, String location, String description) {
+public class RawReportEntity extends BaseEntity {
+    public RawReportEntity(Integer id, LocalDateTime reportTime, String location, String description) {
         super(id);
         this.reportTime = reportTime;
         this.location = location;

@@ -16,8 +16,8 @@ import java.util.Set;
 @AllArgsConstructor
 @NoArgsConstructor(access = AccessLevel.PROTECTED)
 @Getter
-public class IncidentDeploymentVehicle extends BaseEntity {
-    public IncidentDeploymentVehicle(Integer id, IncidentDeployment incidentDeployment, Vehicle vehicle, LocalDateTime departureTime, LocalDateTime arrivalTime, Set<Firefighter> firefighters) {
+public class IncidentDeploymentVehicleEntity extends BaseEntity {
+    public IncidentDeploymentVehicleEntity(Integer id, IncidentDeploymentEntity incidentDeployment, VehicleEntity vehicle, LocalDateTime departureTime, LocalDateTime arrivalTime, Set<FirefighterEntity> firefighters) {
         super(id);
         this.incidentDeployment = incidentDeployment;
         this.vehicle = vehicle;
@@ -30,11 +30,11 @@ public class IncidentDeploymentVehicle extends BaseEntity {
     @OnDelete(action = OnDeleteAction.CASCADE)
     @JoinColumn(name = "incident_deployment_id")
     @Setter
-    IncidentDeployment incidentDeployment;
+    IncidentDeploymentEntity incidentDeployment;
 
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "vehicle_id")
-    Vehicle vehicle;
+    VehicleEntity vehicle;
 
     @Column(name = "departure_time")
     @Setter
@@ -48,5 +48,5 @@ public class IncidentDeploymentVehicle extends BaseEntity {
             name = "incident_deployment_vehicle_firefighters", joinColumns = @JoinColumn(name = "incident_deployment_vehicle_id"),
             inverseJoinColumns = @JoinColumn(name = "firefighter_id")
     )
-    Set<Firefighter> firefighters;
+    Set<FirefighterEntity> firefighters;
 }
