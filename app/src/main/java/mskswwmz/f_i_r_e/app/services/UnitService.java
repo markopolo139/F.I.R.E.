@@ -3,15 +3,12 @@ package mskswwmz.f_i_r_e.app.services;
 import lombok.AccessLevel;
 import lombok.experimental.FieldDefaults;
 import lombok.val;
+import mskswwmz.f_i_r_e.app.entities.AppIncidentDeployment;
+import mskswwmz.f_i_r_e.app.entities.AppVehicle;
 import mskswwmz.f_i_r_e.app.exceptions.InvalidDispatchTimeWindowHoursException;
-import mskswwmz.f_i_r_e.app.persistence.entities.IncidentDeployment;
-import mskswwmz.f_i_r_e.app.persistence.entities.Unit;
-import mskswwmz.f_i_r_e.app.persistence.entities.Vehicle;
-import mskswwmz.f_i_r_e.app.persistence.repositories.IncidentDeploymentRepository;
-import mskswwmz.f_i_r_e.app.persistence.repositories.UnitRepository;
-import mskswwmz.f_i_r_e.app.services.base.BaseService;
+import mskswwmz.f_i_r_e.app.services.repositories.IncidentDeploymentRepository;
+import mskswwmz.f_i_r_e.app.services.repositories.VehicleRepository;
 import mskswwmz.f_i_r_e.businness.value.VehicleType;
-import mskswwmz.f_i_r_e.app.persistence.repositories.VehicleRepository;
 import mskswwmz.f_i_r_e.businness.value.utils.TimeUtils;
 import org.springframework.stereotype.Service;
 
@@ -23,23 +20,22 @@ import java.util.stream.Collectors;
 
 @Service
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
-public class UnitService extends BaseService<Unit, UnitRepository> {
+public class UnitService {
     VehicleRepository vehicleRepository;
     IncidentDeploymentRepository incidentDeploymentRepository;
 
     public UnitService(
-            UnitRepository unitRepository,
             VehicleRepository vehicleRepository,
             IncidentDeploymentRepository incidentDeploymentRepository
     ) {
-        super(unitRepository);
+
         this.vehicleRepository = vehicleRepository;
         this.incidentDeploymentRepository = incidentDeploymentRepository;
     }
 
     public Map<Integer, VehicleType> getAvailableVehicles(Integer unitId) {
         return vehicleRepository.findByUnitId(unitId).stream()
-                .collect(Collectors.toMap(Vehicle::getId, Vehicle::getType));
+                .collect(Collectors.toMap(AppVehicle::getId, AppVehicle::getType));
     }
 
     public Double calculateUnitDispatchEstimation(Integer unitId, int dispatchTimeWindowHours) {
@@ -53,7 +49,7 @@ public class UnitService extends BaseService<Unit, UnitRepository> {
         final LocalTime from = now.minusHours(dispatchTimeWindowHours);
         final LocalTime to = now.plusHours(dispatchTimeWindowHours);
 
-        List<IncidentDeployment> deployments = incidentDeploymentRepository.findByUnitId(unitId);
+        List<AppIncidentDeployment> deployments = incidentDeploymentRepository.findByUnitId(unitId);
 
         return deployments.stream()
                 .filter(deployment -> TimeUtils.isBetween(deployment.getAlertTime().toLocalTime(), from, to))
