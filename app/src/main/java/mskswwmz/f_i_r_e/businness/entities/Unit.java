@@ -17,4 +17,14 @@ public class Unit {
     List<Firefighter> firefighters;
     List<Vehicle> vehicles;
     List<IncidentDeployment> incidentHistory;
+
+    public void addDeployment(IncidentDeployment d) {
+        incidentHistory.add(d);
+        d.setUnit(this);
+    }
+
+    public void removeDeployment(IncidentDeployment d) {
+        incidentHistory.remove(d);
+        d.setUnit(null);
+    }
 }

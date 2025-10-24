@@ -16,4 +16,14 @@ public class Incident {
     Boolean isFalseAlarm;
     ProcessedReport processedReport;
     List<IncidentDeployment> deployments;
+
+    public void addDeployment(IncidentDeployment d) {
+        deployments.add(d);
+        d.setIncident(this);
+    }
+
+    public void removeDeployment(IncidentDeployment d) {
+        deployments.remove(d);
+        d.setIncident(null);
+    }
 }

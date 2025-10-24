@@ -18,6 +18,7 @@ class IncidentMock {
         val incidents = new ArrayList<AppIncident>();
         val processedReports = ProcessedReportMock.getMockedProcessedReports();
         val vehicles = VehicleMock.getMockedVehicles();
+        val units = UnitMock.getMockedUnits();
         val firefighters = FirefighterMock.getMockedFirefighters();
 
         val incident1Deployment1Vehicle1 = new AppIncidentDeploymentVehicle(1,
@@ -39,6 +40,10 @@ class IncidentMock {
                 2, LocalDateTime.of(2025, 1, 1, 17, 45), List.of(incident1Deployment2Vehicle1)
         );
         val incident1 = new AppIncident(1, false, processedReports.getFirst(), List.of(incident1Deployment1, incident1Deployment2));
+        incident1.addDeployment(incident1Deployment1);
+        units.getFirst().addDeployment(incident1Deployment1);
+        incident1.addDeployment(incident1Deployment2);
+        units.get(1).addDeployment(incident1Deployment2);
 
         val incident2Deployment1Vehicle1 = new AppIncidentDeploymentVehicle(3,
                 vehicles.get(1),
@@ -50,6 +55,8 @@ class IncidentMock {
                 3, LocalDateTime.of(2025, 1, 5, 16, 59), List.of(incident2Deployment1Vehicle1)
         );
         val incident2 = new AppIncident(2, false, processedReports.get(1), List.of(incident2Deployment1));
+        incident2.addDeployment(incident2Deployment1);
+        units.getFirst().addDeployment(incident2Deployment1);
 
         val incident3Deployment1Vehicle1 = new AppIncidentDeploymentVehicle(4,
                 vehicles.get(0),
@@ -72,6 +79,10 @@ class IncidentMock {
                 List.of(incident3Deployment2Vehicle1)
         );
         val incident3 = new AppIncident(3, false, processedReports.get(2), List.of(incident3Deployment1, incident3Deployment2));
+        incident3.addDeployment(incident3Deployment1);
+        units.getFirst().addDeployment(incident3Deployment1);
+        incident3.addDeployment(incident3Deployment2);
+        units.get(1).addDeployment(incident3Deployment2);
 
         val incident4Deployment1Vehicle1 = new AppIncidentDeploymentVehicle(6,
                 vehicles.get(0),
@@ -132,6 +143,14 @@ class IncidentMock {
                 List.of(incident4Deployment4Vehicle1, incident4Deployment4Vehicle2)
         );
         val incident4 = new AppIncident(4, false, processedReports.get(3), List.of(incident4Deployment1, incident4Deployment2, incident4Deployment3, incident4Deployment4));
+        incident4.addDeployment(incident4Deployment1);
+        units.getFirst().addDeployment(incident4Deployment1);
+        incident4.addDeployment(incident4Deployment2);
+        units.get(1).addDeployment(incident4Deployment2);
+        incident4.addDeployment(incident4Deployment3);
+        units.get(3).addDeployment(incident4Deployment3);
+        incident4.addDeployment(incident4Deployment4);
+        units.get(2).addDeployment(incident4Deployment4);
 
         val incident5Deployment1Vehicle1 = new AppIncidentDeploymentVehicle(13,
                 vehicles.get(1),
@@ -170,6 +189,12 @@ class IncidentMock {
                 List.of(incident5Deployment3Vehicle1)
         );
         val incident5 = new AppIncident(5, false, processedReports.get(4), List.of(incident5Deployment1, incident5Deployment2, incident5Deployment3));
+        incident5.addDeployment(incident5Deployment1);
+        units.getFirst().addDeployment(incident5Deployment1);
+        incident5.addDeployment(incident5Deployment2);
+        units.get(1).addDeployment(incident5Deployment2);
+        incident5.addDeployment(incident5Deployment3);
+        units.get(3).addDeployment(incident5Deployment3);
 
         val incident6Deployment1Vehicle1 = new AppIncidentDeploymentVehicle(17,
                 vehicles.get(0),
@@ -182,6 +207,8 @@ class IncidentMock {
                 List.of(incident6Deployment1Vehicle1)
         );
         val incident6 = new AppIncident(6, false, processedReports.get(5), List.of(incident6Deployment1));
+        incident6.addDeployment(incident6Deployment1);
+        units.getFirst().addDeployment(incident6Deployment1);
 
         val incident7Deployment1Vehicle1 = new AppIncidentDeploymentVehicle(18,
                 vehicles.get(1),
@@ -204,6 +231,10 @@ class IncidentMock {
                 List.of(incident7Deployment2Vehicle1)
         );
         val incident7 = new AppIncident(7, false, processedReports.get(6), List.of(incident7Deployment1, incident7Deployment2));
+        incident7.addDeployment(incident7Deployment1);
+        units.getFirst().addDeployment(incident7Deployment1);
+        incident7.addDeployment(incident7Deployment2);
+        units.get(1).addDeployment(incident7Deployment2);
 
         val incident8Deployment1Vehicle1 = new AppIncidentDeploymentVehicle(20,
                 vehicles.get(1),
@@ -258,6 +289,14 @@ class IncidentMock {
                 List.of(incident8Deployment4Vehicle1, incident8Deployment4Vehicle2)
         );
         val incident8 = new AppIncident(8, false, processedReports.get(7), List.of(incident8Deployment1, incident8Deployment2, incident8Deployment3, incident8Deployment4));
+        incident8.addDeployment(incident8Deployment1);
+        units.getFirst().addDeployment(incident8Deployment1);
+        incident8.addDeployment(incident8Deployment2);
+        units.get(1).addDeployment(incident8Deployment2);
+        incident8.addDeployment(incident8Deployment3);
+        units.get(3).addDeployment(incident8Deployment3);
+        incident8.addDeployment(incident8Deployment4);
+        units.get(2).addDeployment(incident8Deployment4);
 
         val incident9Deployment1Vehicle1 = new AppIncidentDeploymentVehicle(26,
                 vehicles.get(1),
@@ -306,6 +345,14 @@ class IncidentMock {
                 List.of(incident9Deployment4Vehicle1)
         );
         val incident9 = new AppIncident(9, false, processedReports.get(8), List.of(incident9Deployment1, incident9Deployment2, incident9Deployment3, incident9Deployment4));
+        incident9.addDeployment(incident9Deployment1);
+        units.getFirst().addDeployment(incident9Deployment1);
+        incident9.addDeployment(incident9Deployment2);
+        units.get(1).addDeployment(incident9Deployment2);
+        incident9.addDeployment(incident9Deployment3);
+        units.get(3).addDeployment(incident9Deployment3);
+        incident9.addDeployment(incident9Deployment4);
+        units.get(2).addDeployment(incident9Deployment4);
 
         val incident10Deployment1Vehicle1 = new AppIncidentDeploymentVehicle(31,
                 vehicles.get(0),
@@ -328,6 +375,10 @@ class IncidentMock {
                 List.of(incident10Deployment2Vehicle1)
         );
         val incident10 = new AppIncident(10, false, processedReports.get(9), List.of(incident10Deployment1, incident10Deployment2));
+        incident10.addDeployment(incident10Deployment1);
+        units.getFirst().addDeployment(incident10Deployment1);
+        incident10.addDeployment(incident10Deployment2);
+        units.get(1).addDeployment(incident10Deployment2);
 
         val incident11Deployment1Vehicle1 = new AppIncidentDeploymentVehicle(33,
                 vehicles.get(0),
@@ -340,6 +391,8 @@ class IncidentMock {
                 List.of(incident11Deployment1Vehicle1)
         );
         val incident11 = new AppIncident(11, false, processedReports.get(10), List.of(incident11Deployment1));
+        incident11.addDeployment(incident11Deployment1);
+        units.getFirst().addDeployment(incident11Deployment1);
 
         val incident12Deployment1Vehicle1 = new AppIncidentDeploymentVehicle(34,
                 vehicles.get(1),
@@ -394,6 +447,14 @@ class IncidentMock {
                 List.of(incident12Deployment4Vehicle1, incident12Deployment4Vehicle2)
         );
         val incident12 = new AppIncident(12, false, processedReports.get(11), List.of(incident12Deployment1, incident12Deployment2, incident12Deployment3, incident12Deployment4));
+        incident12.addDeployment(incident12Deployment1);
+        units.getFirst().addDeployment(incident12Deployment1);
+        incident12.addDeployment(incident12Deployment2);
+        units.get(1).addDeployment(incident12Deployment2);
+        incident12.addDeployment(incident12Deployment3);
+        units.get(3).addDeployment(incident12Deployment3);
+        incident12.addDeployment(incident12Deployment4);
+        units.get(2).addDeployment(incident12Deployment4);
 
         val incident13Deployment1Vehicle1 = new AppIncidentDeploymentVehicle(40,
                 vehicles.get(1),
@@ -406,6 +467,8 @@ class IncidentMock {
                 List.of(incident13Deployment1Vehicle1)
         );
         val incident13 = new AppIncident(13, false, processedReports.get(12), List.of(incident13Deployment1));
+        incident13.addDeployment(incident13Deployment1);
+        units.getFirst().addDeployment(incident13Deployment1);
 
         val incident14Deployment1Vehicle1 = new AppIncidentDeploymentVehicle(41,
                 vehicles.get(1),
@@ -444,7 +507,13 @@ class IncidentMock {
                 List.of(incident14Deployment3Vehicle1)
         );
         val incident14 = new AppIncident(14, false, processedReports.get(13), List.of(incident14Deployment1, incident14Deployment2, incident14Deployment3));
-
+        incident14.addDeployment(incident14Deployment1);
+        units.getFirst().addDeployment(incident14Deployment1);
+        incident14.addDeployment(incident14Deployment2);
+        units.get(1).addDeployment(incident14Deployment2);
+        incident14.addDeployment(incident14Deployment3);
+        units.get(3).addDeployment(incident14Deployment3);
+        
         val incident15Deployment1Vehicle1 = new AppIncidentDeploymentVehicle(45,
                 vehicles.get(1),
                 LocalDateTime.of(2024, 12, 22, 10, 1),
@@ -466,7 +535,11 @@ class IncidentMock {
                 List.of(incident15Deployment2Vehicle1)
         );
         val incident15 = new AppIncident(15, false, processedReports.get(14), List.of(incident15Deployment1, incident15Deployment2));
-
+        incident15.addDeployment(incident15Deployment1);
+        units.getFirst().addDeployment(incident15Deployment1);
+        incident15.addDeployment(incident15Deployment2);
+        units.get(1).addDeployment(incident15Deployment2);
+        
         incidents.add(incident1);
         incidents.add(incident2);
         incidents.add(incident3);

@@ -1,10 +1,8 @@
 package mskswwmz.f_i_r_e.businness.entities;
 
-import lombok.AccessLevel;
-import lombok.AllArgsConstructor;
-import lombok.EqualsAndHashCode;
-import lombok.Getter;
+import lombok.*;
 import lombok.experimental.FieldDefaults;
+import lombok.experimental.NonFinal;
 
 import java.time.LocalDateTime;
 import java.util.List;
@@ -14,6 +12,8 @@ import java.util.List;
 @EqualsAndHashCode
 @Getter
 public class IncidentDeployment {
+    @Setter @NonFinal Incident incident;
+    @Setter @NonFinal Unit unit;
     LocalDateTime alertTime;
     List<IncidentDeploymentVehicle> deployedVehicles;
 }
