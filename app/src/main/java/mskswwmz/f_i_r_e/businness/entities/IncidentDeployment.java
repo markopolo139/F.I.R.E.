@@ -12,8 +12,8 @@ import java.util.List;
 @EqualsAndHashCode
 @Getter
 public class IncidentDeployment {
-    @Setter @NonFinal Incident incident;
-    @Setter @NonFinal Unit unit;
+    @EqualsAndHashCode.Exclude @Setter @NonFinal Incident incident;
+    @EqualsAndHashCode.Exclude @Setter @NonFinal Unit unit;
     @With LocalDateTime alertTime;
     List<IncidentDeploymentVehicle> deployedVehicles;
 }

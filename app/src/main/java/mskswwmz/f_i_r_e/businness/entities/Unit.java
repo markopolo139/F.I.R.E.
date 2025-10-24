@@ -5,9 +5,8 @@ import lombok.*;
 import lombok.experimental.FieldDefaults;
 import lombok.experimental.NonFinal;
 
+import java.util.ArrayList;
 import java.util.List;
-
-import static java.util.Collections.emptyList;
 
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @AllArgsConstructor
@@ -34,7 +33,7 @@ public class Unit {
     @NotNull
     public UnitStatistics getOrCreateStatistics() {
         if (statistics == null) {
-            setStatistics(new UnitStatistics(emptyList()));
+            setStatistics(new UnitStatistics(new ArrayList<>()));
         }
         return statistics;
     }
