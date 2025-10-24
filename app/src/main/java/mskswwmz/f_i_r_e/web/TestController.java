@@ -2,9 +2,11 @@ package mskswwmz.f_i_r_e.web;
 
 import lombok.AllArgsConstructor;
 import lombok.val;
-import mskswwmz.f_i_r_e.app.persistence.entities.*;
-import mskswwmz.f_i_r_e.app.persistence.repositories.*;
+
 import mskswwmz.f_i_r_e.businness.value.*;
+import mskswwmz.f_i_r_e.infrastructure.persistence.entities.*;
+import mskswwmz.f_i_r_e.infrastructure.persistence.repositories.*;
+
 import org.springframework.web.bind.annotation.CrossOrigin;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
