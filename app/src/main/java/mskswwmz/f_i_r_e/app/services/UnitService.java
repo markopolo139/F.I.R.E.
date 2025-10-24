@@ -2,6 +2,8 @@ package mskswwmz.f_i_r_e.app.services;
 
 import lombok.AccessLevel;
 import lombok.experimental.FieldDefaults;
+import lombok.val;
+import mskswwmz.f_i_r_e.app.exceptions.InvalidDispatchTimeWindowHoursException;
 import mskswwmz.f_i_r_e.app.persistence.entities.IncidentDeployment;
 import mskswwmz.f_i_r_e.app.persistence.entities.Unit;
 import mskswwmz.f_i_r_e.app.persistence.entities.Vehicle;
@@ -40,12 +42,16 @@ public class UnitService extends BaseService<Unit, UnitRepository> {
                 .collect(Collectors.toMap(Vehicle::getId, Vehicle::getType));
     }
 
-    public Double calculateEstimatedDispatchTime(Integer unitId, int hoursWindow) {
-        if (hoursWindow < 0 || hoursWindow > 12) throw new IllegalArgumentException("Hours window must be >0 and <12");
+    public Double calculateUnitDispatchEstimation(Integer unitId, int dispatchTimeWindowHours) {
+        val min = 0;
+        val max = 12;
+
+        if (dispatchTimeWindowHours < 0 || dispatchTimeWindowHours > 12)
+            throw new InvalidDispatchTimeWindowHoursException(dispatchTimeWindowHours, min, max);
 
         final LocalTime now = LocalTime.now();
-        final LocalTime from = now.minusHours(hoursWindow);
-        final LocalTime to = now.plusHours(hoursWindow);
+        final LocalTime from = now.minusHours(dispatchTimeWindowHours);
+        final LocalTime to = now.plusHours(dispatchTimeWindowHours);
 
         List<IncidentDeployment> deployments = incidentDeploymentRepository.findByUnitId(unitId);
 
