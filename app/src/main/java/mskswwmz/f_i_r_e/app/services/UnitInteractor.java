@@ -34,12 +34,12 @@ public class UnitInteractor {
     }
 
     public Map<Integer, VehicleType> getAvailableVehicles(Integer unitId) {
-        return vehicleRepository.findByUnitId(unitId).stream()
+        return vehicleRepository.getByUnitId(unitId).stream()
                 .collect(Collectors.toMap(AppVehicle::getId, AppVehicle::getType));
     }
 
     public Double calculateUnitDispatchEstimation(Integer unitId, int dispatchTimeWindowHours) {
-        List<AppIncidentDeployment> deployments = incidentDeploymentRepository.findByUnitId(unitId);
+        List<AppIncidentDeployment> deployments = incidentDeploymentRepository.getByUnitId(unitId);
 
         return unitService.calculateUnitDispatchEstimation(
                 deployments.stream().map(IncidentDeployment.class::cast).collect(Collectors.toList()), dispatchTimeWindowHours
