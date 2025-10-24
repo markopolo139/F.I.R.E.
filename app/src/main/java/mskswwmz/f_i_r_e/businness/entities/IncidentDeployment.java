@@ -15,5 +15,5 @@ public class IncidentDeployment {
     @EqualsAndHashCode.Exclude @Setter @NonFinal Incident incident;
     @EqualsAndHashCode.Exclude @Setter @NonFinal Unit unit;
     @With LocalDateTime alertTime;
-    List<IncidentDeploymentVehicle> deployedVehicles;
+    @With List<IncidentDeploymentVehicle> deployedVehicles;
 }
