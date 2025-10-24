@@ -15,12 +15,12 @@ import static org.mockito.Mockito.*;
 
 @FieldDefaults(level = AccessLevel.PRIVATE)
 @ExtendWith(MockitoExtension.class)
-class UnitServiceTest {
+class UnitInteractorTest {
     @Mock
     VehicleRepository vehicleRepository;
 
     @InjectMocks
-    UnitService unitService;
+    UnitInteractor unitInteractor;
 
     @Test
     void testGetAvailableVehicles() {
@@ -28,7 +28,7 @@ class UnitServiceTest {
 
         when(vehicleRepository.findByUnitId(1)).thenReturn(vehicles);
 
-        val result = unitService.getAvailableVehicles(1);
+        val result = unitInteractor.getAvailableVehicles(1);
 
         assertEquals(vehicles.size(), result.size());
 

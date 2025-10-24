@@ -1,4 +1,4 @@
-package mskswwmz.f_i_r_e.app.exceptions;
+package mskswwmz.f_i_r_e.infrastructure.exceptions;
 
 import lombok.AccessLevel;
 import lombok.Getter;

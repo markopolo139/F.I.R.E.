@@ -1,0 +1,33 @@
+package mskswwmz.f_i_r_e.businness.services;
+
+import lombok.val;
+import mskswwmz.f_i_r_e.businness.exceptions.InvalidDispatchTimeWindowHoursException;
+import mskswwmz.f_i_r_e.businness.entities.IncidentDeployment;
+import mskswwmz.f_i_r_e.businness.value.utils.TimeUtils;
+
+import java.time.Duration;
+import java.time.LocalTime;
+import java.util.List;
+
+public class UnitService {
+    public Double calculateUnitDispatchEstimation(List<IncidentDeployment> deployments, int dispatchTimeWindowHours) {
+        val minWindowHour = 0;
+        val maxWindowHour = 12;
+
+        if (dispatchTimeWindowHours < minWindowHour || dispatchTimeWindowHours > maxWindowHour)
+            throw new InvalidDispatchTimeWindowHoursException(dispatchTimeWindowHours, minWindowHour, maxWindowHour);
+
+        final LocalTime now = LocalTime.now();
+        final LocalTime from = now.minusHours(dispatchTimeWindowHours);
+        final LocalTime to = now.plusHours(dispatchTimeWindowHours);
+
+        return deployments.stream()
+                .filter(deployment -> TimeUtils.isBetween(deployment.getAlertTime().toLocalTime(), from, to))
+                .flatMap(deployment -> deployment.getDeployedVehicles().stream()
+                        .filter(deploymentVehicle -> deploymentVehicle.getDepartureTime() != null)
+                        .map(deploymentVehicle -> Duration.between(deployment.getAlertTime(), deploymentVehicle.getDepartureTime()).toSeconds()))
+                .mapToLong(Long::longValue)
+                .average()
+                .orElse(0);
+    }
+}

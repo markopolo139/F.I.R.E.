@@ -3,11 +3,12 @@ package mskswwmz.f_i_r_e.app.services;
 import lombok.AccessLevel;
 import lombok.experimental.FieldDefaults;
 import lombok.val;
-import mskswwmz.f_i_r_e.app.mocks.IncidentMock;
-import mskswwmz.f_i_r_e.app.persistence.entities.*;
-import mskswwmz.f_i_r_e.app.persistence.repositories.IncidentDeploymentRepository;
-import mskswwmz.f_i_r_e.app.persistence.repositories.IncidentRepository;
-import mskswwmz.f_i_r_e.app.persistence.repositories.UnitRepository;
+import mskswwmz.f_i_r_e.infrastructure.persistence.entities.Incident;
+import mskswwmz.f_i_r_e.infrastructure.persistence.entities.IncidentDeployment;
+import mskswwmz.f_i_r_e.infrastructure.persistence.entities.Unit;
+import mskswwmz.f_i_r_e.infrastructure.persistence.repositories.IncidentDeploymentJPARepository;
+import mskswwmz.f_i_r_e.infrastructure.persistence.repositories.IncidentJPARepository;
+import mskswwmz.f_i_r_e.infrastructure.persistence.repositories.UnitJPARepository;
 import mskswwmz.f_i_r_e.businness.value.TimeSlot;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -28,13 +29,13 @@ import static org.mockito.Mockito.*;
 @ExtendWith(MockitoExtension.class)
 class IncidentServiceTest {
     @Mock
-    IncidentRepository incidentRepository;
+    IncidentJPARepository incidentRepository;
 
     @Mock
-    UnitRepository unitRepository;
+    UnitJPARepository unitRepository;
 
     @Mock
-    IncidentDeploymentRepository incidentDeploymentRepository;
+    IncidentDeploymentJPARepository incidentDeploymentRepository;
 
     @InjectMocks
     IncidentService incidentService;

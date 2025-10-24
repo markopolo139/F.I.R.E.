@@ -2,11 +2,12 @@ package mskswwmz.f_i_r_e.app.services;
 
 import lombok.AccessLevel;
 import lombok.experimental.FieldDefaults;
-import mskswwmz.f_i_r_e.app.persistence.entities.*;
-import mskswwmz.f_i_r_e.app.persistence.repositories.IncidentDeploymentRepository;
-import mskswwmz.f_i_r_e.app.persistence.repositories.IncidentRepository;
-import mskswwmz.f_i_r_e.app.persistence.repositories.UnitRepository;
-import mskswwmz.f_i_r_e.app.services.base.BaseService;
+import mskswwmz.f_i_r_e.app.entities.AppIncidentDeployment;
+import mskswwmz.f_i_r_e.app.entities.AppUnit;
+import mskswwmz.f_i_r_e.app.entities.AppUnitStatistics;
+import mskswwmz.f_i_r_e.app.services.repositories.IncidentDeploymentRepository;
+import mskswwmz.f_i_r_e.app.services.repositories.UnitRepository;
+import mskswwmz.f_i_r_e.businness.entities.Unit;
 import mskswwmz.f_i_r_e.businness.value.TimeSlot;
 import org.springframework.stereotype.Service;
 
@@ -17,21 +18,19 @@ import java.util.stream.Collectors;
 
 @Service
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
-public class IncidentService extends BaseService<Incident, IncidentRepository> {
+public class IncidentService {
     UnitRepository unitRepository;
     IncidentDeploymentRepository incidentDeploymentRepository;
 
-    public IncidentService(IncidentRepository incidentRepository, UnitRepository unitRepository, IncidentDeploymentRepository incidentDeploymentRepository) {
-        super(incidentRepository);
+    public IncidentService(UnitRepository unitRepository, IncidentDeploymentRepository incidentDeploymentRepository) {
         this.unitRepository = unitRepository;
         this.incidentDeploymentRepository = incidentDeploymentRepository;
     }
 
     public void calculateAllUnitsDispatchEstimations() {
-        record UnitEstimatedDispatchTimes(Unit unit, TimeSlot timeSlot, long seconds) {
-        }
+        record UnitEstimatedDispatchTimes(Unit unit, TimeSlot timeSlot, long seconds) { }
 
-        List<IncidentDeployment> incidentDeployments = incidentDeploymentRepository.findAllWithUnitStatistics();
+        List<AppIncidentDeployment> incidentDeployments = incidentDeploymentRepository.findAllWithUnitStatistics();
 
         Map<Unit, Map<TimeSlot, Double>> unitsDispatchEstimationsMap = incidentDeployments.stream()
                 .flatMap(deployment -> deployment.getDeployedVehicles().stream()
@@ -53,7 +52,7 @@ public class IncidentService extends BaseService<Incident, IncidentRepository> {
                 ));
 
         unitsDispatchEstimationsMap.forEach((unit, timeSlotMap) -> {
-            UnitStatistics stats = unit.getOrCreateStatistics();
+            AppUnitStatistics stats = unit.getOrCreateStatistics();
 
             timeSlotMap.forEach((timeSlot, estimatedSeconds) -> {
                 UnitStatisticsDispatchEstimation dispatchEstimation = stats.getOrCreateDispatchEstimation(timeSlot);
