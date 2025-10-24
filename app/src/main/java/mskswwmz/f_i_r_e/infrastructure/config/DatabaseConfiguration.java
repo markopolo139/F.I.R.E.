@@ -1,4 +1,4 @@
-package mskswwmz.f_i_r_e.app.config;
+package mskswwmz.f_i_r_e.infrastructure.config;
 
 import lombok.AccessLevel;
 import lombok.experimental.FieldDefaults;

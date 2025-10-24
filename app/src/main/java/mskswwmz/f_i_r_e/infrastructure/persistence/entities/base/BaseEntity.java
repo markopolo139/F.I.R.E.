@@ -1,4 +1,4 @@
-package mskswwmz.f_i_r_e.app.persistence.entities.base;
+package mskswwmz.f_i_r_e.infrastructure.persistence.entities.base;
 
 import jakarta.persistence.*;
 import lombok.AccessLevel;

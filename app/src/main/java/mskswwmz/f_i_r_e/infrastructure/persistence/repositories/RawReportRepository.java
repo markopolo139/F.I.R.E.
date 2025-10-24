@@ -1,6 +1,6 @@
-package mskswwmz.f_i_r_e.app.persistence.repositories;
+package mskswwmz.f_i_r_e.infrastructure.persistence.repositories;
 
-import mskswwmz.f_i_r_e.app.persistence.entities.RawReport;
+import mskswwmz.f_i_r_e.infrastructure.persistence.entities.RawReport;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Repository;
 

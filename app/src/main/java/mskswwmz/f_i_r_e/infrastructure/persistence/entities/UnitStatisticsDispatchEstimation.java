@@ -1,9 +1,9 @@
-package mskswwmz.f_i_r_e.app.persistence.entities;
+package mskswwmz.f_i_r_e.infrastructure.persistence.entities;
 
 import jakarta.persistence.*;
 import lombok.*;
 import lombok.experimental.FieldDefaults;
-import mskswwmz.f_i_r_e.app.persistence.entities.base.BaseEntity;
+import mskswwmz.f_i_r_e.infrastructure.persistence.entities.base.BaseEntity;
 import mskswwmz.f_i_r_e.businness.value.TimeSlot;
 
 @Entity
