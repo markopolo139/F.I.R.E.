@@ -9,7 +9,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 import static java.util.Collections.emptyList;
-import static mskswwmz.f_i_r_e.app.services.IncidentMock.getMockedIncidents;
+import static mskswwmz.f_i_r_e.app.services.IncidentMock.*;
 
 @UtilityClass
 class UnitMock {

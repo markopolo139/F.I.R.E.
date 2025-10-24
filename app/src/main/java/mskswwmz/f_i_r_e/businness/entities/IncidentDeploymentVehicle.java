@@ -1,9 +1,6 @@
 package mskswwmz.f_i_r_e.businness.entities;
 
-import lombok.AccessLevel;
-import lombok.AllArgsConstructor;
-import lombok.EqualsAndHashCode;
-import lombok.Getter;
+import lombok.*;
 import lombok.experimental.FieldDefaults;
 
 import java.time.LocalDateTime;
@@ -15,7 +12,7 @@ import java.util.List;
 @Getter
 public class IncidentDeploymentVehicle {
     Vehicle vehicle;
-    LocalDateTime departureTime;
-    LocalDateTime arrivalTime;
+    @With LocalDateTime departureTime;
+    @With LocalDateTime arrivalTime;
     List<Firefighter> firefighters;
 }

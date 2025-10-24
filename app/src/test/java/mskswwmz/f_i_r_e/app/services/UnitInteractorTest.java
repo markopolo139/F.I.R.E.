@@ -26,7 +26,7 @@ class UnitInteractorTest {
     void testGetAvailableVehicles() {
         val vehicles = VehicleMock.getMockedVehicles();
 
-        when(vehicleRepository.findByUnitId(1)).thenReturn(vehicles);
+        when(vehicleRepository.getByUnitId(1)).thenReturn(vehicles);
 
         val result = unitInteractor.getAvailableVehicles(1);
 
@@ -40,7 +40,7 @@ class UnitInteractorTest {
             );
         }
 
-        verify(vehicleRepository, times(1)).findByUnitId(1);
+        verify(vehicleRepository, times(1)).getByUnitId(1);
         verifyNoMoreInteractions(vehicleRepository);
     }
 }

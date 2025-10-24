@@ -14,6 +14,6 @@ import java.util.List;
 public class IncidentDeployment {
     @Setter @NonFinal Incident incident;
     @Setter @NonFinal Unit unit;
-    LocalDateTime alertTime;
+    @With LocalDateTime alertTime;
     List<IncidentDeploymentVehicle> deployedVehicles;
 }
