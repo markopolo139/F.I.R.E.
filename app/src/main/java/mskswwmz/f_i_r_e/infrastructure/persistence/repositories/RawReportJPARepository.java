@@ -1,9 +1,9 @@
 package mskswwmz.f_i_r_e.infrastructure.persistence.repositories;
 
-import mskswwmz.f_i_r_e.app.services.repositories.RawReportRepository;
-import mskswwmz.f_i_r_e.infrastructure.persistence.entities.RawReportEntity;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Repository;
 
+import mskswwmz.f_i_r_e.infrastructure.persistence.entities.RawReportEntity;
+
 @Repository
-public interface RawReportJPARepository extends JpaRepository<RawReportEntity, Integer>, RawReportRepository { }
+public interface RawReportJPARepository extends JpaRepository<RawReportEntity, Integer> { }

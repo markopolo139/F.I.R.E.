@@ -1,4 +1,4 @@
-package mskswwmz.f_i_r_e.infrastructure.persistence.repositories;
+package mskswwmz.f_i_r_e.infrastructure.services.repositories;
 
 import lombok.experimental.UtilityClass;
 
