@@ -1,6 +1,5 @@
 package mskswwmz.f_i_r_e.infrastructure.services.repositories;
 
-import jakarta.annotation.Nullable;
 import lombok.experimental.UtilityClass;
 
 import java.util.ArrayList;
@@ -94,11 +93,7 @@ class EntityConverter {
         );
     }
 
-    UnitEntity unitToEntity(@Nullable AppUnit unit) {
-        if(unit == null) {
-            return null;
-        }
-
+    UnitEntity unitToEntity(AppUnit unit) {
         UnitEntity unitEntity = new UnitEntity(unit.getId(), unit.getName(), unit.getLocation());
 
         if (unit.getStatistics() != null) {
@@ -115,7 +110,13 @@ class EntityConverter {
                 .forEach(unitEntity::addVehicle);
 
         unit.getIncidentHistory().stream()
-                .map(i -> incidentDeploymentToEntity((AppIncidentDeployment) i, incidentToEntity((AppIncident) i.getIncident())))
+                .map(i -> {
+                    IncidentDeploymentEntity entity = incidentDeploymentToEntity((AppIncidentDeployment) i);
+                    if (i.getIncident() != null) {
+                        entity.setIncident(incidentToEntity((AppIncident) i.getIncident()));
+                    }
+                    return entity;
+                })
                 .forEach(unitEntity::addIncidentDeployment);
 
         return unitEntity;
@@ -268,11 +269,7 @@ class EntityConverter {
         return deployment;
     }
 
-    IncidentEntity incidentToEntity(@Nullable AppIncident incident) {
-        if (incident == null) {
-            return null;
-        }
-
+    IncidentEntity incidentToEntity(AppIncident incident) {
         IncidentEntity incidentEntity = new IncidentEntity(
                 incident.getId(),
                 incident.getIsFalseAlarm(),
@@ -281,8 +278,13 @@ class EntityConverter {
         );
 
         incident.getDeployments().stream()
-                .map(d ->
-                        incidentDeploymentToEntity((AppIncidentDeployment) d, unitToEntity((AppUnit) d.getUnit())))
+                .map(d -> {
+                    IncidentDeploymentEntity entity = incidentDeploymentToEntity((AppIncidentDeployment) d);
+                    if (d.getUnit() != null) {
+                        entity.setUnit(unitToEntity((AppUnit) d.getUnit()));
+                    }
+                    return entity;
+                })
                 .forEach(incidentEntity::addDeployment);
 
         return incidentEntity;
