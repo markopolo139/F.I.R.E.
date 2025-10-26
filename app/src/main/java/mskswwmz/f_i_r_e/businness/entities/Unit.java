@@ -1,5 +1,6 @@
 package mskswwmz.f_i_r_e.businness.entities;
 
+import jakarta.annotation.Nullable;
 import jakarta.validation.constraints.NotNull;
 import lombok.*;
 import lombok.experimental.FieldDefaults;
@@ -15,7 +16,7 @@ import java.util.List;
 public class Unit {
     String name;
     String location;
-    @NonFinal @Setter UnitStatistics statistics;
+    @NonFinal @Setter @Nullable UnitStatistics statistics;
     List<Firefighter> firefighters;
     List<Vehicle> vehicles;
     List<IncidentDeployment> incidentHistory;

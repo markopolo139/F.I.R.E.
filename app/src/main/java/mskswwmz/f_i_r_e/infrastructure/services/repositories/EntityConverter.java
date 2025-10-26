@@ -1,5 +1,6 @@
 package mskswwmz.f_i_r_e.infrastructure.services.repositories;
 
+import jakarta.annotation.Nullable;
 import lombok.experimental.UtilityClass;
 
 import java.util.ArrayList;
@@ -13,118 +14,62 @@ import mskswwmz.f_i_r_e.infrastructure.persistence.entities.*;
 class EntityConverter {
 
     FirefighterEntity firefighterToEntity(AppFirefighter firefighter) {
-        if (firefighter == null) {
-            return null;
-        }
-
         return new FirefighterEntity(firefighter.getId(), null, firefighter.getTrainings());
     }
 
     FirefighterEntity firefighterToEntity(AppFirefighter firefighter, UnitEntity unit) {
-        if (firefighter == null) {
-            return null;
-        }
-
         return new FirefighterEntity(firefighter.getId(), unit, firefighter.getTrainings());
     }
 
     AppFirefighter firefighterFromEntity(FirefighterEntity entity) {
-        if (entity == null) {
-            return null;
-        }
-
         return new AppFirefighter(entity.getId(), entity.getTrainings());
     }
 
     VehicleEntity vehicleToEntity(AppVehicle vehicle) {
-        if (vehicle == null) {
-            return null;
-        }
-
         return new VehicleEntity(vehicle.getId(), null, vehicle.getType(), vehicle.getOffroadCapability());
     }
 
     VehicleEntity vehicleToEntity(AppVehicle vehicle,  UnitEntity unit) {
-        if (vehicle == null) {
-            return null;
-        }
-
         return new VehicleEntity(vehicle.getId(), unit, vehicle.getType(), vehicle.getOffroadCapability());
     }
 
     AppVehicle vehicleFromEntity(VehicleEntity entity) {
-        if (entity == null) {
-            return null;
-        }
-
         return new AppVehicle(entity.getId(), entity.getType(), entity.getOffroadCapability());
     }
 
     RawReportEntity rawReportToEntity(AppRawReport rawReport) {
-        if (rawReport == null) {
-            return null;
-        }
-
         return new RawReportEntity(rawReport.getId(), rawReport.getReportTime(), rawReport.getLocation(), rawReport.getDescription());
     }
 
     AppRawReport rawReportFromEntity(RawReportEntity entity) {
-        if (entity == null) {
-            return null;
-        }
-
         return new AppRawReport(entity.getId(), entity.getReportTime(), entity.getLocation(), entity.getDescription());
     }
 
     ProcessedReportEntity processedReportToEntity(AppProcessedReport processedReport) {
-        if (processedReport == null) {
-            return null;
-        }
-
         RawReportEntity rawReportEntity = rawReportToEntity((AppRawReport) processedReport.getRawReport());
         return new ProcessedReportEntity(processedReport.getId(), processedReport.getCasualtyQuantityType(), rawReportEntity, new HashSet<>(processedReport.getIncidentTypes()));
     }
 
     AppProcessedReport processedReportFromEntity(ProcessedReportEntity entity) {
-        if (entity == null) {
-            return null;
-        }
-
         AppRawReport appRawReport = rawReportFromEntity(entity.getRawReport());
         return new AppProcessedReport(entity.getId(), entity.getCasualtyQuantityType(), appRawReport, entity.getIncidentTypes().stream().toList());
     }
 
     UnitStatisticsDispatchEstimationEntity unitStatisticsDispatchEstimationToEntity(AppUnitStatisticsDispatchEstimation estimation) {
-        if (estimation == null) {
-            return null;
-        }
-
         return new UnitStatisticsDispatchEstimationEntity(estimation.getId(), null, estimation.getTimeSlot(), estimation.getSeconds());
     }
 
     UnitStatisticsDispatchEstimationEntity unitStatisticsDispatchEstimationToEntity(
             AppUnitStatisticsDispatchEstimation estimation, UnitStatisticsEntity unitStatistics
     ) {
-        if (estimation == null) {
-            return null;
-        }
-
         return new UnitStatisticsDispatchEstimationEntity(estimation.getId(), unitStatistics, estimation.getTimeSlot(), estimation.getSeconds());
     }
 
     AppUnitStatisticsDispatchEstimation unitStatisticsDispatchEstimationFromEntity(UnitStatisticsDispatchEstimationEntity entity) {
-        if (entity == null) {
-            return null;
-        }
-
         return new AppUnitStatisticsDispatchEstimation(entity.getId(), entity.getTimeSlot(), entity.getSeconds());
     }
 
     UnitStatisticsEntity unitStatisticsToEntity(AppUnitStatistics statistics) {
-        if (statistics == null) {
-            return null;
-        }
-
         UnitStatisticsEntity entity = new UnitStatisticsEntity(statistics.getId(), null, new HashSet<>());
         statistics.getDispatchEstimations().stream()
                 .map(e -> unitStatisticsDispatchEstimationToEntity((AppUnitStatisticsDispatchEstimation) e))
@@ -133,10 +78,6 @@ class EntityConverter {
     }
 
     UnitStatisticsEntity unitStatisticsToEntity(AppUnitStatistics statistics, UnitEntity unit) {
-        if (statistics == null) {
-            return null;
-        }
-
         UnitStatisticsEntity entity = new UnitStatisticsEntity(statistics.getId(), unit, new HashSet<>());
         statistics.getDispatchEstimations().stream()
                 .map(e -> unitStatisticsDispatchEstimationToEntity((AppUnitStatisticsDispatchEstimation) e))
@@ -145,10 +86,6 @@ class EntityConverter {
     }
 
     AppUnitStatistics unitStatisticsFromEntity(UnitStatisticsEntity entity) {
-        if (entity == null) {
-            return null;
-        }
-
         return new AppUnitStatistics(
                 entity.getId(),
                 entity.getDispatchEstimations().stream()
@@ -157,8 +94,8 @@ class EntityConverter {
         );
     }
 
-    UnitEntity unitToEntity(AppUnit unit) {
-        if (unit == null) {
+    UnitEntity unitToEntity(@Nullable AppUnit unit) {
+        if(unit == null) {
             return null;
         }
 
@@ -178,7 +115,7 @@ class EntityConverter {
                 .forEach(unitEntity::addVehicle);
 
         unit.getIncidentHistory().stream()
-                .map(i -> incidentDeploymentToEntity((AppIncidentDeployment) i))
+                .map(i -> incidentDeploymentToEntity((AppIncidentDeployment) i, incidentToEntity((AppIncident) i.getIncident())))
                 .forEach(unitEntity::addIncidentDeployment);
 
         return unitEntity;
@@ -205,7 +142,7 @@ class EntityConverter {
         entity.getFirefighters().forEach(f -> appUnit.getFirefighters().add(firefighterFromEntity(f)));
         entity.getVehicles().forEach(v -> appUnit.getVehicles().add(vehicleFromEntity(v)));
         entity.getIncidentHistory().forEach(i -> {
-            AppIncidentDeployment deployment = incidentDeploymentFromEntity(i, false, true);
+            AppIncidentDeployment deployment = incidentDeploymentFromEntity(i, true, false);
             appUnit.addDeployment(deployment);
         });
 
@@ -213,10 +150,6 @@ class EntityConverter {
     }
 
     IncidentDeploymentVehicleEntity incidentDeploymentVehicleToEntity(AppIncidentDeploymentVehicle deploymentVehicle) {
-        if (deploymentVehicle == null) {
-            return null;
-        }
-
         return new IncidentDeploymentVehicleEntity(
                 deploymentVehicle.getId(),
                 null,
@@ -228,10 +161,6 @@ class EntityConverter {
     }
 
     IncidentDeploymentVehicleEntity incidentDeploymentVehicleToEntity(AppIncidentDeploymentVehicle deploymentVehicle, IncidentDeploymentEntity incidentDeployment) {
-        if (deploymentVehicle == null) {
-            return null;
-        }
-
         return new IncidentDeploymentVehicleEntity(
                 deploymentVehicle.getId(),
                 incidentDeployment,
@@ -243,10 +172,6 @@ class EntityConverter {
     }
 
     AppIncidentDeploymentVehicle incidentDeploymentVehicleFromEntity(IncidentDeploymentVehicleEntity entity) {
-        if (entity == null) {
-            return null;
-        }
-
         return new AppIncidentDeploymentVehicle(
                 entity.getId(),
                 vehicleFromEntity(entity.getVehicle()),
@@ -257,10 +182,6 @@ class EntityConverter {
     }
 
     IncidentDeploymentEntity incidentDeploymentToEntity(AppIncidentDeployment deployment) {
-        if (deployment == null) {
-            return null;
-        }
-
         IncidentDeploymentEntity entity = new IncidentDeploymentEntity(
                 deployment.getId(),
                 null,
@@ -277,10 +198,6 @@ class EntityConverter {
     }
 
     IncidentDeploymentEntity incidentDeploymentToEntity(AppIncidentDeployment deployment, UnitEntity unit) {
-        if (deployment == null) {
-            return null;
-        }
-
         IncidentDeploymentEntity entity = new IncidentDeploymentEntity(
                 deployment.getId(),
                 null,
@@ -296,10 +213,6 @@ class EntityConverter {
     }
 
     IncidentDeploymentEntity incidentDeploymentToEntity(AppIncidentDeployment deployment, IncidentEntity incident) {
-        if (deployment == null) {
-            return null;
-        }
-
         IncidentDeploymentEntity entity = new IncidentDeploymentEntity(
                 deployment.getId(),
                 incident,
@@ -315,10 +228,6 @@ class EntityConverter {
     }
 
     IncidentDeploymentEntity incidentDeploymentToEntity(AppIncidentDeployment deployment, IncidentEntity incident, UnitEntity unit) {
-        if (deployment == null) {
-            return null;
-        }
-
         IncidentDeploymentEntity entity = new IncidentDeploymentEntity(
                 deployment.getId(),
                 incident,
@@ -338,10 +247,6 @@ class EntityConverter {
     }
 
     AppIncidentDeployment incidentDeploymentFromEntity(IncidentDeploymentEntity entity, boolean convertIncident, boolean convertUnit) {
-        if (entity == null) {
-            return null;
-        }
-
         AppIncidentDeployment deployment = new AppIncidentDeployment(
                 entity.getId(),
                 entity.getAlertTime(),
@@ -363,7 +268,7 @@ class EntityConverter {
         return deployment;
     }
 
-    IncidentEntity incidentToEntity(AppIncident incident) {
+    IncidentEntity incidentToEntity(@Nullable AppIncident incident) {
         if (incident == null) {
             return null;
         }
@@ -376,7 +281,8 @@ class EntityConverter {
         );
 
         incident.getDeployments().stream()
-                .map(d -> incidentDeploymentToEntity((AppIncidentDeployment) d, unitToEntity((AppUnit) d.getUnit())))
+                .map(d ->
+                        incidentDeploymentToEntity((AppIncidentDeployment) d, unitToEntity((AppUnit) d.getUnit())))
                 .forEach(incidentEntity::addDeployment);
 
         return incidentEntity;
@@ -387,10 +293,6 @@ class EntityConverter {
     }
 
     AppIncident incidentFromEntity(IncidentEntity entity, boolean convertDeployments) {
-        if (entity == null) {
-            return null;
-        }
-
         AppIncident appIncident = new AppIncident(
                 entity.getId(),
                 entity.getIsFalseAlarm(),
@@ -398,7 +300,7 @@ class EntityConverter {
                 new ArrayList<>()
         );
 
-        if (convertDeployments && entity.getDeployments() != null) {
+        if (convertDeployments) {
             entity.getDeployments().forEach(d -> {
                 AppIncidentDeployment deployment = incidentDeploymentFromEntity(d, false, true);
                 appIncident.addDeployment(deployment);

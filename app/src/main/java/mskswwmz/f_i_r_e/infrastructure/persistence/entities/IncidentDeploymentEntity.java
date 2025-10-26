@@ -1,16 +1,18 @@
 package mskswwmz.f_i_r_e.infrastructure.persistence.entities;
 
+import jakarta.annotation.Nullable;
 import jakarta.persistence.*;
 import jakarta.validation.constraints.NotNull;
 import lombok.*;
 import lombok.experimental.FieldDefaults;
-import mskswwmz.f_i_r_e.infrastructure.persistence.entities.base.BaseEntity;
 import org.hibernate.annotations.ColumnDefault;
 import org.hibernate.annotations.OnDelete;
 import org.hibernate.annotations.OnDeleteAction;
 
 import java.time.LocalDateTime;
 import java.util.Set;
+
+import mskswwmz.f_i_r_e.infrastructure.persistence.entities.base.BaseEntity;
 
 @Entity
 @Table(name = "incident_deployment", uniqueConstraints = @UniqueConstraint(columnNames = {"incident_id", "unit_id"}))
@@ -31,12 +33,14 @@ public class IncidentDeploymentEntity extends BaseEntity {
     @OnDelete(action = OnDeleteAction.CASCADE)
     @JoinColumn(name = "incident_id", nullable = false)
     @Setter
+    @Nullable
     IncidentEntity incident;
 
     @ManyToOne(fetch = FetchType.LAZY)
     @OnDelete(action = OnDeleteAction.CASCADE)
     @JoinColumn(name = "unit_id", nullable = false)
     @Setter
+    @Nullable
     UnitEntity unit;
 
     @NotNull
