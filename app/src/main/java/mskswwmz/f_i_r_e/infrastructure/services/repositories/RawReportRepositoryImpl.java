@@ -8,7 +8,7 @@ import org.springframework.stereotype.Component;
 import mskswwmz.f_i_r_e.app.services.repositories.RawReportRepository;
 import mskswwmz.f_i_r_e.infrastructure.persistence.repositories.RawReportJPARepository;
 
-@FieldDefaults(level = AccessLevel.PRIVATE)
+@FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @RequiredArgsConstructor
 @Component
 public class RawReportRepositoryImpl implements RawReportRepository {

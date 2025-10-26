@@ -12,7 +12,7 @@ import mskswwmz.f_i_r_e.app.entities.AppVehicle;
 import mskswwmz.f_i_r_e.app.services.repositories.VehicleRepository;
 import mskswwmz.f_i_r_e.infrastructure.persistence.repositories.VehicleJPARepository;
 
-@FieldDefaults(level = AccessLevel.PRIVATE)
+@FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @RequiredArgsConstructor
 @Component
 public class VehicleRepositoryImpl implements VehicleRepository {

@@ -12,7 +12,7 @@ import mskswwmz.f_i_r_e.app.entities.AppIncidentDeployment;
 import mskswwmz.f_i_r_e.app.services.repositories.IncidentDeploymentRepository;
 import mskswwmz.f_i_r_e.infrastructure.persistence.repositories.IncidentDeploymentJPARepository;
 
-@FieldDefaults(level = AccessLevel.PRIVATE)
+@FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @RequiredArgsConstructor
 @Component
 public class IncidentDeploymentRepositoryImpl implements IncidentDeploymentRepository {

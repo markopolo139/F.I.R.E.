@@ -11,7 +11,7 @@ import mskswwmz.f_i_r_e.app.entities.AppUnit;
 import mskswwmz.f_i_r_e.app.services.repositories.UnitRepository;
 import mskswwmz.f_i_r_e.infrastructure.persistence.repositories.UnitJPARepository;
 
-@FieldDefaults(level = AccessLevel.PRIVATE)
+@FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @RequiredArgsConstructor
 @Component
 public class UnitRepositoryImpl implements UnitRepository {
