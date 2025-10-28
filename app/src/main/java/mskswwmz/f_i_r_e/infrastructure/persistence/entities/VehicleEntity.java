@@ -4,11 +4,12 @@ import jakarta.persistence.*;
 import jakarta.validation.constraints.NotNull;
 import lombok.*;
 import lombok.experimental.FieldDefaults;
-import mskswwmz.f_i_r_e.infrastructure.persistence.entities.base.BaseEntity;
-import mskswwmz.f_i_r_e.businness.value.VehicleOffroadCapability;
-import mskswwmz.f_i_r_e.businness.value.VehicleType;
 import org.hibernate.annotations.OnDelete;
 import org.hibernate.annotations.OnDeleteAction;
+
+import mskswwmz.f_i_r_e.businness.value.VehicleOffroadCapability;
+import mskswwmz.f_i_r_e.businness.value.VehicleType;
+import mskswwmz.f_i_r_e.infrastructure.persistence.entities.base.BaseEntity;
 
 @Entity
 @Table(name = "vehicle")

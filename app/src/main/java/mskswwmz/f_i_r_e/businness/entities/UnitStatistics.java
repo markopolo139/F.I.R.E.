@@ -2,9 +2,10 @@ package mskswwmz.f_i_r_e.businness.entities;
 
 import lombok.*;
 import lombok.experimental.FieldDefaults;
-import mskswwmz.f_i_r_e.businness.value.TimeSlot;
 
 import java.util.List;
+
+import mskswwmz.f_i_r_e.businness.value.TimeSlot;
 
 @FieldDefaults(level = AccessLevel.PROTECTED)
 @AllArgsConstructor

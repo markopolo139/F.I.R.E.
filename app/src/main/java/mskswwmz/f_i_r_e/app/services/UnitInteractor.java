@@ -2,6 +2,12 @@ package mskswwmz.f_i_r_e.app.services;
 
 import lombok.AccessLevel;
 import lombok.experimental.FieldDefaults;
+import org.springframework.stereotype.Service;
+
+import java.util.List;
+import java.util.Map;
+import java.util.stream.Collectors;
+
 import mskswwmz.f_i_r_e.app.entities.AppIncidentDeployment;
 import mskswwmz.f_i_r_e.app.entities.AppVehicle;
 import mskswwmz.f_i_r_e.app.services.repositories.IncidentDeploymentRepository;
@@ -9,11 +15,6 @@ import mskswwmz.f_i_r_e.app.services.repositories.VehicleRepository;
 import mskswwmz.f_i_r_e.businness.entities.IncidentDeployment;
 import mskswwmz.f_i_r_e.businness.services.UnitService;
 import mskswwmz.f_i_r_e.businness.value.VehicleType;
-import org.springframework.stereotype.Service;
-
-import java.util.List;
-import java.util.Map;
-import java.util.stream.Collectors;
 
 @Service
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)

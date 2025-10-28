@@ -3,12 +3,13 @@ package mskswwmz.f_i_r_e.infrastructure.persistence.entities;
 import jakarta.persistence.*;
 import lombok.*;
 import lombok.experimental.FieldDefaults;
-import mskswwmz.f_i_r_e.infrastructure.persistence.entities.base.BaseEntity;
 import org.hibernate.annotations.OnDelete;
 import org.hibernate.annotations.OnDeleteAction;
 
 import java.time.LocalDateTime;
 import java.util.Set;
+
+import mskswwmz.f_i_r_e.infrastructure.persistence.entities.base.BaseEntity;
 
 @Entity
 @Table(name = "incident_deployment_vehicles")

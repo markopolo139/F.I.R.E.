@@ -1,16 +1,16 @@
 package mskswwmz.f_i_r_e.businness.services;
 
-import mskswwmz.f_i_r_e.businness.entities.IncidentDeployment;
-import mskswwmz.f_i_r_e.businness.entities.Unit;
-import mskswwmz.f_i_r_e.businness.entities.UnitStatistics;
-import mskswwmz.f_i_r_e.businness.entities.UnitStatisticsDispatchEstimation;
-import mskswwmz.f_i_r_e.businness.value.TimeSlot;
-
 import java.time.Duration;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
 import java.util.stream.Collectors;
+
+import mskswwmz.f_i_r_e.businness.entities.IncidentDeployment;
+import mskswwmz.f_i_r_e.businness.entities.Unit;
+import mskswwmz.f_i_r_e.businness.entities.UnitStatistics;
+import mskswwmz.f_i_r_e.businness.entities.UnitStatisticsDispatchEstimation;
+import mskswwmz.f_i_r_e.businness.value.TimeSlot;
 
 public class IncidentService {
 

@@ -2,11 +2,12 @@ package mskswwmz.f_i_r_e.app.services;
 
 import lombok.experimental.UtilityClass;
 import lombok.val;
-import mskswwmz.f_i_r_e.app.entities.AppUnit;
-import mskswwmz.f_i_r_e.businness.entities.Firefighter;
 
 import java.util.ArrayList;
 import java.util.List;
+
+import mskswwmz.f_i_r_e.app.entities.AppUnit;
+import mskswwmz.f_i_r_e.businness.entities.Firefighter;
 
 import static mskswwmz.f_i_r_e.app.services.IncidentMock.*;
 

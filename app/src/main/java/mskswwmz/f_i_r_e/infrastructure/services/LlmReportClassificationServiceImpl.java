@@ -5,12 +5,6 @@ import com.fasterxml.jackson.annotation.JsonProperty;
 import lombok.AccessLevel;
 import lombok.SneakyThrows;
 import lombok.experimental.FieldDefaults;
-import mskswwmz.f_i_r_e.app.entities.ClassificationResult;
-import mskswwmz.f_i_r_e.businness.value.CasualtyQuantity;
-import mskswwmz.f_i_r_e.businness.value.IncidentType;
-import mskswwmz.f_i_r_e.infrastructure.exceptions.InvalidResponseTypesException;
-import mskswwmz.f_i_r_e.infrastructure.exceptions.LlmApiUnavailableException;
-import mskswwmz.f_i_r_e.app.services.LlmReportClassificationService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpEntity;
 import org.springframework.http.HttpHeaders;
@@ -20,6 +14,13 @@ import org.springframework.stereotype.Service;
 import org.springframework.web.client.RestTemplate;
 
 import java.util.List;
+
+import mskswwmz.f_i_r_e.app.entities.ClassificationResult;
+import mskswwmz.f_i_r_e.app.services.LlmReportClassificationService;
+import mskswwmz.f_i_r_e.businness.value.CasualtyQuantity;
+import mskswwmz.f_i_r_e.businness.value.IncidentType;
+import mskswwmz.f_i_r_e.infrastructure.exceptions.InvalidResponseTypesException;
+import mskswwmz.f_i_r_e.infrastructure.exceptions.LlmApiUnavailableException;
 
 @Service
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)

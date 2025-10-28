@@ -2,10 +2,13 @@ package mskswwmz.f_i_r_e.app.services;
 
 import lombok.experimental.UtilityClass;
 import lombok.val;
+
+import java.util.ArrayList;
+import java.util.EnumSet;
+import java.util.List;
+
 import mskswwmz.f_i_r_e.app.entities.AppFirefighter;
 import mskswwmz.f_i_r_e.businness.value.TrainingTypes;
-
-import java.util.*;
 
 @UtilityClass
 class FirefighterMock {

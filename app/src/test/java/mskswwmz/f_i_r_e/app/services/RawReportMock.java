@@ -2,10 +2,11 @@ package mskswwmz.f_i_r_e.app.services;
 
 import lombok.experimental.UtilityClass;
 import lombok.val;
-import mskswwmz.f_i_r_e.app.entities.AppRawReport;
 
 import java.time.LocalDateTime;
 import java.util.ArrayList;
+
+import mskswwmz.f_i_r_e.app.entities.AppRawReport;
 
 @UtilityClass
 class RawReportMock {

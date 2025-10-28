@@ -4,12 +4,13 @@ import lombok.AccessLevel;
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
 import lombok.experimental.FieldDefaults;
-import mskswwmz.f_i_r_e.businness.entities.Firefighter;
-import mskswwmz.f_i_r_e.businness.entities.IncidentDeploymentVehicle;
-import mskswwmz.f_i_r_e.businness.entities.Vehicle;
 
 import java.time.LocalDateTime;
 import java.util.List;
+
+import mskswwmz.f_i_r_e.businness.entities.Firefighter;
+import mskswwmz.f_i_r_e.businness.entities.IncidentDeploymentVehicle;
+import mskswwmz.f_i_r_e.businness.entities.Vehicle;
 
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @EqualsAndHashCode(callSuper = true)

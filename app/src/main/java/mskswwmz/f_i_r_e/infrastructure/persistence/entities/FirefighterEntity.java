@@ -3,12 +3,13 @@ package mskswwmz.f_i_r_e.infrastructure.persistence.entities;
 import jakarta.persistence.*;
 import lombok.*;
 import lombok.experimental.FieldDefaults;
-import mskswwmz.f_i_r_e.infrastructure.persistence.entities.base.BaseEntity;
-import mskswwmz.f_i_r_e.businness.value.TrainingTypes;
 import org.hibernate.annotations.OnDelete;
 import org.hibernate.annotations.OnDeleteAction;
 
 import java.util.Set;
+
+import mskswwmz.f_i_r_e.businness.value.TrainingTypes;
+import mskswwmz.f_i_r_e.infrastructure.persistence.entities.base.BaseEntity;
 
 @Entity
 @Table(name = "firefighter")
