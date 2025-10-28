@@ -2,9 +2,11 @@ package mskswwmz.f_i_r_e.web;
 
 import lombok.AllArgsConstructor;
 import lombok.val;
-import mskswwmz.f_i_r_e.app.persistence.entities.*;
-import mskswwmz.f_i_r_e.app.persistence.repositories.*;
+
 import mskswwmz.f_i_r_e.businness.value.*;
+import mskswwmz.f_i_r_e.infrastructure.persistence.entities.*;
+import mskswwmz.f_i_r_e.infrastructure.persistence.repositories.*;
+
 import org.springframework.web.bind.annotation.CrossOrigin;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -19,31 +21,31 @@ import java.util.Set;
 @AllArgsConstructor
 public class TestController {
 
-    FirefighterRepository firefighterRepository;
-    IncidentDeploymentRepository incidentDeploymentRepository;
-    IncidentDeploymentVehicleRepository incidentDeploymentVehicleRepository;
-    IncidentRepository incidentRepository;
-    ProcessedReportRepository processedReportRepository;
-    RawReportRepository rawReportRepository;
-    UnitRepository unitRepository;
-    VehicleRepository vehicleRepository;
+    FirefighterJPARepository firefighterRepository;
+    IncidentDeploymentJPARepository incidentDeploymentRepository;
+    IncidentDeploymentVehicleJPARepository incidentDeploymentVehicleRepository;
+    IncidentJPARepository incidentRepository;
+    ProcessedReportJPARepository processedReportRepository;
+    RawReportJPARepository rawReportRepository;
+    UnitJPARepository unitRepository;
+    VehicleJPARepository vehicleRepository;
 
     @GetMapping
     public String test() {
-        val rawReport = rawReportRepository.save(new RawReport(LocalDateTime.now(), "HERE", "D"));
-        val processedReport = processedReportRepository.save(new ProcessedReport(null, CasualtyQuantity.FOUR_SIX, rawReport, Set.of(IncidentType.FLOOD, IncidentType.HAZMAT)));
-        val incident = incidentRepository.save(new Incident(false, processedReport, null));
-        val unit = unitRepository.save(new Unit("Unit", "HERE", null, null, null, null));
-        val firefighter = firefighterRepository.save(new Firefighter(unit, Set.of(TrainingTypes.KDR, TrainingTypes.KPP)));
-        val vehicle = vehicleRepository.save(new Vehicle(unit, VehicleType.GBA, VehicleOffroadCapability.OFFROAD));
-        val incidentDeployment = incidentDeploymentRepository.save(new IncidentDeployment(incident, unit, LocalDateTime.now(), null));
-        incidentDeploymentVehicleRepository.save(new IncidentDeploymentVehicle(incidentDeployment, vehicle, null, null, Set.of(firefighter)));
+        val rawReport = rawReportRepository.save(new RawReportEntity(LocalDateTime.now(), "HERE", "D"));
+        val processedReport = processedReportRepository.save(new ProcessedReportEntity(null, CasualtyQuantity.FOUR_SIX, rawReport, Set.of(IncidentType.FLOOD, IncidentType.HAZMAT)));
+        val incident = incidentRepository.save(new IncidentEntity(false, processedReport, null));
+        val unit = unitRepository.save(new UnitEntity("Unit", "HERE", null, null, null, null));
+        val firefighter = firefighterRepository.save(new FirefighterEntity(unit, Set.of(TrainingTypes.KDR, TrainingTypes.KPP)));
+        val vehicle = vehicleRepository.save(new VehicleEntity(unit, VehicleType.GBA, VehicleOffroadCapability.OFFROAD));
+        val incidentDeployment = incidentDeploymentRepository.save(new IncidentDeploymentEntity(incident, unit, LocalDateTime.now(), null));
+        incidentDeploymentVehicleRepository.save(new IncidentDeploymentVehicleEntity(incidentDeployment, vehicle, null, null, Set.of(firefighter)));
         return "OK";
     }
 
     // Because of bidirectional connection in one-to-many relationships json response would loop, to omit it we either would map entities to some app objects or we can use annotation to disable showing in json, or change to unidirectional
     @GetMapping(path = "/unit")
-    public Unit getUnit() {
+    public UnitEntity getUnit() {
         return unitRepository.findAll().getLast();
     }
 }

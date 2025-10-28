@@ -1,0 +1,24 @@
+package mskswwmz.f_i_r_e.infrastructure.services.repositories;
+
+import lombok.AccessLevel;
+import lombok.RequiredArgsConstructor;
+import lombok.experimental.FieldDefaults;
+import org.springframework.stereotype.Component;
+
+import java.util.Collection;
+
+import mskswwmz.f_i_r_e.app.entities.AppUnit;
+import mskswwmz.f_i_r_e.app.services.repositories.UnitRepository;
+import mskswwmz.f_i_r_e.infrastructure.persistence.repositories.UnitJPARepository;
+
+@FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
+@RequiredArgsConstructor
+@Component
+public class UnitRepositoryImpl implements UnitRepository {
+    UnitJPARepository unitJPARepository;
+
+    @Override
+    public void saveAll(Collection<AppUnit> appUnits) {
+        unitJPARepository.saveAll(appUnits.stream().map(EntityConverter::unitToEntity).toList());
+    }
+}
