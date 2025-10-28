@@ -1,13 +1,19 @@
 package mskswwmz.f_i_r_e.infrastructure.persistence.entities;
 
-import jakarta.persistence.*;
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.Table;
 import jakarta.validation.constraints.NotNull;
-import lombok.*;
+import lombok.AccessLevel;
+import lombok.AllArgsConstructor;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
 import lombok.experimental.FieldDefaults;
-import mskswwmz.f_i_r_e.infrastructure.persistence.entities.base.BaseEntity;
 import org.hibernate.annotations.ColumnDefault;
 
 import java.time.LocalDateTime;
+
+import mskswwmz.f_i_r_e.infrastructure.persistence.entities.base.BaseEntity;
 
 @Entity
 @Table(name = "raw_report")

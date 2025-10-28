@@ -3,13 +3,6 @@ package mskswwmz.f_i_r_e.app.services;
 import lombok.AccessLevel;
 import lombok.experimental.FieldDefaults;
 import lombok.val;
-import mskswwmz.f_i_r_e.app.entities.AppIncident;
-import mskswwmz.f_i_r_e.app.entities.AppIncidentDeployment;
-import mskswwmz.f_i_r_e.app.services.repositories.IncidentDeploymentRepository;
-import mskswwmz.f_i_r_e.app.services.repositories.IncidentRepository;
-import mskswwmz.f_i_r_e.app.services.repositories.UnitRepository;
-import mskswwmz.f_i_r_e.businness.entities.Unit;
-import mskswwmz.f_i_r_e.businness.services.IncidentService;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
@@ -20,6 +13,14 @@ import org.mockito.junit.jupiter.MockitoExtension;
 import java.util.HashSet;
 import java.util.List;
 import java.util.stream.Collectors;
+
+import mskswwmz.f_i_r_e.app.entities.AppIncident;
+import mskswwmz.f_i_r_e.app.entities.AppIncidentDeployment;
+import mskswwmz.f_i_r_e.app.services.repositories.IncidentDeploymentRepository;
+import mskswwmz.f_i_r_e.app.services.repositories.IncidentRepository;
+import mskswwmz.f_i_r_e.app.services.repositories.UnitRepository;
+import mskswwmz.f_i_r_e.businness.entities.Unit;
+import mskswwmz.f_i_r_e.businness.services.IncidentService;
 
 import static org.mockito.Mockito.*;
 

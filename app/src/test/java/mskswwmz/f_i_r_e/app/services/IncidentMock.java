@@ -2,15 +2,16 @@ package mskswwmz.f_i_r_e.app.services;
 
 import lombok.experimental.UtilityClass;
 import lombok.val;
-import mskswwmz.f_i_r_e.app.entities.AppIncident;
-import mskswwmz.f_i_r_e.app.entities.AppIncidentDeployment;
-import mskswwmz.f_i_r_e.app.entities.AppIncidentDeploymentVehicle;
 
 import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.stream.Collectors;
 import java.util.stream.Stream;
+
+import mskswwmz.f_i_r_e.app.entities.AppIncident;
+import mskswwmz.f_i_r_e.app.entities.AppIncidentDeployment;
+import mskswwmz.f_i_r_e.app.entities.AppIncidentDeploymentVehicle;
 
 @UtilityClass
 class IncidentMock {

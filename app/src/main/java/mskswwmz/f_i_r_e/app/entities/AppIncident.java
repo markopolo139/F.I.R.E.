@@ -4,11 +4,12 @@ import lombok.AccessLevel;
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
 import lombok.experimental.FieldDefaults;
+
+import java.util.List;
+
 import mskswwmz.f_i_r_e.businness.entities.Incident;
 import mskswwmz.f_i_r_e.businness.entities.IncidentDeployment;
 import mskswwmz.f_i_r_e.businness.entities.ProcessedReport;
-
-import java.util.List;
 
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @EqualsAndHashCode(callSuper = true)

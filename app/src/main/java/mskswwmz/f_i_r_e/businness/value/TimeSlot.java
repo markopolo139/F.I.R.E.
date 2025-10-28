@@ -1,8 +1,8 @@
 package mskswwmz.f_i_r_e.businness.value;
 
-import mskswwmz.f_i_r_e.businness.value.utils.TimeUtils;
-
 import java.time.LocalTime;
+
+import mskswwmz.f_i_r_e.businness.value.utils.TimeUtils;
 
 public enum TimeSlot {
     DAY(LocalTime.of(7, 0), LocalTime.of(15, 0)),

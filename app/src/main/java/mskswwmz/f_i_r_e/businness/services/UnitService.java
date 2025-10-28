@@ -1,13 +1,14 @@
 package mskswwmz.f_i_r_e.businness.services;
 
 import lombok.val;
-import mskswwmz.f_i_r_e.businness.exceptions.InvalidDispatchTimeWindowHoursException;
-import mskswwmz.f_i_r_e.businness.entities.IncidentDeployment;
-import mskswwmz.f_i_r_e.businness.value.utils.TimeUtils;
 
 import java.time.Duration;
 import java.time.LocalTime;
 import java.util.List;
+
+import mskswwmz.f_i_r_e.businness.entities.IncidentDeployment;
+import mskswwmz.f_i_r_e.businness.exceptions.InvalidDispatchTimeWindowHoursException;
+import mskswwmz.f_i_r_e.businness.value.utils.TimeUtils;
 
 public class UnitService {
     public Double calculateUnitDispatchEstimation(List<IncidentDeployment> deployments, int dispatchTimeWindowHours) {

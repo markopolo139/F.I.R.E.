@@ -3,12 +3,13 @@ package mskswwmz.f_i_r_e.app.services;
 import lombok.AccessLevel;
 import lombok.experimental.FieldDefaults;
 import lombok.val;
+import org.springframework.stereotype.Service;
+
 import mskswwmz.f_i_r_e.app.entities.AppUnit;
 import mskswwmz.f_i_r_e.app.services.repositories.IncidentDeploymentRepository;
 import mskswwmz.f_i_r_e.app.services.repositories.UnitRepository;
 import mskswwmz.f_i_r_e.businness.entities.IncidentDeployment;
 import mskswwmz.f_i_r_e.businness.services.IncidentService;
-import org.springframework.stereotype.Service;
 
 @Service
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)

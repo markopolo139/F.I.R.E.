@@ -4,17 +4,18 @@ import lombok.AccessLevel;
 import lombok.experimental.FieldDefaults;
 import lombok.experimental.NonFinal;
 import lombok.val;
-import mskswwmz.f_i_r_e.app.entities.AppIncidentDeployment;
-import mskswwmz.f_i_r_e.businness.services.IncidentService;
-import mskswwmz.f_i_r_e.businness.value.TimeSlot;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
 import java.time.LocalDateTime;
 import java.util.List;
 
+import mskswwmz.f_i_r_e.app.entities.AppIncidentDeployment;
+import mskswwmz.f_i_r_e.businness.services.IncidentService;
+import mskswwmz.f_i_r_e.businness.value.TimeSlot;
+
+import static org.junit.jupiter.api.Assertions.*;
 import static mskswwmz.f_i_r_e.app.services.IncidentMock.*;
-import static org.junit.jupiter.api.Assertions.assertEquals;
 
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 class IncidentServiceTest {

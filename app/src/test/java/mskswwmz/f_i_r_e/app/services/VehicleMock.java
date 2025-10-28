@@ -2,11 +2,12 @@ package mskswwmz.f_i_r_e.app.services;
 
 import lombok.experimental.UtilityClass;
 import lombok.val;
+
+import java.util.ArrayList;
+
 import mskswwmz.f_i_r_e.app.entities.AppVehicle;
 import mskswwmz.f_i_r_e.businness.value.VehicleOffroadCapability;
 import mskswwmz.f_i_r_e.businness.value.VehicleType;
-
-import java.util.ArrayList;
 
 @UtilityClass
 class VehicleMock {
