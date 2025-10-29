@@ -1,0 +1,36 @@
+package mskswwmz.f_i_r_e.app.services;
+
+import lombok.AccessLevel;
+import lombok.AllArgsConstructor;
+import lombok.experimental.FieldDefaults;
+import lombok.val;
+import org.springframework.stereotype.Service;
+
+import java.util.Comparator;
+import java.util.LinkedHashMap;
+import java.util.Map;
+import java.util.stream.Collectors;
+
+import mskswwmz.f_i_r_e.app.entities.AppUnit;
+import mskswwmz.f_i_r_e.app.services.repositories.UnitRepository;
+
+@Service
+@FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
+@AllArgsConstructor
+public class ComputedArrivalTimeSystem {
+    DistanceServiceInterface distanceService;
+    UnitRepository unitRepository;
+
+    public Map<AppUnit, Long> getUnitsWithEstimatedArrivalTime(String location) {
+        val units = unitRepository.getAll();
+        return units.stream().map(it -> Map.entry(it, distanceService.getDistanceAndTime(it.getLocation(), location)))
+                .sorted(Comparator.comparing(it -> it.getValue().distanceMetres()))
+                .limit(10)
+                .collect(Collectors.toMap(
+                        Map.Entry::getKey,
+                        entry -> entry.getValue().durationSeconds(),
+                        (e1, e2) -> e1,
+                        LinkedHashMap::new
+                ));
+    }
+}
