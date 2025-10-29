@@ -21,7 +21,7 @@ public class ComputedArrivalTimeSystem {
     DistanceServiceInterface distanceService;
     UnitRepository unitRepository;
 
-    public Map<AppUnit, Long> getUnitsWithEstimatedArrivalTime(String location) {
+    public Map<AppUnit, Long> getUnitsWithEstimatedTravelTime(String location) {
         val units = unitRepository.getAll();
         return units.stream().map(it -> Map.entry(it, distanceService.getDistanceAndTime(it.getLocation(), location)))
                 .sorted(Comparator.comparing(it -> it.getValue().distanceMetres()))
