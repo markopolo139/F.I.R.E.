@@ -18,7 +18,7 @@ public class UnitStatisticsRepositoryImpl implements UnitStatisticsRepository {
     UnitStatisticsJPARepository unitStatisticsJPARepository;
 
     @Override
-    public AppUnitStatistics getAppUnitStatistics(int unitId) {
+    public AppUnitStatistics getUnitStatistics(int unitId) {
         return unitStatisticsFromEntity(unitStatisticsJPARepository.getByUnit_Id(unitId));
     }
 }
