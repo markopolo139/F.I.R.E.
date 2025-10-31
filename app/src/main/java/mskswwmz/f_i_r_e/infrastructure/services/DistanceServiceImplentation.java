@@ -9,12 +9,21 @@ import com.google.maps.model.DistanceMatrixElement;
 import com.google.maps.model.DistanceMatrixRow;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
+import lombok.SneakyThrows;
 
+import java.util.List;
+import java.time.Duration;
+
+// import mskswwmz.f_i_r_e.app.entities.ClassificationResult;
+import mskswwmz.f_i_r_e.app.services.DistanceServiceInterface;
+import mskswwmz.f_i_r_e.app.entities.TravelInfo;
+import mskswwmz.f_i_r_e.infrastructure.exceptions.MapsApiUnavailableException;
 
 @Service
+@FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 public class DistanceServiceImplementation implements DistanceServiceInterface {
 
-    private final GeoApiContext context;
+    GeoApiContext context;
 
     public GoogleMapsDistanceService(@Value("${google.maps.api.key}") String apiKey) {
 
@@ -28,29 +37,37 @@ public class DistanceServiceImplementation implements DistanceServiceInterface {
     }
 
     @Override
-    public String getDistanceAndTime(String originAddress, String destinationAddress) throws Exception {
+    @SneakyThrows
+    public TravelInfo getDistanceAndTime(String originAddress, String destinationAddress) {
 
-        DistanceMatrix result = DistanceMatrixApi.newRequest(context)
-                .origins(originAddress)
-                .destinations(destinationAddress)
-                .mode(TravelMode.DRIVING) // Car route
-                .await();
+        try {
+            DistanceMatrix result = DistanceMatrixApi.newRequest(context)
+                    .origins(originAddress)
+                    .destinations(destinationAddress)
+                    .mode(TravelMode.DRIVING)
+                    .await();
 
-        if (result.rows.length == 0 || result.rows[0].elements.length == 0) {
-            throw new Exception("No route found between the addresses.");
+            if (result.rows.length == 0 || result.rows[0].elements.length == 0) {
+                throw new MapsApiUnavailableException("No route found between the addresses.");
+            }
+
+            DistanceMatrixRow row = result.rows[0];
+            DistanceMatrixElement element = row.elements[0];
+
+            if (element.status != Status.OK) {
+                throw new MapsApiUnavailableException("API returned status: " + element.status.toString());
+            }
+
+            com.google.maps.model.Distance apiDistance = element.distance;
+            long durationInSeconds = element.duration.inSeconds;
+            Duration javaDuration = Duration.ofSeconds(durationInSeconds);
+            String humanDurationString = element.duration.humanReadable;
+
+            return new TravelInfo(apiDistance, javaDuration, humanDurationString);
+
+        } catch (ApiException | java.io.IOException | InterruptedException e) {
+            throw new MapsApiUnavailableException("Failed to connect to Google Maps API.", e);
         }
-
-        DistanceMatrixRow row = result.rows[0];
-        DistanceMatrixElement element = row.elements[0];
-
-        if (element.status != com.google.maps.model.Response.Status.OK) {
-            throw new Exception("API returned status: " + element.status.toString());
-        }
-
-        String distance = element.distance.humanReadable;
-        String duration = element.duration.humanReadable;
-
-        return distance, duration;
     }
 
     public void close() {
