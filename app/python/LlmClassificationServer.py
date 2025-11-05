@@ -1,6 +1,7 @@
 import sys
 import torch
 from transformers import AutoModelForCausalLM, AutoTokenizer
+from peft import PeftModel
 from flask import Flask, request, jsonify
 import re
 from typing import Dict, Any
@@ -27,9 +28,16 @@ def load_model_and_tokenizer():
     """
     global model, tokenizer
     try:
-        print(f"Loading base model '{MODEL_NAME}' and adapter '{ADAPTER_PATH}'...")
-        model = AutoModelForCausalLM.from_pretrained(ADAPTER_PATH, device_map="auto").to("cuda")
-        tokenizer = AutoTokenizer.from_pretrained(MODEL_NAME)
+        print(f"Loading base model '{MODEL_NAME}'...")
+        base_model = AutoModelForCausalLM.from_pretrained(MODEL_NAME, device_map="auto", torch_dtype=torch.float16, force_download=True)
+        
+        print(f"Loading adapter '{ADAPTER_PATH}'...")
+        model = PeftModel.from_pretrained(base_model, ADAPTER_PATH)
+        
+        print("Merging adapter with the base model...")
+        model = model.merge_and_unload()
+
+        tokenizer = AutoTokenizer.from_pretrained(MODEL_NAME, force_download=True)
         tokenizer.pad_token = tokenizer.eos_token
 
         model.eval()
@@ -135,4 +143,4 @@ def classify_description():
 
 if __name__ == '__main__':
     load_model_and_tokenizer()
-    app.run(host='127.0.0.1', port=5000, debug=True)
+    app.run(host='0.0.0.0', port=5000, debug=False)

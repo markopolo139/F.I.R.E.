@@ -5,7 +5,9 @@ import com.fasterxml.jackson.annotation.JsonProperty;
 import lombok.AccessLevel;
 import lombok.SneakyThrows;
 import lombok.experimental.FieldDefaults;
+import lombok.experimental.NonFinal;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.http.HttpEntity;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.MediaType;
@@ -25,7 +27,8 @@ import mskswwmz.f_i_r_e.infrastructure.exceptions.LlmApiUnavailableException;
 @Service
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 public class LlmReportClassificationServiceImpl implements LlmReportClassificationService {
-    static String PYTHON_API_URL = "http://127.0.0.1:5000/classify_description";
+    @Value("${llm.api.url}/classify_description")
+    @NonFinal String PYTHON_API_URL;
 
     RestTemplate restTemplate;
 
