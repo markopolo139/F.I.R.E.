@@ -1,5 +1,6 @@
 package mskswwmz.f_i_r_e.web;
 
+import com.google.maps.model.LatLng;
 import lombok.AllArgsConstructor;
 import lombok.val;
 import org.springframework.web.bind.annotation.*;
@@ -60,5 +61,10 @@ public class TestController {
     @GetMapping (path = "/google/maps")
     public TravelInfo testGoogleMaps(@RequestParam String from, @RequestParam String to) {
         return distanceService.getDistanceAndTime(from, to);
+    }
+
+    @GetMapping (path = "/google/maps/geocoding")
+    public LatLng testGoogleMaps(@RequestParam String location) {
+        return distanceService.getLocationCoordinates(location);
     }
 }
