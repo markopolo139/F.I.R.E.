@@ -7,7 +7,7 @@ import com.google.maps.model.*;
 import lombok.AccessLevel;
 import lombok.SneakyThrows;
 import lombok.experimental.FieldDefaults;
-import org.springframework.beans.factory.annotation.Value;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import java.time.Duration;
@@ -22,15 +22,9 @@ public class DistanceServiceImpl implements DistanceService {
 
     GeoApiContext context;
 
-    public DistanceServiceImpl(@Value("${google.maps.api.key}") String apiKey) {
-
-        if (apiKey == null || apiKey.trim().isEmpty()) {
-            throw new IllegalArgumentException("Google Maps API Key must be set in application properties or environment variables.");
-        }
-
-        this.context = new GeoApiContext.Builder()
-                .apiKey(apiKey)
-                .build();
+    @Autowired
+    public DistanceServiceImpl(GeoApiContext context) {
+        this.context = context;
     }
 
     @Override
