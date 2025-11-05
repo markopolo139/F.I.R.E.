@@ -18,7 +18,7 @@ import mskswwmz.f_i_r_e.app.services.repositories.UnitRepository;
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @AllArgsConstructor
 public class ComputedArrivalTimeSystem {
-    DistanceServiceInterface distanceService;
+    DistanceService distanceService;
     UnitRepository unitRepository;
 
     public Map<AppUnit, Long> getUnitsWithEstimatedTravelTime(String location) {

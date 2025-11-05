@@ -9,7 +9,7 @@ import java.util.Set;
 
 import mskswwmz.f_i_r_e.app.entities.ClassificationResult;
 import mskswwmz.f_i_r_e.app.entities.TravelInfo;
-import mskswwmz.f_i_r_e.app.services.DistanceServiceInterface;
+import mskswwmz.f_i_r_e.app.services.DistanceService;
 import mskswwmz.f_i_r_e.app.services.LlmReportClassificationService;
 import mskswwmz.f_i_r_e.businness.value.*;
 import mskswwmz.f_i_r_e.infrastructure.persistence.entities.*;
@@ -31,7 +31,7 @@ public class TestController {
     VehicleJPARepository vehicleRepository;
 
     LlmReportClassificationService llmReportClassificationService;
-    DistanceServiceInterface distanceService;
+    DistanceService distanceService;
 
     @GetMapping
     public String test() {

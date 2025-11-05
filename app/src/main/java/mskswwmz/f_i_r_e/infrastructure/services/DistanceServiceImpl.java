@@ -13,16 +13,16 @@ import org.springframework.stereotype.Service;
 import java.time.Duration;
 
 import mskswwmz.f_i_r_e.app.entities.TravelInfo;
-import mskswwmz.f_i_r_e.app.services.DistanceServiceInterface;
+import mskswwmz.f_i_r_e.app.services.DistanceService;
 import mskswwmz.f_i_r_e.infrastructure.exceptions.MapsApiUnavailableException;
 
 @Service
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
-public class DistanceServiceImplementation implements DistanceServiceInterface {
+public class DistanceServiceImpl implements DistanceService {
 
     GeoApiContext context;
 
-    public DistanceServiceImplementation(@Value("${google.maps.api.key}") String apiKey) {
+    public DistanceServiceImpl(@Value("${google.maps.api.key}") String apiKey) {
 
         if (apiKey == null || apiKey.trim().isEmpty()) {
             throw new IllegalArgumentException("Google Maps API Key must be set in application properties or environment variables.");
