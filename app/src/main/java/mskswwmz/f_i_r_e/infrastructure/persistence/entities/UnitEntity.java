@@ -21,10 +21,12 @@ import mskswwmz.f_i_r_e.infrastructure.persistence.entities.base.BaseEntity;
 @NoArgsConstructor(access = AccessLevel.PROTECTED)
 @Getter
 public class UnitEntity extends BaseEntity {
-    public UnitEntity(Integer id, String name, String location, UnitStatisticsEntity statistics, Set<FirefighterEntity> firefighters, Set<VehicleEntity> vehicles, Set<IncidentDeploymentEntity> incidentHistory) {
+    public UnitEntity(Integer id, String name, String location, Double latitude, Double longitude, UnitStatisticsEntity statistics, Set<FirefighterEntity> firefighters, Set<VehicleEntity> vehicles, Set<IncidentDeploymentEntity> incidentHistory) {
         super(id);
         this.name = name;
         this.location = location;
+        this.latitude = latitude;
+        this.longitude = longitude;
         this.statistics = statistics;
         this.firefighters = firefighters;
         this.vehicles = vehicles;
@@ -44,6 +46,14 @@ public class UnitEntity extends BaseEntity {
     @NotNull
     @Column(name = "location", nullable = false)
     String location;
+
+    @Nullable
+    @Column(name = "latitude")
+    Double latitude;
+
+    @Nullable
+    @Column(name = "longitude")
+    Double longitude;
 
     @Nullable
     @OneToOne(mappedBy = "unit", cascade = CascadeType.ALL, orphanRemoval = true)

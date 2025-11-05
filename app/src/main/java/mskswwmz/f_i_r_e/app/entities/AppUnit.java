@@ -16,18 +16,18 @@ public class AppUnit extends Unit {
     Integer id;
 
     public AppUnit(
-            Integer id, String name, String location, UnitStatistics statistics, List<Firefighter> firefighters,
+            Integer id, String name, String location, Double latitude, Double longitude, UnitStatistics statistics, List<Firefighter> firefighters,
             List<Vehicle> vehicles, List<IncidentDeployment> incidentHistory
     ) {
-        super(name, location, statistics, firefighters, vehicles, incidentHistory);
+        super(name, location, latitude, longitude, statistics, firefighters, vehicles, incidentHistory);
         this.id = id;
     }
 
     public AppUnit(
-            Integer id, String name, String location, List<Firefighter> firefighters,
+            Integer id, String name, String location, Double latitude, Double longitude, List<Firefighter> firefighters,
             List<Vehicle> vehicles, List<IncidentDeployment> incidentHistory
     ) {
-        super(name, location, null, firefighters, vehicles, incidentHistory);
+        super(name, location, latitude, longitude, null, firefighters, vehicles, incidentHistory);
         this.id = id;
     }
 

@@ -1,15 +1,17 @@
 package mskswwmz.f_i_r_e.web;
 
+import com.google.maps.model.LatLng;
 import lombok.AllArgsConstructor;
 import lombok.val;
-import org.springframework.web.bind.annotation.CrossOrigin;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 import java.time.LocalDateTime;
 import java.util.Set;
 
+import mskswwmz.f_i_r_e.app.entities.ClassificationResult;
+import mskswwmz.f_i_r_e.app.entities.TravelInfo;
+import mskswwmz.f_i_r_e.app.services.DistanceService;
+import mskswwmz.f_i_r_e.app.services.LlmReportClassificationService;
 import mskswwmz.f_i_r_e.businness.value.*;
 import mskswwmz.f_i_r_e.infrastructure.persistence.entities.*;
 import mskswwmz.f_i_r_e.infrastructure.persistence.repositories.*;
@@ -29,12 +31,15 @@ public class TestController {
     UnitJPARepository unitRepository;
     VehicleJPARepository vehicleRepository;
 
+    LlmReportClassificationService llmReportClassificationService;
+    DistanceService distanceService;
+
     @GetMapping
     public String test() {
         val rawReport = rawReportRepository.save(new RawReportEntity(LocalDateTime.now(), "HERE", "D"));
         val processedReport = processedReportRepository.save(new ProcessedReportEntity(null, CasualtyQuantity.FOUR_SIX, rawReport, Set.of(IncidentType.FLOOD, IncidentType.HAZMAT)));
         val incident = incidentRepository.save(new IncidentEntity(false, processedReport, null));
-        val unit = unitRepository.save(new UnitEntity("Unit", "HERE", null, null, null, null));
+        val unit = unitRepository.save(new UnitEntity(null, "Unit", "HERE"));
         val firefighter = firefighterRepository.save(new FirefighterEntity(unit, Set.of(TrainingTypes.KDR, TrainingTypes.KPP)));
         val vehicle = vehicleRepository.save(new VehicleEntity(unit, VehicleType.GBA, VehicleOffroadCapability.OFFROAD));
         val incidentDeployment = incidentDeploymentRepository.save(new IncidentDeploymentEntity(incident, unit, LocalDateTime.now(), null));
@@ -46,5 +51,20 @@ public class TestController {
     @GetMapping(path = "/unit")
     public UnitEntity getUnit() {
         return unitRepository.findAll().getLast();
+    }
+
+    @GetMapping(path = "/llm")
+    public ClassificationResult getLlmDescription(@RequestParam String description) {
+        return llmReportClassificationService.classifyDescription(description);
+    }
+
+    @GetMapping (path = "/google/maps")
+    public TravelInfo testGoogleMaps(@RequestParam String from, @RequestParam String to) {
+        return distanceService.getDistanceAndTime(from, to);
+    }
+
+    @GetMapping (path = "/google/maps/geocoding")
+    public LatLng testGoogleMaps(@RequestParam String location) {
+        return distanceService.getLocationCoordinates(location);
     }
 }
