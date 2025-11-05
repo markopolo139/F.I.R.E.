@@ -22,7 +22,6 @@ public class ComputedArrivalTimeSystem {
     UnitRepository unitRepository;
 
     public Map<AppUnit, Long> getUnitsWithEstimatedTravelTime(String location) {
-        //Use geolocations to calculate straight line distance and then for top 10 use Google Maps api
         val geoLocation = distanceService.getLocationCoordinates(location);
         val units = unitRepository.getAllFetchedEagerly();
         return units.stream()
