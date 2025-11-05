@@ -27,4 +27,14 @@ public class UnitRepositoryImpl implements UnitRepository {
     public List<AppUnit> getAll() {
         return unitJPARepository.findAll().stream().map(EntityConverter::unitFromEntity).toList();
     }
+
+    @Override
+    public List<AppUnit> getAllFetchedEagerly() {
+        return unitJPARepository.getAllFetchEagerly().stream().map(EntityConverter::unitFromEntity).toList();
+    }
+
+    @Override
+    public void save(AppUnit unit) {
+        unitJPARepository.save(EntityConverter.unitToEntity(unit));
+    }
 }
