@@ -94,7 +94,7 @@ class EntityConverter {
     }
 
     UnitEntity unitToEntity(AppUnit unit) {
-        UnitEntity unitEntity = new UnitEntity(unit.getId(), unit.getName(), unit.getLocation());
+        UnitEntity unitEntity = new UnitEntity(unit.getId(), unit.getName(), unit.getLocation(), unit.getLatitude(), unit.getLongitude(), null, new HashSet<>(), new HashSet<>(), new HashSet<>());
 
         if (unit.getStatistics() != null) {
             UnitStatisticsEntity statisticsEntity = unitStatisticsToEntity((AppUnitStatistics) unit.getStatistics());
@@ -131,6 +131,8 @@ class EntityConverter {
                 entity.getId(),
                 entity.getName(),
                 entity.getLocation(),
+                entity.getLatitude(),
+                entity.getLongitude(),
                 new ArrayList<>(),
                 new ArrayList<>(),
                 new ArrayList<>()

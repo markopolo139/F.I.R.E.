@@ -16,6 +16,8 @@ import java.util.List;
 public class Unit {
     String name;
     String location;
+    @NonFinal @Setter @Nullable Double latitude;
+    @NonFinal @Setter @Nullable Double longitude;
     @NonFinal @Setter @Nullable UnitStatistics statistics;
     List<Firefighter> firefighters;
     List<Vehicle> vehicles;

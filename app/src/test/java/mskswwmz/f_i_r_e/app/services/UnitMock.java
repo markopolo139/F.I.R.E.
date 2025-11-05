@@ -19,28 +19,28 @@ class UnitMock {
         val mockedFirefighters = FirefighterMock.getMockedFirefighters();
 
         val unit1 = new AppUnit(
-                1, "OSP Ceradz Dolny", "Ceradz Dolny, Powstancow Wielkopolskich 8, 64-553",
+                1, "OSP Ceradz Dolny", "Ceradz Dolny, Powstancow Wielkopolskich 8, 64-553", null, null,
                 mockedFirefighters.subList(0, 10).stream().map(Firefighter.class::cast).toList(),
                 List.of(mockedVehicles.get(0), mockedVehicles.get(1)), new ArrayList<>()
         );
         mockedUnits.add(unit1);
 
         val unit2 = new AppUnit(
-                2, "OSP Duszniki", "Duszniki, Swietego Floriana 5, 64-550",
+                2, "OSP Duszniki", "Duszniki, Swietego Floriana 5, 64-550", null, null,
                 mockedFirefighters.subList(10, 20).stream().map(Firefighter.class::cast).toList(),
                 List.of(mockedVehicles.get(2), mockedVehicles.get(3), mockedVehicles.get(4)), new ArrayList<>()
         );
         mockedUnits.add(unit2);
 
         val unit3 = new AppUnit(
-                3, "OSP Bytyn", "Bytyn, Lipowa 7, 64-542",
+                3, "OSP Bytyn", "Bytyn, Lipowa 7, 64-542", null, null,
                 mockedFirefighters.subList(20, 30).stream().map(Firefighter.class::cast).toList(),
                 List.of(mockedVehicles.get(5), mockedVehicles.get(6)), new ArrayList<>()
         );
         mockedUnits.add(unit3);
 
         val unit4 = new AppUnit(
-                4, "OSP Podrzewie", "Podrzewie, Dluga 41, 64-541",
+                4, "OSP Podrzewie", "Podrzewie, Dluga 41, 64-541", null, null,
                 mockedFirefighters.subList(30, 40).stream().map(Firefighter.class::cast).toList(),
                 List.of(mockedVehicles.get(7), mockedVehicles.get(8)), new ArrayList<>()
         );
