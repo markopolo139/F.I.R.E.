@@ -24,11 +24,11 @@ public class ComputedArrivalTimeSystem {
     public Map<AppUnit, Long> getUnitsWithEstimatedTravelTime(String location) {
         val units = unitRepository.getAll();
         return units.stream().map(it -> Map.entry(it, distanceService.getDistanceAndTime(it.getLocation(), location)))
-                .sorted(Comparator.comparing(it -> it.getValue().distanceMetres()))
+                .sorted(Comparator.comparing(it -> it.getValue().getDistanceInMeters()))
                 .limit(10)
                 .collect(Collectors.toMap(
                         Map.Entry::getKey,
-                        entry -> entry.getValue().durationSeconds(),
+                        entry -> entry.getValue().duration().getSeconds(),
                         (e1, e2) -> e1,
                         LinkedHashMap::new
                 ));

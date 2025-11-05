@@ -2,14 +2,15 @@ package mskswwmz.f_i_r_e.web;
 
 import lombok.AllArgsConstructor;
 import lombok.val;
-import org.springframework.web.bind.annotation.CrossOrigin;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 import java.time.LocalDateTime;
 import java.util.Set;
 
+import mskswwmz.f_i_r_e.app.entities.ClassificationResult;
+import mskswwmz.f_i_r_e.app.entities.TravelInfo;
+import mskswwmz.f_i_r_e.app.services.DistanceServiceInterface;
+import mskswwmz.f_i_r_e.app.services.LlmReportClassificationService;
 import mskswwmz.f_i_r_e.businness.value.*;
 import mskswwmz.f_i_r_e.infrastructure.persistence.entities.*;
 import mskswwmz.f_i_r_e.infrastructure.persistence.repositories.*;
@@ -29,6 +30,9 @@ public class TestController {
     UnitJPARepository unitRepository;
     VehicleJPARepository vehicleRepository;
 
+    LlmReportClassificationService llmReportClassificationService;
+    DistanceServiceInterface distanceService;
+
     @GetMapping
     public String test() {
         val rawReport = rawReportRepository.save(new RawReportEntity(LocalDateTime.now(), "HERE", "D"));
@@ -46,5 +50,15 @@ public class TestController {
     @GetMapping(path = "/unit")
     public UnitEntity getUnit() {
         return unitRepository.findAll().getLast();
+    }
+
+    @GetMapping(path = "/llm")
+    public ClassificationResult getLlmDescription(@RequestParam String description) {
+        return llmReportClassificationService.classifyDescription(description);
+    }
+
+    @GetMapping (path = "/google/maps")
+    public TravelInfo testGoogleMaps(@RequestParam String from, @RequestParam String to) {
+        return distanceService.getDistanceAndTime(from, to);
     }
 }
