@@ -7,8 +7,7 @@ import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.web.client.RestTemplate;
 
-import mskswwmz.f_i_r_e.businness.services.IncidentService;
-import mskswwmz.f_i_r_e.businness.services.UnitService;
+import mskswwmz.f_i_r_e.businness.services.*;
 
 @Configuration
 public class AppConfig {
@@ -25,6 +24,11 @@ public class AppConfig {
     @Bean
     public IncidentService incidentServiceBean() {
         return new IncidentService();
+    }
+
+    @Bean
+    public BrigadeEmergencyAssignmentRecommender brigadeEmergencyAssignmentRecommenderBean(@Value("${recommender.ranking.limit}") int rankingLimit) {
+        return new BrigadeEmergencyAssignmentRecommender(rankingLimit);
     }
 
     @Bean

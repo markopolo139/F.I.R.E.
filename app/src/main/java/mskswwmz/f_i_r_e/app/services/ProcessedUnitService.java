@@ -4,13 +4,14 @@ import lombok.AccessLevel;
 import lombok.AllArgsConstructor;
 import lombok.experimental.FieldDefaults;
 import lombok.val;
+import mskswwmz.f_i_r_e.businness.value.ProcessedUnit;
 import org.springframework.stereotype.Service;
 
+import java.time.Duration;
 import java.util.List;
 import java.util.Map;
 
 import mskswwmz.f_i_r_e.app.entities.AppUnit;
-import mskswwmz.f_i_r_e.app.entities.ProcessedUnit;
 import mskswwmz.f_i_r_e.app.services.repositories.UnitStatisticsRepository;
 
 @Service
@@ -21,17 +22,16 @@ public class ProcessedUnitService {
     UnitStatisticsRepository unitStatisticsRepository;
     UnitInteractor unitInteractor;
 
-    public List<ProcessedUnit> getProcessedUnit(Map<AppUnit, Long> unitsWithEstimatedTravelTime) {
+    public List<ProcessedUnit> getProcessedUnits(Map<AppUnit, Duration> unitsWithEstimatedTravelDurationMap) {
         // For now manually calling this function, if there will be more units probably move this to schedule
         incidentInteractor.calculateAllUnitsDispatchEstimations();
-        return unitsWithEstimatedTravelTime.entrySet().stream().map(entry -> {
+        return unitsWithEstimatedTravelDurationMap.entrySet().stream().map(entry -> {
             val unit = entry.getKey();
-            val travelTime = entry.getValue();
+            val travelDuration = entry.getValue();
 
             val vehicleTypes = unitInteractor.getAvailableVehicles(unit.getId());
             val unitStatistics = unitStatisticsRepository.getUnitStatistics(unit.getId());
-            return new ProcessedUnit(unit, travelTime, unitStatistics, vehicleTypes);
+            return new ProcessedUnit(unit, travelDuration, unitStatistics, vehicleTypes);
         }).toList();
     }
-
 }
