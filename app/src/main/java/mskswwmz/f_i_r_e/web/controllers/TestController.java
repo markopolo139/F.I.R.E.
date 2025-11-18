@@ -1,4 +1,4 @@
-package mskswwmz.f_i_r_e.web;
+package mskswwmz.f_i_r_e.web.controllers;
 
 import com.google.maps.model.LatLng;
 import lombok.AllArgsConstructor;
