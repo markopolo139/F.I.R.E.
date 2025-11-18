@@ -6,6 +6,7 @@ import lombok.experimental.FieldDefaults;
 import lombok.val;
 import org.springframework.stereotype.Service;
 
+import java.time.Duration;
 import java.util.Comparator;
 import java.util.LinkedHashMap;
 import java.util.Map;
@@ -21,22 +22,22 @@ public class ComputedArrivalTimeSystem {
     DistanceService distanceService;
     UnitRepository unitRepository;
 
-    public Map<AppUnit, Long> getUnitsWithEstimatedTravelTime(String location) {
+    public Map<AppUnit, Duration> getUnitsWithEstimatedTravelDurationMap(String location) {
         val geoLocation = distanceService.getLocationCoordinates(location);
         val units = unitRepository.getAllFetchedEagerly();
         return units.stream()
                 .filter(it -> it.getLatitude() != null && it.getLongitude() != null)
                 .sorted(Comparator.comparing(
-                        it -> Math.sqrt(
-                                Math.pow((it.getLatitude() - geoLocation.lat), 2) + Math.pow((it.getLongitude() - geoLocation.lng), 2)
+                                it -> Math.sqrt(
+                                        Math.pow((it.getLatitude() - geoLocation.lat), 2) + Math.pow((it.getLongitude() - geoLocation.lng), 2)
+                                )
                         )
-                    )
                 )
                 .limit(10)
                 .map(it -> Map.entry(it, distanceService.getDistanceAndTime(it.getLocation(), location)))
                 .collect(Collectors.toMap(
                         Map.Entry::getKey,
-                        entry -> entry.getValue().duration().getSeconds(),
+                        entry -> entry.getValue().duration(),
                         (e1, e2) -> e1,
                         LinkedHashMap::new
                 ));
