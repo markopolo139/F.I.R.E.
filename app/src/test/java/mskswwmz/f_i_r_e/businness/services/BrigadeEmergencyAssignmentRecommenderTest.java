@@ -23,10 +23,12 @@ import static org.mockito.Mockito.when;
 class BrigadeEmergencyAssignmentRecommenderTest {
 
     BrigadeEmergencyAssignmentRecommender brigadeEmergencyAssignmentRecommender;
+    
+    @SuppressWarnings("FieldCanBeLocal")
+    final int DEFAULT_TEST_RANKING_SIZE = 3;
 
     @BeforeEach
     void setUp() {
-        int DEFAULT_TEST_RANKING_SIZE = 3;
         brigadeEmergencyAssignmentRecommender = new BrigadeEmergencyAssignmentRecommender(DEFAULT_TEST_RANKING_SIZE);
     }
 
