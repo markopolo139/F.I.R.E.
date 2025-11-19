@@ -2,12 +2,14 @@ package mskswwmz.f_i_r_e.app.services;
 
 import lombok.AccessLevel;
 import lombok.experimental.FieldDefaults;
+import lombok.extern.log4j.Log4j2;
 import org.springframework.boot.context.event.ApplicationReadyEvent;
 import org.springframework.context.event.EventListener;
 import org.springframework.stereotype.Service;
 
 import mskswwmz.f_i_r_e.app.services.repositories.UnitRepository;
 
+@Log4j2
 @Service
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 public class UnitGeocodingService {
@@ -30,8 +32,7 @@ public class UnitGeocodingService {
                     unit.setLongitude(coordinates.lng);
                     unitRepository.save(unit);
                 } catch (Exception e) {
-                    // Log the error
-                    System.out.println("Error in geocodeAllUnits: " + e.getMessage());
+                    log.error("Error in geocode unit location: {} (error message: {})", unit.getLocation(), e.getMessage());
                 }
             }
         });
