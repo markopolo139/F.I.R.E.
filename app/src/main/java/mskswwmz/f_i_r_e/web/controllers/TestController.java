@@ -2,6 +2,7 @@ package mskswwmz.f_i_r_e.web.controllers;
 
 import com.google.maps.model.LatLng;
 import lombok.AllArgsConstructor;
+import lombok.extern.log4j.Log4j2;
 import lombok.val;
 import org.springframework.web.bind.annotation.*;
 
@@ -16,6 +17,7 @@ import mskswwmz.f_i_r_e.businness.value.*;
 import mskswwmz.f_i_r_e.infrastructure.persistence.entities.*;
 import mskswwmz.f_i_r_e.infrastructure.persistence.repositories.*;
 
+@Log4j2
 @RestController
 @CrossOrigin
 @RequestMapping("/test")
@@ -66,5 +68,15 @@ public class TestController {
     @GetMapping (path = "/google/maps/geocoding")
     public LatLng testGoogleMaps(@RequestParam String location) {
         return distanceService.getLocationCoordinates(location);
+    }
+
+    @GetMapping("/logger")
+    public void testLogger() {
+        log.info("TEST INFO");
+        log.debug("TEST DEBUG");
+        log.warn("TEST WARN");
+        log.error("TEST ERROR");
+        log.fatal("TEST FATAL");
+        log.trace("TEST TRACE");
     }
 }
