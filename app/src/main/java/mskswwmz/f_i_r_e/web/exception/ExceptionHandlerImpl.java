@@ -5,6 +5,7 @@ import jakarta.validation.ConstraintViolationException;
 import lombok.AccessLevel;
 import lombok.AllArgsConstructor;
 import lombok.experimental.FieldDefaults;
+import lombok.val;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.HttpStatusCode;
@@ -28,6 +29,9 @@ import mskswwmz.f_i_r_e.infrastructure.exceptions.*;
 @AllArgsConstructor
 public class ExceptionHandlerImpl extends ResponseEntityExceptionHandler {
 
+    record ApiError(String suggestedAction, String errorMessage, List<ApiSubError> subErrors, HttpStatus httpStatus) { }
+    record ApiSubError(String suggestedAction, String errorMessage) { }
+
     static String DEFAULT_ACTION = "Contact server admin";
     static String DEFAULT_NULL_ERROR_MESSAGE = "No message";
     static HttpStatus DEFAULT_HTTP_STATUS = HttpStatus.INTERNAL_SERVER_ERROR;
@@ -40,10 +44,10 @@ public class ExceptionHandlerImpl extends ResponseEntityExceptionHandler {
             List<ApiSubError> subErrors,
             HttpStatus httpStatus
     ) {
-        String finalAction = (action != null) ? action : DEFAULT_ACTION;
-        String finalMessage = (errorMessage != null) ? errorMessage : DEFAULT_NULL_ERROR_MESSAGE;
+        val finalAction = (action != null) ? action : DEFAULT_ACTION;
+        val finalMessage = (errorMessage != null) ? errorMessage : DEFAULT_NULL_ERROR_MESSAGE;
         List<ApiSubError> finalSubErrors = (subErrors != null) ? subErrors : Collections.emptyList();
-        HttpStatus finalStatus = (httpStatus != null) ? httpStatus : DEFAULT_HTTP_STATUS;
+        val finalStatus = (httpStatus != null) ? httpStatus : DEFAULT_HTTP_STATUS;
 
         ApiError apiError = new ApiError(finalAction, finalMessage, finalSubErrors, finalStatus);
 
