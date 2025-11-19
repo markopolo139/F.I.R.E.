@@ -11,6 +11,7 @@ import java.util.Set;
 
 import mskswwmz.f_i_r_e.app.entities.ClassificationResult;
 import mskswwmz.f_i_r_e.app.entities.TravelInfo;
+import mskswwmz.f_i_r_e.app.exceptions.DistanceServiceException;
 import mskswwmz.f_i_r_e.app.services.DistanceService;
 import mskswwmz.f_i_r_e.app.services.LlmReportClassificationService;
 import mskswwmz.f_i_r_e.businness.value.*;
@@ -61,7 +62,7 @@ public class TestController {
     }
 
     @GetMapping (path = "/google/maps")
-    public TravelInfo testGoogleMaps(@RequestParam String from, @RequestParam String to) {
+    public TravelInfo testGoogleMaps(@RequestParam String from, @RequestParam String to) throws DistanceServiceException {
         return distanceService.getDistanceAndTime(from, to);
     }
 

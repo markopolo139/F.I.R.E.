@@ -61,7 +61,7 @@ public class DistanceServiceImpl implements DistanceService {
             Duration javaDuration = Duration.ofSeconds(durationInSeconds);
             String humanDurationString = element.duration.humanReadable;
 
-            return new TravelInfo(apiDistance, javaDuration, humanDurationString);
+            return new TravelInfo(apiDistance.inMeters, javaDuration, humanDurationString);
 
         } catch (ApiException | java.io.IOException | InterruptedException e) {
             log.error("Failed to connect to Google Maps API", e.getCause());

@@ -3,6 +3,7 @@ package mskswwmz.f_i_r_e.app.services;
 import lombok.AccessLevel;
 import lombok.AllArgsConstructor;
 import lombok.experimental.FieldDefaults;
+import lombok.extern.log4j.Log4j2;
 import lombok.val;
 import org.springframework.stereotype.Service;
 
@@ -13,8 +14,11 @@ import java.util.Map;
 import java.util.stream.Collectors;
 
 import mskswwmz.f_i_r_e.app.entities.AppUnit;
+import mskswwmz.f_i_r_e.app.entities.TravelInfo;
+import mskswwmz.f_i_r_e.app.exceptions.DistanceServiceException;
 import mskswwmz.f_i_r_e.app.services.repositories.UnitRepository;
 
+@Log4j2
 @Service
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @AllArgsConstructor
@@ -34,7 +38,16 @@ public class ComputedArrivalTimeSystem {
                         )
                 )
                 .limit(10)
-                .map(it -> Map.entry(it, distanceService.getDistanceAndTime(it.getLocation(), location)))
+                .map(it -> {
+                    try {
+                        return Map.entry(it, distanceService.getDistanceAndTime(it.getLocation(), location));
+                    } catch (DistanceServiceException e) {
+                        log.warn("Error getting distance and time for unit id {}, giving max possible values to continue.", it.getId(), e.getCause());
+                        return Map.entry(
+                                it, new TravelInfo(Long.MAX_VALUE, Duration.ofSeconds(Long.MAX_VALUE), "Api error, using max values")
+                        );
+                    }
+                })
                 .collect(Collectors.toMap(
                         Map.Entry::getKey,
                         entry -> entry.getValue().duration(),
