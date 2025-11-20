@@ -64,7 +64,7 @@ public class DistanceServiceImpl implements DistanceService {
             return new TravelInfo(apiDistance.inMeters, javaDuration, humanDurationString);
 
         } catch (ApiException | java.io.IOException | InterruptedException e) {
-            log.error("Failed to connect to Google Maps API", e.getCause());
+            log.error("Failed to connect to Google Maps API", e);
             throw new MapsApiUnavailableException("Failed to connect to Google Maps API.", e);
         }
     }
@@ -83,7 +83,7 @@ public class DistanceServiceImpl implements DistanceService {
             return response[0].geometry.location;
 
         } catch (ApiException | java.io.IOException | InterruptedException e) {
-            log.error("Failed to connect to Google Maps API", e.getCause());
+            log.error("Failed to connect to Google Maps API", e);
             throw new MapsApiUnavailableException("Failed to connect to Google Maps API.", e);
         }
     }

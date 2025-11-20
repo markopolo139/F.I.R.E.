@@ -34,7 +34,7 @@ public class UnitGeocodingService {
                     unit.setLongitude(coordinates.lng);
                     unitRepository.save(unit);
                 } catch (Exception e) {
-                    log.error("Error in geocode unit location: {} (error message: {})", unit.getLocation(), e.getMessage(), e.getCause());
+                    log.error("Error in geocode unit location: {} (error message: {})", unit.getLocation(), e.getMessage(), e);
                 }
             }
         });

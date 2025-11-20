@@ -42,7 +42,7 @@ public class ComputedArrivalTimeSystem {
                     try {
                         return Map.entry(it, distanceService.getDistanceAndTime(it.getLocation(), location));
                     } catch (DistanceServiceException e) {
-                        log.warn("Error getting distance and time for unit id {}, giving max possible values to continue.", it.getId(), e.getCause());
+                        log.warn("Error getting distance and time for unit id {}, giving max possible values to continue.", it.getId(), e);
                         return Map.entry(
                                 it, new TravelInfo(Long.MAX_VALUE, Duration.ofSeconds(Long.MAX_VALUE), "Api error, using max values")
                         );
