@@ -68,10 +68,10 @@ public class LlmReportClassificationServiceImpl implements LlmReportClassificati
             }
 
         } catch (IllegalArgumentException ex) {
-            log.error("Response from PYTHON API is invalid (message: {})", ex.getMessage(), ex.getCause());
+            log.error("Response from PYTHON API is invalid (message: {})", ex.getMessage(), ex);
             throw new InvalidResponseTypesException();
         } catch (Exception e) {
-            log.error("PYTHON API is unavailable", e.getCause());
+            log.error("PYTHON API is unavailable", e);
             throw new LlmApiUnavailableException();
         }
     }
