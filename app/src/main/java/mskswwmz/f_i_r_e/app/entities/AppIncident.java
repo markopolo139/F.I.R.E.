@@ -9,7 +9,6 @@ import java.util.List;
 
 import mskswwmz.f_i_r_e.businness.entities.Incident;
 import mskswwmz.f_i_r_e.businness.entities.IncidentDeployment;
-import mskswwmz.f_i_r_e.businness.entities.ProcessedReport;
 
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @EqualsAndHashCode(callSuper = true)
@@ -17,8 +16,8 @@ import mskswwmz.f_i_r_e.businness.entities.ProcessedReport;
 public class AppIncident extends Incident {
     Integer id;
 
-    public AppIncident(Integer id, Boolean isFalseAlarm, ProcessedReport processedReport, List<IncidentDeployment> deployments) {
-        super(isFalseAlarm, processedReport, deployments);
+    public AppIncident(Integer id, Boolean isFalseAlarm, List<IncidentDeployment> deployments) {
+        super(isFalseAlarm, deployments);
         this.id = id;
     }
 }

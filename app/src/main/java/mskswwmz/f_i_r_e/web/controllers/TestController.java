@@ -29,8 +29,6 @@ public class TestController {
     IncidentDeploymentJPARepository incidentDeploymentRepository;
     IncidentDeploymentVehicleJPARepository incidentDeploymentVehicleRepository;
     IncidentJPARepository incidentRepository;
-    ProcessedReportJPARepository processedReportRepository;
-    RawReportJPARepository rawReportRepository;
     UnitJPARepository unitRepository;
     VehicleJPARepository vehicleRepository;
 
@@ -39,9 +37,7 @@ public class TestController {
 
     @GetMapping
     public String test() {
-        val rawReport = rawReportRepository.save(new RawReportEntity(LocalDateTime.now(), "HERE", "D"));
-        val processedReport = processedReportRepository.save(new ProcessedReportEntity(null, CasualtyQuantity.FOUR_SIX, rawReport, Set.of(IncidentType.FLOOD, IncidentType.HAZMAT)));
-        val incident = incidentRepository.save(new IncidentEntity(false, processedReport, null));
+        val incident = incidentRepository.save(new IncidentEntity(false, null));
         val unit = unitRepository.save(new UnitEntity(null, "Unit", "HERE"));
         val firefighter = firefighterRepository.save(new FirefighterEntity(unit, Set.of(TrainingTypes.KDR, TrainingTypes.KPP)));
         val vehicle = vehicleRepository.save(new VehicleEntity(unit, VehicleType.GBA, VehicleOffroadCapability.OFFROAD));

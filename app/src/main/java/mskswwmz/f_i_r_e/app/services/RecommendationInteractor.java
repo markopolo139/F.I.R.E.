@@ -8,7 +8,7 @@ import org.springframework.stereotype.Service;
 
 import java.util.List;
 
-import mskswwmz.f_i_r_e.app.entities.AppRawReport;
+import mskswwmz.f_i_r_e.businness.entities.RawReport;
 import mskswwmz.f_i_r_e.businness.services.BrigadeEmergencyAssignmentRecommender;
 import mskswwmz.f_i_r_e.businness.value.ProcessedUnit;
 
@@ -21,7 +21,7 @@ public class RecommendationInteractor {
     ProcessedReportService processedReportService;
     BrigadeEmergencyAssignmentRecommender recommender;
 
-    public List<ProcessedUnit> getUnitsRankingForReport(AppRawReport rawReport) {
+    public List<ProcessedUnit> getUnitsRankingForReport(RawReport rawReport) {
         val unitsWithEstimatedTravelTime = computedArrivalTimeSystem.getUnitsWithEstimatedTravelDurationMap(rawReport.getLocation());
         val processedUnits = processedUnitService.getProcessedUnits(unitsWithEstimatedTravelTime);
         val processedReport = processedReportService.createProcessedReport(rawReport);
