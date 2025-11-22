@@ -2,6 +2,7 @@ package mskswwmz.f_i_r_e.app.services;
 
 import lombok.AccessLevel;
 import lombok.experimental.FieldDefaults;
+import lombok.val;
 import org.springframework.boot.context.event.ApplicationReadyEvent;
 import org.springframework.context.event.EventListener;
 import org.springframework.stereotype.Service;
@@ -22,18 +23,19 @@ public class UnitGeocodingService {
 
     @EventListener(ApplicationReadyEvent.class)
     public void geocodeAllUnits() {
-        unitRepository.getAllFetchedEagerly().forEach(unit -> {
+        val units = unitRepository.getAllFetchedEagerly();
+        units.forEach(unit -> {
             if (unit.getLatitude() == null || unit.getLongitude() == null) {
                 try {
                     var coordinates = distanceService.getLocationCoordinates(unit.getLocation());
                     unit.setLatitude(coordinates.lat);
                     unit.setLongitude(coordinates.lng);
-                    unitRepository.save(unit);
                 } catch (Exception e) {
-                    // Log the error
+                    // TODO: Log the error
                     System.out.println("Error in geocodeAllUnits: " + e.getMessage());
                 }
             }
         });
+        unitRepository.saveAll(units);
     }
 }
