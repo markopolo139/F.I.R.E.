@@ -1,12 +1,12 @@
 package mskswwmz.f_i_r_e.businness.value;
 
-import lombok.extern.log4j.Log4j2;
+import lombok.extern.slf4j.Slf4j;
 
 import java.time.LocalTime;
 
 import mskswwmz.f_i_r_e.businness.value.utils.TimeUtils;
 
-@Log4j2
+@Slf4j
 public enum TimeSlot {
     DAY(LocalTime.of(7, 0), LocalTime.of(15, 0)),
     EVENING(LocalTime.of(15, 0), LocalTime.of(23, 0)),

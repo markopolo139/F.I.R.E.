@@ -6,7 +6,7 @@ import lombok.AccessLevel;
 import lombok.SneakyThrows;
 import lombok.experimental.FieldDefaults;
 import lombok.experimental.NonFinal;
-import lombok.extern.log4j.Log4j2;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.http.HttpEntity;
@@ -25,7 +25,7 @@ import mskswwmz.f_i_r_e.businness.value.IncidentType;
 import mskswwmz.f_i_r_e.infrastructure.exceptions.InvalidResponseTypesException;
 import mskswwmz.f_i_r_e.infrastructure.exceptions.LlmApiUnavailableException;
 
-@Log4j2
+@Slf4j
 @Service
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 public class LlmReportClassificationServiceImpl implements LlmReportClassificationService {
