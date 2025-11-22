@@ -1,0 +1,15 @@
+# Copy this file and change name to: 'docker-compose.override.yml' for custom settings.
+# This example contains basic settings for CUDA. Keep them to enable CUDA.
+services:
+  flask-app:
+    build:
+      args:
+        USE_CUDA: "true"
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: 1
+              capabilities:
+                - gpu

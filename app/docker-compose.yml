@@ -30,8 +30,11 @@ services:
     build:
       context: .
       dockerfile: ./python/Dockerfile
+      args:
+        USE_CUDA: "false"
     restart: on-failure
-    ports: ['5000:5000']
+    ports:
+      - '5000:5000'
 
 volumes:
   db_data:

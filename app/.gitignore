@@ -45,6 +45,7 @@ out/
 ### VS Code ###
 .vscode/
 
+**/docker-compose.override.yml
 /src/main/resources/application.user.properties
 
 /logs

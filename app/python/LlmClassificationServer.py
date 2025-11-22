@@ -10,7 +10,7 @@ import os
 # --- Configuration ---
 os.environ["PYTORCH_CUDA_ALLOC_CONF"] = "expandable_segments:True"
 
-MODEL_NAME = "eryk-mazus/polka-1.1b"
+MODEL_NAME = os.environ.get("HF_MODEL_NAME", "eryk-mazus/polka-1.1b")
 ADAPTER_PATH = "model/checkpoint-1395"
 DEVICE = "cuda" if torch.cuda.is_available() else "cpu"
 
@@ -22,6 +22,7 @@ app = Flask(__name__)
 
 PROMPT_TEMPLATE = "Dla zgłoszenia: {call}, dodaj do każdego linijke result w takiej postaci: Liczba_poszkodowanych, [typ_zdarzenia (może być lista, czyli kilka)]"
 
+
 def load_model_and_tokenizer():
     """
     Loads the model and tokenizer from the Hugging Face Hub into memory.
@@ -29,15 +30,15 @@ def load_model_and_tokenizer():
     global model, tokenizer
     try:
         print(f"Loading base model '{MODEL_NAME}'...")
-        base_model = AutoModelForCausalLM.from_pretrained(MODEL_NAME, device_map="auto", torch_dtype=torch.float16, force_download=True)
-        
+        base_model = AutoModelForCausalLM.from_pretrained(MODEL_NAME, device_map="auto", torch_dtype=torch.float16)
+
         print(f"Loading adapter '{ADAPTER_PATH}'...")
         model = PeftModel.from_pretrained(base_model, ADAPTER_PATH)
-        
+
         print("Merging adapter with the base model...")
         model = model.merge_and_unload()
 
-        tokenizer = AutoTokenizer.from_pretrained(MODEL_NAME, force_download=True)
+        tokenizer = AutoTokenizer.from_pretrained(MODEL_NAME)
         tokenizer.pad_token = tokenizer.eos_token
 
         model.eval()
@@ -45,6 +46,7 @@ def load_model_and_tokenizer():
     except Exception as e:
         print(f"Error during model loading: {e}", file=sys.stderr)
         sys.exit(1)
+
 
 def run_inference(full_prompt: str) -> str:
     """
@@ -74,6 +76,7 @@ def run_inference(full_prompt: str) -> str:
     except Exception as e:
         print(f"Error during inference: {e}", file=sys.stderr)
         return "Invalid generation"
+
 
 def parse_result_line(result_text: str) -> Dict[str, Any]:
     """
@@ -140,6 +143,7 @@ def classify_description():
         })
 
     return jsonify(classified_results)
+
 
 if __name__ == '__main__':
     load_model_and_tokenizer()
