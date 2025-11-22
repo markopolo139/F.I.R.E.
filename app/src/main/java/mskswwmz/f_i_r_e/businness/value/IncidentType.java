@@ -2,7 +2,9 @@ package mskswwmz.f_i_r_e.businness.value;
 
 import lombok.AccessLevel;
 import lombok.experimental.FieldDefaults;
+import lombok.extern.log4j.Log4j2;
 
+@Log4j2
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 public enum IncidentType {
     STRUCTURE_FIRE("pożar budynku"),
@@ -29,6 +31,7 @@ public enum IncidentType {
                 return incidentType;
             }
         }
+        log.error("Invalid incident type provided: {}", castString);
         throw new IllegalArgumentException("Unknown incident type: " + castString);
     }
 

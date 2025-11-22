@@ -8,17 +8,20 @@ import com.google.maps.model.*;
 import lombok.AccessLevel;
 import lombok.SneakyThrows;
 import lombok.experimental.FieldDefaults;
+import lombok.extern.log4j.Log4j2;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import java.time.Duration;
 
 import mskswwmz.f_i_r_e.app.entities.TravelInfo;
+import mskswwmz.f_i_r_e.app.exceptions.DistanceServiceException;
 import mskswwmz.f_i_r_e.app.services.DistanceService;
 import mskswwmz.f_i_r_e.infrastructure.exceptions.DistanceMatrixApiException;
 import mskswwmz.f_i_r_e.infrastructure.exceptions.GeocodingApiException;
 import mskswwmz.f_i_r_e.infrastructure.exceptions.MapsApiUnavailableException;
 
+@Log4j2
 @Service
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 public class DistanceServiceImpl implements DistanceService {
@@ -31,8 +34,7 @@ public class DistanceServiceImpl implements DistanceService {
     }
 
     @Override
-    @SneakyThrows
-    public TravelInfo getDistanceAndTime(String originAddress, String destinationAddress) {
+    public TravelInfo getDistanceAndTime(String originAddress, String destinationAddress) throws DistanceServiceException {
 
         try {
             DistanceMatrix result = DistanceMatrixApi.newRequest(context)
@@ -42,13 +44,15 @@ public class DistanceServiceImpl implements DistanceService {
                     .await();
 
             if (result.rows.length == 0 || result.rows[0].elements.length == 0) {
-                throw new DistanceMatrixApiException("No route found between the addresses.");
+                log.error("No route found between {} and {}", originAddress, destinationAddress);
+                throw new DistanceMatrixApiException("No route found between " + originAddress + " and " + destinationAddress);
             }
 
             DistanceMatrixRow row = result.rows[0];
             DistanceMatrixElement element = row.elements[0];
 
             if (element.status != DistanceMatrixElementStatus.OK) {
+                log.error("API returned an error status code {}", element.status);
                 throw new DistanceMatrixApiException("API returned status: " + element.status.toString());
             }
 
@@ -57,9 +61,10 @@ public class DistanceServiceImpl implements DistanceService {
             Duration javaDuration = Duration.ofSeconds(durationInSeconds);
             String humanDurationString = element.duration.humanReadable;
 
-            return new TravelInfo(apiDistance, javaDuration, humanDurationString);
+            return new TravelInfo(apiDistance.inMeters, javaDuration, humanDurationString);
 
         } catch (ApiException | java.io.IOException | InterruptedException e) {
+            log.error("Failed to connect to Google Maps API", e);
             throw new MapsApiUnavailableException("Failed to connect to Google Maps API.", e);
         }
     }
@@ -71,12 +76,14 @@ public class DistanceServiceImpl implements DistanceService {
             GeocodingResult[] response =  GeocodingApi.geocode(context, location).await();
 
             if (response.length == 0) {
+                log.error("No location found for the provided location or error with google maps occurred.");
                 throw new GeocodingApiException(location);
             }
 
             return response[0].geometry.location;
 
         } catch (ApiException | java.io.IOException | InterruptedException e) {
+            log.error("Failed to connect to Google Maps API", e);
             throw new MapsApiUnavailableException("Failed to connect to Google Maps API.", e);
         }
     }
