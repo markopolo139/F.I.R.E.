@@ -5,7 +5,7 @@ import lombok.experimental.UtilityClass;
 import java.util.List;
 import java.util.stream.Collectors;
 
-import mskswwmz.f_i_r_e.app.entities.AppRawReport;
+import mskswwmz.f_i_r_e.businness.entities.RawReport;
 import mskswwmz.f_i_r_e.businness.entities.Unit;
 import mskswwmz.f_i_r_e.businness.value.ProcessedUnit;
 import mskswwmz.f_i_r_e.businness.value.VehicleType;
@@ -16,9 +16,8 @@ import mskswwmz.f_i_r_e.web.models.response.UnitModel;
 @UtilityClass
 public class ModelMapper {
 
-    public AppRawReport toAppRawReport(RawReportModel model) {
-        return new AppRawReport(
-                null,
+    public RawReport toRawReport(RawReportModel model) {
+        return new RawReport(
                 model.reportTime(),
                 model.location(),
                 model.description()

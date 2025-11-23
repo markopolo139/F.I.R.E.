@@ -14,7 +14,6 @@ import java.util.List;
 @Getter
 public class Incident {
     Boolean isFalseAlarm;
-    ProcessedReport processedReport;
     List<IncidentDeployment> deployments;
 
     public void addDeployment(IncidentDeployment d) {
