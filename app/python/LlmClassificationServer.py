@@ -1,5 +1,7 @@
 import sys
 import torch
+import threading
+import time
 from transformers import AutoModelForCausalLM, AutoTokenizer
 from peft import PeftModel
 from flask import Flask, request, jsonify
@@ -17,6 +19,7 @@ DEVICE = "cuda" if torch.cuda.is_available() else "cpu"
 # --- Global variables ---
 model = None
 tokenizer = None
+model_ready = False
 app = Flask(__name__)
 # --------------------
 
@@ -26,7 +29,7 @@ def load_model_and_tokenizer():
     """
     Loads the model and tokenizer from the Hugging Face Hub into memory.
     """
-    global model, tokenizer
+    global model, tokenizer, model_ready
     try:
         print(f"Loading base model '{MODEL_NAME}'...")
         base_model = AutoModelForCausalLM.from_pretrained(MODEL_NAME, device_map="auto", torch_dtype=torch.float16, force_download=True)
@@ -41,10 +44,14 @@ def load_model_and_tokenizer():
         tokenizer.pad_token = tokenizer.eos_token
 
         model.eval()
+        model_ready = True
         print("Model with adapter loaded successfully. Server is ready.", file=sys.stderr)
     except Exception as e:
         print(f"Error during model loading: {e}", file=sys.stderr)
         sys.exit(1)
+
+loading_thread = threading.Thread(target=load_model_and_tokenizer)
+loading_thread.start()
 
 def run_inference(full_prompt: str) -> str:
     """
@@ -105,12 +112,21 @@ def parse_result_line(result_text: str) -> Dict[str, Any]:
         "event_types": types
     }
 
+@app.route('/health', methods=['GET'])
+def health_check():
+    if not model_ready:
+        return jsonify({"status": "loading"}), 503
+    return jsonify({"status": "ready"}), 200
 
 @app.route('/classify_description', methods=['POST'])
 def classify_description():
     """
     Flask endpoint to classify a list of description.
     """
+
+    if not model_ready:
+        return jsonify({"error": "Model is still loading"}), 503
+
     data = request.get_json()
     if not data or 'entries' not in data or not isinstance(data['entries'], list):
         return jsonify({"error": "Request must be a JSON object with an 'entries' list."}), 400
@@ -142,5 +158,5 @@ def classify_description():
     return jsonify(classified_results)
 
 if __name__ == '__main__':
-    load_model_and_tokenizer()
+    print("Starting Flask Server immediately...", file=sys.stderr)
     app.run(host='0.0.0.0', port=5000, debug=False)

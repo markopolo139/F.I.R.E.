@@ -8,7 +8,7 @@ import com.google.maps.model.*;
 import lombok.AccessLevel;
 import lombok.SneakyThrows;
 import lombok.experimental.FieldDefaults;
-import lombok.extern.log4j.Log4j2;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
@@ -21,7 +21,7 @@ import mskswwmz.f_i_r_e.infrastructure.exceptions.DistanceMatrixApiException;
 import mskswwmz.f_i_r_e.infrastructure.exceptions.GeocodingApiException;
 import mskswwmz.f_i_r_e.infrastructure.exceptions.MapsApiUnavailableException;
 
-@Log4j2
+@Slf4j
 @Service
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 public class DistanceServiceImpl implements DistanceService {

@@ -2,9 +2,9 @@ package mskswwmz.f_i_r_e.businness.value;
 
 import lombok.AccessLevel;
 import lombok.experimental.FieldDefaults;
-import lombok.extern.log4j.Log4j2;
+import lombok.extern.slf4j.Slf4j;
 
-@Log4j2
+@Slf4j
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 public enum CasualtyQuantity {
     NO_INFO("brak danych"),
