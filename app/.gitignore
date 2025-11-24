@@ -34,6 +34,11 @@ out/
 !/.idea/inspectionProfiles
 /.idea/inspectionProfiles/*
 !/.idea/inspectionProfiles/Project_Default.xml
+# Keep run configurations
+!/.idea/runConfigurations/
+!/.idea/runConfigurations/*.xml
+# Keep required dependencies (Plugins)
+!/.idea/externalDependencies.xml
 
 ### NetBeans ###
 /nbproject/private/
@@ -46,6 +51,6 @@ out/
 .vscode/
 
 **/docker-compose.override.yml
-/src/main/resources/application.user.properties
+.env
 
 /logs
