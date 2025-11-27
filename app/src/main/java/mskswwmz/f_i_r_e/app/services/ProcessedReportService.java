@@ -16,6 +16,6 @@ public class ProcessedReportService {
 
     public ProcessedReport createProcessedReport(RawReport rawReport) {
         var classificationResult = llmReportClassificationService.classifyDescription(rawReport.getDescription());
-        return new ProcessedReport(classificationResult.injuries(), rawReport, classificationResult.eventTypes());
+        return new ProcessedReport(rawReport, classificationResult);
     }
 }
