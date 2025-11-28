@@ -4,11 +4,10 @@ import lombok.experimental.UtilityClass;
 import lombok.val;
 
 import java.util.ArrayList;
-import java.util.List;
 
 import mskswwmz.f_i_r_e.app.entities.AppProcessedReport;
-import mskswwmz.f_i_r_e.businness.value.CasualtyQuantity;
-import mskswwmz.f_i_r_e.businness.value.IncidentType;
+import mskswwmz.f_i_r_e.businness.value.ClassificationResult;
+import mskswwmz.f_i_r_e.businness.value.IncidentLocationCategory;
 
 @UtilityClass
 class ProcessedReportMock {
@@ -16,21 +15,21 @@ class ProcessedReportMock {
         val processedReports = new ArrayList<AppProcessedReport>();
         val rawReports = RawReportMock.getMockedRawReports();
 
-        val processedReport1 = new AppProcessedReport(1, CasualtyQuantity.ONE, rawReports.get(0), List.of(IncidentType.MEDICAL, IncidentType.TRAFFIC_ACCIDENT));
-        val processedReport2 = new AppProcessedReport(2, CasualtyQuantity.ZERO, rawReports.get(1), List.of(IncidentType.WILDLAND_FIRE));
-        val processedReport3 = new AppProcessedReport(3, CasualtyQuantity.ONE, rawReports.get(2), List.of(IncidentType.MEDICAL, IncidentType.TRAFFIC_ACCIDENT));
-        val processedReport4 = new AppProcessedReport(4, CasualtyQuantity.NO_INFO, rawReports.get(3), List.of(IncidentType.STRUCTURE_FIRE));
-        val processedReport5 = new AppProcessedReport(5, CasualtyQuantity.ZERO, rawReports.get(4), List.of(IncidentType.WILDLAND_FIRE));
-        val processedReport6 = new AppProcessedReport(6, CasualtyQuantity.ZERO, rawReports.get(5), List.of(IncidentType.FLOOD));
-        val processedReport7 = new AppProcessedReport(7, CasualtyQuantity.NO_INFO, rawReports.get(6), List.of(IncidentType.STRUCTURE_FIRE));
-        val processedReport8 = new AppProcessedReport(8, CasualtyQuantity.NO_INFO, rawReports.get(7), List.of(IncidentType.STRUCTURE_FIRE));
-        val processedReport9 = new AppProcessedReport(9, CasualtyQuantity.NO_INFO, rawReports.get(8), List.of(IncidentType.STRUCTURE_FIRE));
-        val processedReport10 = new AppProcessedReport(10, CasualtyQuantity.ONE, rawReports.get(9), List.of(IncidentType.MEDICAL));
-        val processedReport11 = new AppProcessedReport(11, CasualtyQuantity.ZERO, rawReports.get(10), List.of(IncidentType.WINDFALL));
-        val processedReport12 = new AppProcessedReport(12, CasualtyQuantity.NO_INFO, rawReports.get(11), List.of(IncidentType.STRUCTURE_FIRE));
-        val processedReport13 = new AppProcessedReport(13, CasualtyQuantity.ZERO, rawReports.get(12), List.of(IncidentType.WILDLAND_FIRE));
-        val processedReport14 = new AppProcessedReport(14, CasualtyQuantity.ZERO, rawReports.get(13), List.of(IncidentType.WILDLAND_FIRE));
-        val processedReport15 = new AppProcessedReport(15, CasualtyQuantity.NO_INFO, rawReports.get(14), List.of(IncidentType.STRUCTURE_FIRE));
+        val processedReport1 = new AppProcessedReport(1, rawReports.get(0), new ClassificationResult(false, false, false, false, null));
+        val processedReport2 = new AppProcessedReport(2, rawReports.get(1), new ClassificationResult(true, false, null, null, IncidentLocationCategory.C));
+        val processedReport3 = new AppProcessedReport(3, rawReports.get(2), new ClassificationResult(false, false, false, false, null));
+        val processedReport4 = new AppProcessedReport(4, rawReports.get(3), new ClassificationResult(true, false, null, null, IncidentLocationCategory.B));
+        val processedReport5 = new AppProcessedReport(5, rawReports.get(4), new ClassificationResult(true, false, null, null, IncidentLocationCategory.C));
+        val processedReport6 = new AppProcessedReport(6, rawReports.get(5), new ClassificationResult(false, false, false, false, null));
+        val processedReport7 = new AppProcessedReport(7, rawReports.get(6), new ClassificationResult(true, false, null, null, IncidentLocationCategory.A));
+        val processedReport8 = new AppProcessedReport(8, rawReports.get(7), new ClassificationResult(true, true, null, null, IncidentLocationCategory.A));
+        val processedReport9 = new AppProcessedReport(9, rawReports.get(8), new ClassificationResult(true, false, null, null, IncidentLocationCategory.A));
+        val processedReport10 = new AppProcessedReport(10, rawReports.get(9), new ClassificationResult(false, false, false, false, null));
+        val processedReport11 = new AppProcessedReport(11, rawReports.get(10), new ClassificationResult(false, false, false, false, null));
+        val processedReport12 = new AppProcessedReport(12, rawReports.get(11), new ClassificationResult(true, true, null, null, IncidentLocationCategory.B));
+        val processedReport13 = new AppProcessedReport(13, rawReports.get(12), new ClassificationResult(true, false, null, null, IncidentLocationCategory.C));
+        val processedReport14 = new AppProcessedReport(14, rawReports.get(13), new ClassificationResult(true, false, null, null, IncidentLocationCategory.C));
+        val processedReport15 = new AppProcessedReport(15, rawReports.get(14), new ClassificationResult(true, false, null, null, IncidentLocationCategory.A));
 
         processedReports.add(processedReport1);
         processedReports.add(processedReport2);

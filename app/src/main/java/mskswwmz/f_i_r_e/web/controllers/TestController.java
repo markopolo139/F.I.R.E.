@@ -9,7 +9,6 @@ import org.springframework.web.bind.annotation.*;
 import java.time.LocalDateTime;
 import java.util.Set;
 
-import mskswwmz.f_i_r_e.app.entities.ClassificationResult;
 import mskswwmz.f_i_r_e.app.entities.TravelInfo;
 import mskswwmz.f_i_r_e.app.exceptions.DistanceServiceException;
 import mskswwmz.f_i_r_e.app.services.DistanceService;
