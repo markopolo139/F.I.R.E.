@@ -1,13 +1,13 @@
 package mskswwmz.f_i_r_e.web.controllers;
 
 import jakarta.validation.Valid;
-import lombok.AllArgsConstructor;
+import lombok.AccessLevel;
+import lombok.experimental.FieldDefaults;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.messaging.handler.annotation.MessageMapping;
 import org.springframework.messaging.handler.annotation.SendTo;
 import org.springframework.messaging.simp.SimpMessagingTemplate;
 import org.springframework.stereotype.Controller;
-import org.springframework.web.bind.annotation.RequestBody;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -20,19 +20,28 @@ import mskswwmz.f_i_r_e.web.models.ModelMapper;
 import mskswwmz.f_i_r_e.web.models.request.RawReportModel;
 import mskswwmz.f_i_r_e.web.models.response.ProcessedUnitModel;
 
+@FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @Controller
-@AllArgsConstructor
 public class RecommendationController {
 
     RecommendationInteractor recommendationInteractor;
     SimpMessagingTemplate simpMessagingTemplate;
+    int unitsLimit;
+    int loopLimit;
+
+    public RecommendationController(
+            RecommendationInteractor recommendationInteractor, SimpMessagingTemplate simpMessagingTemplate,
+            @Value("cats.units.limit") int unitsLimit, @Value("recommender.additional.units.search.loop.limit") int loopLimit
+    ) {
+        this.recommendationInteractor = recommendationInteractor;
+        this.simpMessagingTemplate = simpMessagingTemplate;
+        this.unitsLimit = unitsLimit;
+        this.loopLimit = loopLimit;
+    }
 
     @MessageMapping("/recommend")
     @SendTo("/topic/recommendation/final")
-    public List<ProcessedUnitModel> getUnitsRankingForReport(
-            @RequestBody @Valid RawReportModel reportModel, @Value("cats.units.limit") int unitsLimit,
-            @Value("recommender.additional.units.search.loop.limit") int loopLimit
-    ) {
+    public List<ProcessedUnitModel> getUnitsRankingForReport(@Valid RawReportModel reportModel) {
         RawReport report = ModelMapper.toRawReport(reportModel);
 
         RecommendationResult recommendationResult = recommendationInteractor.getUnitsRankingForReport(report);
@@ -50,6 +59,7 @@ public class RecommendationController {
                 simpMessagingTemplate.convertAndSend(
                         "/topic/recommendation", ModelMapper.toProcessedUnitModelList(recommendationResult.ranking())
                 );
+                ranking.addAll(recommendationResult.ranking());
             }
 
             offset += unitsLimit;
