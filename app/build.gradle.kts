@@ -28,15 +28,16 @@ dependencies {
     implementation("org.springframework.boot:spring-boot-starter-data-jpa")
     implementation("org.springframework.boot:spring-boot-starter-validation")
     implementation("org.springframework.boot:spring-boot-starter-web")
+
+    implementation("org.springframework.boot:spring-boot-starter-websocket")
+
     implementation("com.google.maps:google-maps-services:2.1.0")
     implementation("org.slf4j:slf4j-simple:1.7.32")
     implementation("org.apache.httpcomponents.client5:httpclient5")
     implementation("net.logstash.logback:logstash-logback-encoder:7.4")
 
-    implementation("com.fasterxml.jackson.core:jackson-databind:2.17.2")
-    implementation("com.fasterxml.jackson.core:jackson-core:2.17.2")
-    implementation("org.springframework:spring-websocket:7.0.1")
-    implementation("org.springframework:spring-messaging:7.0.1")
+    implementation("com.fasterxml.jackson.core:jackson-databind")
+    implementation("com.fasterxml.jackson.core:jackson-core")
 
     compileOnly("org.projectlombok:lombok")
     runtimeOnly("org.mariadb.jdbc:mariadb-java-client")
