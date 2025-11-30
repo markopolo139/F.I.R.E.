@@ -5,9 +5,9 @@ import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
 import lombok.val;
 
+import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
-import java.util.stream.Collectors;
 
 import mskswwmz.f_i_r_e.businness.entities.RecommendationResult;
 import mskswwmz.f_i_r_e.businness.value.ProcessedUnit;
@@ -25,10 +25,12 @@ public class BrigadeEmergencyAssignmentRecommender {
                 .limit(rankingSize)
                 .toList();
 
-        val foundTypes = ranking.stream()
-                .flatMap(it -> it.vehicleTypesWithVehicleId().values().stream())
-                .collect(Collectors.toSet());
+        val missingTypes = new ArrayList<>(requiredTypes);
 
-        return new RecommendationResult(ranking, requiredTypes.stream().filter(type -> !foundTypes.contains(type)).toList());
+        ranking.stream()
+                .flatMap(it -> it.vehicleTypesWithVehicleId().values().stream())
+                .forEach(missingTypes::remove);
+
+        return new RecommendationResult(ranking, missingTypes);
     }
 }
