@@ -1,10 +1,11 @@
 package mskswwmz.f_i_r_e.app.services;
 
 import lombok.AccessLevel;
-import lombok.AllArgsConstructor;
 import lombok.experimental.FieldDefaults;
 import lombok.extern.slf4j.Slf4j;
 import lombok.val;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 
 import java.time.Duration;
@@ -21,12 +22,23 @@ import mskswwmz.f_i_r_e.app.services.repositories.UnitRepository;
 @Slf4j
 @Service
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
-@AllArgsConstructor
 public class ComputedArrivalTimeSystem {
     DistanceService distanceService;
     UnitRepository unitRepository;
+    int unitsLimit;
+
+    @Autowired
+    public ComputedArrivalTimeSystem(DistanceService distanceService, UnitRepository unitRepository, @Value("cats.units.limit") int unitsLimit) {
+        this.distanceService = distanceService;
+        this.unitRepository = unitRepository;
+        this.unitsLimit = unitsLimit;
+    }
 
     public Map<AppUnit, Duration> getUnitsWithEstimatedTravelDurationMap(String location) {
+        return getUnitsWithEstimatedTravelDurationMap(location,0);
+    }
+
+    public Map<AppUnit, Duration> getUnitsWithEstimatedTravelDurationMap(String location, int offset) {
         val geoLocation = distanceService.getLocationCoordinates(location);
         val units = unitRepository.getAllFetchedEagerly();
         return units.stream()
@@ -37,7 +49,8 @@ public class ComputedArrivalTimeSystem {
                                 )
                         )
                 )
-                .limit(10)
+                .skip(offset)
+                .limit(unitsLimit)
                 .map(it -> {
                     try {
                         return Map.entry(it, distanceService.getDistanceAndTime(it.getLocation(), location));
