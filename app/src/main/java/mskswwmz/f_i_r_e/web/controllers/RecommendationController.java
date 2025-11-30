@@ -31,7 +31,7 @@ public class RecommendationController {
 
     public RecommendationController(
             RecommendationInteractor recommendationInteractor, SimpMessagingTemplate simpMessagingTemplate,
-            @Value("cats.units.limit") int unitsLimit, @Value("recommender.additional.units.search.loop.limit") int loopLimit
+            @Value("${cats.units.limit}") int unitsLimit, @Value("${recommender.additional.units.search.loop.limit}") int loopLimit
     ) {
         this.recommendationInteractor = recommendationInteractor;
         this.simpMessagingTemplate = simpMessagingTemplate;

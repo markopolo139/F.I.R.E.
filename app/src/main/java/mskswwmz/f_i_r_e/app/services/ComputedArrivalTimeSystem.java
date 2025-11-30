@@ -28,7 +28,7 @@ public class ComputedArrivalTimeSystem {
     int unitsLimit;
 
     @Autowired
-    public ComputedArrivalTimeSystem(DistanceService distanceService, UnitRepository unitRepository, @Value("cats.units.limit") int unitsLimit) {
+    public ComputedArrivalTimeSystem(DistanceService distanceService, UnitRepository unitRepository, @Value("${cats.units.limit}") int unitsLimit) {
         this.distanceService = distanceService;
         this.unitRepository = unitRepository;
         this.unitsLimit = unitsLimit;
