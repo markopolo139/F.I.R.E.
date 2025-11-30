@@ -16,6 +16,7 @@ import java.util.concurrent.TimeUnit;
 
 import mskswwmz.f_i_r_e.businness.services.BrigadeEmergencyAssignmentRecommender;
 import mskswwmz.f_i_r_e.businness.services.IncidentService;
+import mskswwmz.f_i_r_e.businness.services.ReportClassificationToVehicleTypesMapper;
 import mskswwmz.f_i_r_e.businness.services.UnitService;
 
 @Slf4j
@@ -59,5 +60,10 @@ public class AppConfig {
         }
 
         return new GeoApiContext.Builder().apiKey(apiKey).build();
+    }
+
+    @Bean
+    public ReportClassificationToVehicleTypesMapper reportClassificationToVehicleTypesMapper() {
+        return new ReportClassificationToVehicleTypesMapper();
     }
 }

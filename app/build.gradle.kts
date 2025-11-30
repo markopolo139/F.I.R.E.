@@ -33,6 +33,11 @@ dependencies {
     implementation("org.apache.httpcomponents.client5:httpclient5")
     implementation("net.logstash.logback:logstash-logback-encoder:7.4")
 
+    implementation("com.fasterxml.jackson.core:jackson-databind:2.17.2")
+    implementation("com.fasterxml.jackson.core:jackson-core:2.17.2")
+    implementation("org.springframework:spring-websocket:7.0.1")
+    implementation("org.springframework:spring-messaging:7.0.1")
+
     compileOnly("org.projectlombok:lombok")
     runtimeOnly("org.mariadb.jdbc:mariadb-java-client")
     runtimeOnly("org.postgresql:postgresql")
@@ -42,7 +47,6 @@ dependencies {
     testCompileOnly("org.projectlombok:lombok")
     testRuntimeOnly("org.junit.platform:junit-platform-launcher")
     testAnnotationProcessor("org.projectlombok:lombok")
-
 }
 
 tasks.withType<Test> {
