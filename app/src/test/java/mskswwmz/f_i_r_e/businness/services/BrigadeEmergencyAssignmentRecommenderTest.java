@@ -25,13 +25,10 @@ import static org.mockito.Mockito.*;
 class BrigadeEmergencyAssignmentRecommenderTest {
 
     BrigadeEmergencyAssignmentRecommender brigadeEmergencyAssignmentRecommender;
-    
-    @SuppressWarnings("FieldCanBeLocal")
-    final int DEFAULT_TEST_RANKING_SIZE = 3;
 
     @BeforeEach
     void setUp() {
-        brigadeEmergencyAssignmentRecommender = new BrigadeEmergencyAssignmentRecommender(DEFAULT_TEST_RANKING_SIZE);
+        brigadeEmergencyAssignmentRecommender = new BrigadeEmergencyAssignmentRecommender();
     }
 
     @Mock
@@ -39,11 +36,8 @@ class BrigadeEmergencyAssignmentRecommenderTest {
 
     @Test
     void testGetUnitsRankingForReport_ShouldReturnTop3SortedByTime() {
-        brigadeEmergencyAssignmentRecommender = new BrigadeEmergencyAssignmentRecommender(3);
-
         val unitSlowest = mock(ProcessedUnit.class);
         when(unitSlowest.estimatedTravelDuration()).thenReturn(Duration.ofSeconds(100)); // Eduroam speed
-        when(unitSlowest.vehicleTypesWithVehicleId()).thenReturn(Map.of(1, VehicleType.GBA));
 
         val unitSlow = mock(ProcessedUnit.class);
         when(unitSlow.estimatedTravelDuration()).thenReturn(Duration.ofSeconds(50)); // Internet Explorer speed
@@ -61,7 +55,7 @@ class BrigadeEmergencyAssignmentRecommenderTest {
 
 
         val processedUnits = List.of(unitSlowest, unitFast, unitSlow, unitFastest);
-        val result = brigadeEmergencyAssignmentRecommender.getUnitsRankingForReport(List.of(VehicleType.GBA), processedUnits);
+        val result = brigadeEmergencyAssignmentRecommender.getUnitsRankingForReport(List.of(VehicleType.GBA, VehicleType.GBA, VehicleType.GBA), processedUnits);
 
         assertNotNull(result);
         assertEquals(3, result.ranking().size());
@@ -71,9 +65,7 @@ class BrigadeEmergencyAssignmentRecommenderTest {
     }
 
     @Test
-    void testGetUnitsRankingForReport_ShouldReturnTop3SortedByTimeOnlyForUnitsWithVehicleType() {
-        brigadeEmergencyAssignmentRecommender = new BrigadeEmergencyAssignmentRecommender(3);
-
+    void testGetUnitsRankingForReport_ShouldReturnTop3SortedByTimeOnlyForUnitsWithRequiredVehicleType() {
         val unitSlowest = mock(ProcessedUnit.class);
         when(unitSlowest.estimatedTravelDuration()).thenReturn(Duration.ofSeconds(100)); // Eduroam speed
         when(unitSlowest.vehicleTypesWithVehicleId()).thenReturn(Map.of(1, VehicleType.GBA));
@@ -93,12 +85,37 @@ class BrigadeEmergencyAssignmentRecommenderTest {
 
 
         val processedUnits = List.of(unitSlowest, unitFast, unitSlow, unitFastest);
-        val result = brigadeEmergencyAssignmentRecommender.getUnitsRankingForReport(List.of(VehicleType.GBA), processedUnits);
+        val result = brigadeEmergencyAssignmentRecommender.getUnitsRankingForReport(List.of(VehicleType.GBA, VehicleType.GBA, VehicleType.GBA), processedUnits);
 
         assertNotNull(result);
         assertEquals(3, result.ranking().size());
         assertEquals(unitFast, result.ranking().get(0));
         assertEquals(unitSlow, result.ranking().get(1));
         assertEquals(unitSlowest, result.ranking().get(2));
+    }
+
+    @Test
+    void testGetUnitsRankingForReport_ShouldReturnUnitWithAllRequiredVehicleTypes() {
+        val unitSlowest = mock(ProcessedUnit.class);
+        when(unitSlowest.estimatedTravelDuration()).thenReturn(Duration.ofSeconds(100)); // Eduroam speed
+
+        val unitSlow = mock(ProcessedUnit.class);
+        when(unitSlow.estimatedTravelDuration()).thenReturn(Duration.ofSeconds(50)); // Internet Explorer speed
+
+
+        val unitFast = mock(ProcessedUnit.class); // Mbappé speed
+        when(unitFast.estimatedTravelDuration()).thenReturn(Duration.ofSeconds(15));
+
+        val unitFastest = mock(ProcessedUnit.class); // Kacper Błoński's 💧 speed
+        when(unitFastest.estimatedTravelDuration()).thenReturn(Duration.ofSeconds(10));
+        when(unitFastest.vehicleTypesWithVehicleId()).thenReturn(Map.of(4, VehicleType.SD, 2, VehicleType.GBA));
+
+
+        val processedUnits = List.of(unitSlowest, unitFast, unitSlow, unitFastest);
+        val result = brigadeEmergencyAssignmentRecommender.getUnitsRankingForReport(List.of(VehicleType.GBA, VehicleType.SD), processedUnits);
+
+        assertNotNull(result);
+        assertEquals(1, result.ranking().size());
+        assertEquals(unitFastest, result.ranking().getFirst());
     }
 }

@@ -48,8 +48,8 @@ public class AppConfig {
     }
 
     @Bean
-    public BrigadeEmergencyAssignmentRecommender brigadeEmergencyAssignmentRecommenderBean(@Value("${recommender.ranking.limit}") int rankingLimit) {
-        return new BrigadeEmergencyAssignmentRecommender(rankingLimit);
+    public BrigadeEmergencyAssignmentRecommender brigadeEmergencyAssignmentRecommenderBean() {
+        return new BrigadeEmergencyAssignmentRecommender();
     }
 
     @Bean

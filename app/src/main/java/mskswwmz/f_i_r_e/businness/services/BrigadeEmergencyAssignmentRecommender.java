@@ -16,20 +16,21 @@ import mskswwmz.f_i_r_e.businness.value.VehicleType;
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @RequiredArgsConstructor
 public class BrigadeEmergencyAssignmentRecommender {
-    int rankingSize;
 
     public RecommendationResult getUnitsRankingForReport(List<VehicleType> requiredTypes, List<ProcessedUnit> processedUnits) {
-        val ranking = processedUnits.stream()
-                .filter(it -> it.vehicleTypesWithVehicleId().values().stream().anyMatch(requiredTypes::contains))
-                .sorted(Comparator.comparing(ProcessedUnit::estimatedTravelDuration))
-                .limit(rankingSize)
-                .toList();
-
         val missingTypes = new ArrayList<>(requiredTypes);
 
-        ranking.stream()
-                .flatMap(it -> it.vehicleTypesWithVehicleId().values().stream())
-                .forEach(missingTypes::remove);
+        val ranking = processedUnits.stream()
+                .sorted(Comparator.comparing(ProcessedUnit::estimatedTravelDuration))
+                .takeWhile(it -> !missingTypes.isEmpty())
+                .filter(unit -> {
+                    boolean isUseful = false;
+                    for (val vehicle : unit.vehicleTypesWithVehicleId().values()) {
+                        if (missingTypes.remove(vehicle)) isUseful = true;
+                    }
+                    return isUseful;
+                })
+                .toList();
 
         return new RecommendationResult(ranking, missingTypes);
     }
