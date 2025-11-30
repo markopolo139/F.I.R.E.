@@ -35,7 +35,7 @@ public class ComputedArrivalTimeSystem {
     }
 
     public Map<AppUnit, Duration> getUnitsWithEstimatedTravelDurationMap(String location) {
-        return getUnitsWithEstimatedTravelDurationMap(location,0);
+        return getUnitsWithEstimatedTravelDurationMap(location, 0);
     }
 
     public Map<AppUnit, Duration> getUnitsWithEstimatedTravelDurationMap(String location, int offset) {
