@@ -3,8 +3,6 @@ package mskswwmz.f_i_r_e.businness.services;
 import lombok.AccessLevel;
 import lombok.experimental.FieldDefaults;
 import lombok.val;
-import mskswwmz.f_i_r_e.businness.entities.ProcessedReport;
-import mskswwmz.f_i_r_e.businness.value.ProcessedUnit;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
@@ -14,9 +12,11 @@ import org.mockito.junit.jupiter.MockitoExtension;
 import java.time.Duration;
 import java.util.List;
 
+import mskswwmz.f_i_r_e.businness.entities.ProcessedReport;
+import mskswwmz.f_i_r_e.businness.value.ProcessedUnit;
+
 import static org.junit.jupiter.api.Assertions.*;
-import static org.mockito.Mockito.mock;
-import static org.mockito.Mockito.when;
+import static org.mockito.Mockito.*;
 
 @FieldDefaults(level = AccessLevel.PRIVATE)
 @ExtendWith(MockitoExtension.class)
@@ -56,14 +56,8 @@ class BrigadeEmergencyAssignmentRecommenderTest {
 
         assertNotNull(result);
         assertEquals(3, result.size());
-
-        assertEquals(1, result.get(0).rank());
-        assertEquals(unitFastest, result.get(0).unit());
-
-        assertEquals(2, result.get(1).rank());
-        assertEquals(unitFast, result.get(1).unit());
-
-        assertEquals(3, result.get(2).rank());
-        assertEquals(unitSlow, result.get(2).unit());
+        assertEquals(unitFastest, result.get(0));
+        assertEquals(unitFast, result.get(1));
+        assertEquals(unitSlow, result.get(2));
     }
 }
