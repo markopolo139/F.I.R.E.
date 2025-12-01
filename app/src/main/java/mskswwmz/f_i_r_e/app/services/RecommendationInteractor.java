@@ -11,8 +11,10 @@ import org.springframework.stereotype.Service;
 import java.util.List;
 
 import mskswwmz.f_i_r_e.businness.entities.RawReport;
+import mskswwmz.f_i_r_e.businness.entities.RecommendationResult;
 import mskswwmz.f_i_r_e.businness.services.BrigadeEmergencyAssignmentRecommender;
-import mskswwmz.f_i_r_e.businness.value.ProcessedUnit;
+import mskswwmz.f_i_r_e.businness.services.ReportClassificationToVehicleTypesMapper;
+import mskswwmz.f_i_r_e.businness.value.VehicleType;
 
 @Slf4j
 @Service
@@ -23,8 +25,9 @@ public class RecommendationInteractor {
     ProcessedUnitService processedUnitService;
     ProcessedReportService processedReportService;
     BrigadeEmergencyAssignmentRecommender recommender;
+    ReportClassificationToVehicleTypesMapper reportClassificationToVehicleTypesMapper;
 
-    public List<ProcessedUnit> getUnitsRankingForReport(RawReport rawReport) {
+    public RecommendationResult getUnitsRankingForReport(RawReport rawReport) {
         log.info(Markers.append("rawReport", rawReport), "Raw Report");
         val unitsWithEstimatedTravelTime = computedArrivalTimeSystem.getUnitsWithEstimatedTravelDurationMap(rawReport.getLocation());
         log.info(Markers.append("unitsWithEstimatedTravelTime", unitsWithEstimatedTravelTime), "Units With Estimated Travel Time");
@@ -32,7 +35,16 @@ public class RecommendationInteractor {
         log.info(Markers.append("processedUnits", processedUnits), "Processed Units");
         val processedReport = processedReportService.createProcessedReport(rawReport);
         log.info(Markers.append("processedReport", processedReport), "Processed Report");
+        val requiredVehicleTypes = reportClassificationToVehicleTypesMapper.mapReportClassificationToVehicleTypes(processedReport.getClassificationResult());
+        log.info(Markers.append("requiredVehicleTypes", requiredVehicleTypes), "Required Vehicle Types");
 
-        return recommender.getUnitsRankingForReport(processedReport, processedUnits);
+        return recommender.getUnitsRankingForReport(requiredVehicleTypes, processedUnits);
+    }
+
+    public RecommendationResult getAdditionalUnits(String location, List<VehicleType> notCoveredVehicleTypes, int offset) {
+        val unitsWithEstimatedTravelTime = computedArrivalTimeSystem.getUnitsWithEstimatedTravelDurationMap(location, offset);
+        val processedUnits = processedUnitService.getProcessedUnits(unitsWithEstimatedTravelTime);
+
+        return recommender.getUnitsRankingForReport(notCoveredVehicleTypes, processedUnits);
     }
 }
