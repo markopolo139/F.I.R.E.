@@ -40,7 +40,7 @@ class IncidentMock {
         val incident1Deployment2 = new AppIncidentDeployment(
                 2, LocalDateTime.of(2025, 1, 1, 17, 45), List.of(incident1Deployment2Vehicle1)
         );
-        val incident1 = new AppIncident(1, false, processedReports.getFirst(), new ArrayList<>());
+        val incident1 = new AppIncident(1, false, new ArrayList<>());
         incident1.addDeployment(incident1Deployment1);
         units.getFirst().addDeployment(incident1Deployment1);
         incident1.addDeployment(incident1Deployment2);
@@ -55,7 +55,7 @@ class IncidentMock {
         val incident2Deployment1 = new AppIncidentDeployment(
                 3, LocalDateTime.of(2025, 1, 5, 16, 59), List.of(incident2Deployment1Vehicle1)
         );
-        val incident2 = new AppIncident(2, false, processedReports.get(1), new ArrayList<>());
+        val incident2 = new AppIncident(2, false, new ArrayList<>());
         incident2.addDeployment(incident2Deployment1);
         units.getFirst().addDeployment(incident2Deployment1);
 
@@ -79,7 +79,7 @@ class IncidentMock {
                 LocalDateTime.of(2025, 2, 10, 6, 17),
                 List.of(incident3Deployment2Vehicle1)
         );
-        val incident3 = new AppIncident(3, false, processedReports.get(2), new ArrayList<>());
+        val incident3 = new AppIncident(3, false, new ArrayList<>());
         incident3.addDeployment(incident3Deployment1);
         units.getFirst().addDeployment(incident3Deployment1);
         incident3.addDeployment(incident3Deployment2);
@@ -143,7 +143,7 @@ class IncidentMock {
                 LocalDateTime.of(2025, 5, 5, 12, 45),
                 List.of(incident4Deployment4Vehicle1, incident4Deployment4Vehicle2)
         );
-        val incident4 = new AppIncident(4, false, processedReports.get(3), new ArrayList<>());
+        val incident4 = new AppIncident(4, false, new ArrayList<>());
         incident4.addDeployment(incident4Deployment1);
         units.getFirst().addDeployment(incident4Deployment1);
         incident4.addDeployment(incident4Deployment2);
@@ -189,7 +189,7 @@ class IncidentMock {
                 LocalDateTime.of(2025, 6, 26, 22, 2),
                 List.of(incident5Deployment3Vehicle1)
         );
-        val incident5 = new AppIncident(5, false, processedReports.get(4), new ArrayList<>());
+        val incident5 = new AppIncident(5, false, new ArrayList<>());
         incident5.addDeployment(incident5Deployment1);
         units.getFirst().addDeployment(incident5Deployment1);
         incident5.addDeployment(incident5Deployment2);
@@ -207,7 +207,7 @@ class IncidentMock {
                 LocalDateTime.of(2024, 1, 2, 16, 27),
                 List.of(incident6Deployment1Vehicle1)
         );
-        val incident6 = new AppIncident(6, false, processedReports.get(5), new ArrayList<>());
+        val incident6 = new AppIncident(6, false, new ArrayList<>());
         incident6.addDeployment(incident6Deployment1);
         units.getFirst().addDeployment(incident6Deployment1);
 
@@ -231,7 +231,7 @@ class IncidentMock {
                 LocalDateTime.of(2024, 1, 16, 16, 1),
                 List.of(incident7Deployment2Vehicle1)
         );
-        val incident7 = new AppIncident(7, false, processedReports.get(6), new ArrayList<>());
+        val incident7 = new AppIncident(7, false, new ArrayList<>());
         incident7.addDeployment(incident7Deployment1);
         units.getFirst().addDeployment(incident7Deployment1);
         incident7.addDeployment(incident7Deployment2);
@@ -289,7 +289,7 @@ class IncidentMock {
                 LocalDateTime.of(2024, 3, 1, 21, 20),
                 List.of(incident8Deployment4Vehicle1, incident8Deployment4Vehicle2)
         );
-        val incident8 = new AppIncident(8, false, processedReports.get(7), new ArrayList<>());
+        val incident8 = new AppIncident(8, false, new ArrayList<>());
         incident8.addDeployment(incident8Deployment1);
         units.getFirst().addDeployment(incident8Deployment1);
         incident8.addDeployment(incident8Deployment2);
@@ -345,7 +345,7 @@ class IncidentMock {
                 LocalDateTime.of(2024, 3, 17, 16, 43),
                 List.of(incident9Deployment4Vehicle1)
         );
-        val incident9 = new AppIncident(9, false, processedReports.get(8), new ArrayList<>());
+        val incident9 = new AppIncident(9, false, new ArrayList<>());
         incident9.addDeployment(incident9Deployment1);
         units.getFirst().addDeployment(incident9Deployment1);
         incident9.addDeployment(incident9Deployment2);
@@ -375,7 +375,7 @@ class IncidentMock {
                 LocalDateTime.of(2024, 6, 25, 19, 0),
                 List.of(incident10Deployment2Vehicle1)
         );
-        val incident10 = new AppIncident(10, false, processedReports.get(9), new ArrayList<>());
+        val incident10 = new AppIncident(10, false, new ArrayList<>());
         incident10.addDeployment(incident10Deployment1);
         units.getFirst().addDeployment(incident10Deployment1);
         incident10.addDeployment(incident10Deployment2);
@@ -391,7 +391,7 @@ class IncidentMock {
                 LocalDateTime.of(2024, 7, 11, 9, 47),
                 List.of(incident11Deployment1Vehicle1)
         );
-        val incident11 = new AppIncident(11, false, processedReports.get(10), new ArrayList<>());
+        val incident11 = new AppIncident(11, false, new ArrayList<>());
         incident11.addDeployment(incident11Deployment1);
         units.getFirst().addDeployment(incident11Deployment1);
 
@@ -447,7 +447,7 @@ class IncidentMock {
                 LocalDateTime.of(2024, 11, 14, 11, 59),
                 List.of(incident12Deployment4Vehicle1, incident12Deployment4Vehicle2)
         );
-        val incident12 = new AppIncident(12, false, processedReports.get(11), new ArrayList<>());
+        val incident12 = new AppIncident(12, false, new ArrayList<>());
         incident12.addDeployment(incident12Deployment1);
         units.getFirst().addDeployment(incident12Deployment1);
         incident12.addDeployment(incident12Deployment2);
@@ -467,7 +467,7 @@ class IncidentMock {
                 LocalDateTime.of(2024, 12, 15, 0, 25),
                 List.of(incident13Deployment1Vehicle1)
         );
-        val incident13 = new AppIncident(13, false, processedReports.get(12), new ArrayList<>());
+        val incident13 = new AppIncident(13, false, new ArrayList<>());
         incident13.addDeployment(incident13Deployment1);
         units.getFirst().addDeployment(incident13Deployment1);
 
@@ -507,7 +507,7 @@ class IncidentMock {
                 LocalDateTime.of(2024, 12, 18, 20, 52),
                 List.of(incident14Deployment3Vehicle1)
         );
-        val incident14 = new AppIncident(14, false, processedReports.get(13), new ArrayList<>());
+        val incident14 = new AppIncident(14, false, new ArrayList<>());
         incident14.addDeployment(incident14Deployment1);
         units.getFirst().addDeployment(incident14Deployment1);
         incident14.addDeployment(incident14Deployment2);
@@ -535,7 +535,7 @@ class IncidentMock {
                 LocalDateTime.of(2024, 12, 22, 9, 55),
                 List.of(incident15Deployment2Vehicle1)
         );
-        val incident15 = new AppIncident(15, false, processedReports.get(14), new ArrayList<>());
+        val incident15 = new AppIncident(15, false, new ArrayList<>());
         incident15.addDeployment(incident15Deployment1);
         units.getFirst().addDeployment(incident15Deployment1);
         incident15.addDeployment(incident15Deployment2);

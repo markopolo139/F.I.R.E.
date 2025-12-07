@@ -28,8 +28,17 @@ dependencies {
     implementation("org.springframework.boot:spring-boot-starter-data-jpa")
     implementation("org.springframework.boot:spring-boot-starter-validation")
     implementation("org.springframework.boot:spring-boot-starter-web")
+
+    implementation("org.springframework.boot:spring-boot-starter-websocket")
+
     implementation("com.google.maps:google-maps-services:2.1.0")
     implementation("org.slf4j:slf4j-simple:1.7.32")
+    implementation("org.apache.httpcomponents.client5:httpclient5")
+    implementation("net.logstash.logback:logstash-logback-encoder:7.4")
+
+    implementation("com.fasterxml.jackson.core:jackson-databind")
+    implementation("com.fasterxml.jackson.core:jackson-core")
+
     compileOnly("org.projectlombok:lombok")
     runtimeOnly("org.mariadb.jdbc:mariadb-java-client")
     runtimeOnly("org.postgresql:postgresql")
@@ -39,13 +48,6 @@ dependencies {
     testCompileOnly("org.projectlombok:lombok")
     testRuntimeOnly("org.junit.platform:junit-platform-launcher")
     testAnnotationProcessor("org.projectlombok:lombok")
-
-    implementation("org.springframework.boot:spring-boot-starter-log4j2")
-    configurations {
-        all{
-            exclude(module = "spring-boot-starter-logging")
-        }
-    }
 }
 
 tasks.withType<Test> {

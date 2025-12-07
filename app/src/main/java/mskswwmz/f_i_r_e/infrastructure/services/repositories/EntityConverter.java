@@ -36,24 +36,6 @@ class EntityConverter {
         return new AppVehicle(entity.getId(), entity.getType(), entity.getOffroadCapability());
     }
 
-    RawReportEntity rawReportToEntity(AppRawReport rawReport) {
-        return new RawReportEntity(rawReport.getId(), rawReport.getReportTime(), rawReport.getLocation(), rawReport.getDescription());
-    }
-
-    AppRawReport rawReportFromEntity(RawReportEntity entity) {
-        return new AppRawReport(entity.getId(), entity.getReportTime(), entity.getLocation(), entity.getDescription());
-    }
-
-    ProcessedReportEntity processedReportToEntity(AppProcessedReport processedReport) {
-        RawReportEntity rawReportEntity = rawReportToEntity((AppRawReport) processedReport.getRawReport());
-        return new ProcessedReportEntity(processedReport.getId(), processedReport.getCasualtyQuantityType(), rawReportEntity, new HashSet<>(processedReport.getIncidentTypes()));
-    }
-
-    AppProcessedReport processedReportFromEntity(ProcessedReportEntity entity) {
-        AppRawReport appRawReport = rawReportFromEntity(entity.getRawReport());
-        return new AppProcessedReport(entity.getId(), entity.getCasualtyQuantityType(), appRawReport, entity.getIncidentTypes().stream().toList());
-    }
-
     UnitStatisticsDispatchEstimationEntity unitStatisticsDispatchEstimationToEntity(AppUnitStatisticsDispatchEstimation estimation) {
         return new UnitStatisticsDispatchEstimationEntity(estimation.getId(), null, estimation.getTimeSlot(), estimation.getSeconds());
     }
@@ -275,7 +257,6 @@ class EntityConverter {
         IncidentEntity incidentEntity = new IncidentEntity(
                 incident.getId(),
                 incident.getIsFalseAlarm(),
-                processedReportToEntity((AppProcessedReport) incident.getProcessedReport()),
                 new HashSet<>()
         );
 
@@ -300,7 +281,6 @@ class EntityConverter {
         AppIncident appIncident = new AppIncident(
                 entity.getId(),
                 entity.getIsFalseAlarm(),
-                processedReportFromEntity(entity.getProcessedReport()),
                 new ArrayList<>()
         );
 

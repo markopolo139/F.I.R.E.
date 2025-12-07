@@ -6,7 +6,9 @@ import lombok.AccessLevel;
 import lombok.SneakyThrows;
 import lombok.experimental.FieldDefaults;
 import lombok.experimental.NonFinal;
-import lombok.extern.log4j.Log4j2;
+import lombok.extern.slf4j.Slf4j;
+import mskswwmz.f_i_r_e.businness.value.ClassificationResult;
+import mskswwmz.f_i_r_e.businness.value.IncidentLocationCategory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.http.HttpEntity;
@@ -16,21 +18,18 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Service;
 import org.springframework.web.client.RestTemplate;
 
-import java.util.List;
 
-import mskswwmz.f_i_r_e.app.entities.ClassificationResult;
 import mskswwmz.f_i_r_e.app.services.LlmReportClassificationService;
-import mskswwmz.f_i_r_e.businness.value.CasualtyQuantity;
-import mskswwmz.f_i_r_e.businness.value.IncidentType;
 import mskswwmz.f_i_r_e.infrastructure.exceptions.InvalidResponseTypesException;
 import mskswwmz.f_i_r_e.infrastructure.exceptions.LlmApiUnavailableException;
 
-@Log4j2
+@Slf4j
 @Service
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 public class LlmReportClassificationServiceImpl implements LlmReportClassificationService {
     @Value("${llm.api.url}/classify_description")
-    @NonFinal String PYTHON_API_URL;
+    @NonFinal
+    String PYTHON_API_URL;
 
     RestTemplate restTemplate;
 
@@ -41,26 +40,28 @@ public class LlmReportClassificationServiceImpl implements LlmReportClassificati
 
     @SneakyThrows
     public ClassificationResult classifyDescription(String description) {
-        ClassificationRequest requestPayload = new ClassificationRequest(List.of(description));
+        ClassificationRequest requestPayload = new ClassificationRequest(description);
 
         HttpHeaders headers = new HttpHeaders();
         headers.setContentType(MediaType.APPLICATION_JSON);
         HttpEntity<ClassificationRequest> requestEntity = new HttpEntity<>(requestPayload, headers);
 
         try {
-            ResponseEntity<ClassificationResponse[]> responseEntity = restTemplate.postForEntity(
+            ResponseEntity<ClassificationResponse> responseEntity = restTemplate.postForEntity(
                     PYTHON_API_URL,
                     requestEntity,
-                    ClassificationResponse[].class
+                    ClassificationResponse.class
             );
 
-            ClassificationResponse[] responses = responseEntity.getBody();
+            ClassificationResponse response = responseEntity.getBody();
 
-            if (responses != null && responses.length > 0) {
-                ClassificationResponse firstResponse = responses[0];
+            if (response != null) {
                 return new ClassificationResult(
-                        CasualtyQuantity.fromString(firstResponse.injuries()),
-                        firstResponse.eventTypes().stream().map(IncidentType::fromString).toList()
+                        response.isFire,
+                        response.isOverSecondFloor,
+                        response.isOverTwoCasualties,
+                        response.isHazmat,
+                        IncidentLocationCategory.valueOf(response.incidentLocationCategory)
                 );
             } else {
                 log.info("No response from PYTHON API");
@@ -76,11 +77,16 @@ public class LlmReportClassificationServiceImpl implements LlmReportClassificati
         }
     }
 
-    record ClassificationRequest(List<String> entries) {}
+    record ClassificationRequest(String description) {
+    }
 
     @JsonIgnoreProperties(ignoreUnknown = true)
     record ClassificationResponse(
-            @JsonProperty("injuries") String injuries,
-            @JsonProperty("event_types") List<String> eventTypes
-    ) {}
+            @JsonProperty("isFire") boolean isFire,
+            @JsonProperty("isOverSecondFloor") boolean isOverSecondFloor,
+            @JsonProperty("isOverTwoCasualties") Boolean isOverTwoCasualties,
+            @JsonProperty("isHazmat") Boolean isHazmat,
+            @JsonProperty("incidentLocationCategory") String incidentLocationCategory
+    ) {
+    }
 }

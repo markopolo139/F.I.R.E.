@@ -1,6 +1,6 @@
 package mskswwmz.f_i_r_e.businness.services;
 
-import lombok.extern.log4j.Log4j2;
+import lombok.extern.slf4j.Slf4j;
 import lombok.val;
 
 import java.time.Duration;
@@ -11,7 +11,7 @@ import mskswwmz.f_i_r_e.businness.entities.IncidentDeployment;
 import mskswwmz.f_i_r_e.businness.exceptions.InvalidDispatchTimeWindowHoursException;
 import mskswwmz.f_i_r_e.businness.value.utils.TimeUtils;
 
-@Log4j2
+@Slf4j
 public class UnitService {
     public Double calculateUnitDispatchEstimation(List<IncidentDeployment> deployments, int dispatchTimeWindowHours) {
         val minWindowHour = 0;

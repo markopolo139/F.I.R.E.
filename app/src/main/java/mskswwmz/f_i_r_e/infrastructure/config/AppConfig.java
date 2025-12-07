@@ -1,21 +1,40 @@
 package mskswwmz.f_i_r_e.infrastructure.config;
 
 import com.google.maps.GeoApiContext;
-import lombok.extern.log4j.Log4j2;
+import lombok.extern.slf4j.Slf4j;
+import org.apache.hc.client5.http.classic.HttpClient;
+import org.apache.hc.client5.http.impl.DefaultHttpRequestRetryStrategy;
+import org.apache.hc.client5.http.impl.classic.HttpClientBuilder;
+import org.apache.hc.core5.util.TimeValue;
 import org.springframework.beans.factory.annotation.Value;
-import org.springframework.boot.web.client.RestTemplateBuilder;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.http.client.HttpComponentsClientHttpRequestFactory;
 import org.springframework.web.client.RestTemplate;
 
-import mskswwmz.f_i_r_e.businness.services.*;
+import java.util.concurrent.TimeUnit;
 
-@Log4j2
+import mskswwmz.f_i_r_e.businness.services.BrigadeEmergencyAssignmentRecommender;
+import mskswwmz.f_i_r_e.businness.services.IncidentService;
+import mskswwmz.f_i_r_e.businness.services.ReportClassificationToVehicleTypesMapper;
+import mskswwmz.f_i_r_e.businness.services.UnitService;
+
+@Slf4j
 @Configuration
 public class AppConfig {
     @Bean
-    public RestTemplate restTemplate(RestTemplateBuilder builder) {
-        return builder.build();
+    public RestTemplate restTemplate() {
+        DefaultHttpRequestRetryStrategy retryStrategy = new DefaultHttpRequestRetryStrategy(
+                15,
+                TimeValue.of(5, TimeUnit.SECONDS)
+        );
+
+        HttpClient httpClient = HttpClientBuilder.create()
+                .setRetryStrategy(retryStrategy)
+                .build();
+
+        HttpComponentsClientHttpRequestFactory factory = new HttpComponentsClientHttpRequestFactory(httpClient);
+        return new RestTemplate(factory);
     }
 
     @Bean
@@ -29,17 +48,22 @@ public class AppConfig {
     }
 
     @Bean
-    public BrigadeEmergencyAssignmentRecommender brigadeEmergencyAssignmentRecommenderBean(@Value("${recommender.ranking.limit}") int rankingLimit) {
-        return new BrigadeEmergencyAssignmentRecommender(rankingLimit);
+    public BrigadeEmergencyAssignmentRecommender brigadeEmergencyAssignmentRecommenderBean() {
+        return new BrigadeEmergencyAssignmentRecommender();
     }
 
     @Bean
     public GeoApiContext geoApiContext(@Value("${google.maps.api.key}") String apiKey) {
         if (apiKey == null || apiKey.trim().isEmpty()) {
-            log.fatal("API key is null or empty, set even empty value in application properties (path: google.maps.api.key)");
+            log.error("API key is null or empty, set even empty value in application properties (path: google.maps.api.key)");
             throw new IllegalArgumentException("Google Maps API Key must be set in application properties or environment variables.");
         }
 
         return new GeoApiContext.Builder().apiKey(apiKey).build();
+    }
+
+    @Bean
+    public ReportClassificationToVehicleTypesMapper reportClassificationToVehicleTypesMapper() {
+        return new ReportClassificationToVehicleTypesMapper();
     }
 }
