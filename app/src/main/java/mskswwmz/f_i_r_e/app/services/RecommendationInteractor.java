@@ -8,12 +8,14 @@ import lombok.val;
 import net.logstash.logback.marker.Markers;
 import org.springframework.stereotype.Service;
 
+import java.time.LocalTime;
 import java.util.List;
 
 import mskswwmz.f_i_r_e.businness.entities.RawReport;
 import mskswwmz.f_i_r_e.businness.entities.RecommendationResult;
 import mskswwmz.f_i_r_e.businness.services.BrigadeEmergencyAssignmentRecommender;
 import mskswwmz.f_i_r_e.businness.services.ReportClassificationToVehicleTypesMapper;
+import mskswwmz.f_i_r_e.businness.value.TimeSlot;
 import mskswwmz.f_i_r_e.businness.value.VehicleType;
 
 @Slf4j
@@ -38,13 +40,19 @@ public class RecommendationInteractor {
         val requiredVehicleTypes = reportClassificationToVehicleTypesMapper.mapReportClassificationToVehicleTypes(processedReport.getClassificationResult());
         log.info(Markers.append("requiredVehicleTypes", requiredVehicleTypes), "Required Vehicle Types");
 
-        return recommender.getUnitsRankingForReport(requiredVehicleTypes, processedUnits);
+        return recommender.getUnitsRankingForReport(
+                requiredVehicleTypes, processedUnits, TimeSlot.fromTime(rawReport.getReportTime().toLocalTime()), true
+        );
     }
 
-    public RecommendationResult getAdditionalUnits(String location, List<VehicleType> notCoveredVehicleTypes, int offset) {
+    public RecommendationResult getAdditionalUnits(
+            String location, List<VehicleType> notCoveredVehicleTypes, int offset, LocalTime reportTime
+    ) {
         val unitsWithEstimatedTravelTime = computedArrivalTimeSystem.getUnitsWithEstimatedTravelDurationMap(location, offset);
         val processedUnits = processedUnitService.getProcessedUnits(unitsWithEstimatedTravelTime);
 
-        return recommender.getUnitsRankingForReport(notCoveredVehicleTypes, processedUnits);
+        return recommender.getUnitsRankingForReport(
+                notCoveredVehicleTypes, processedUnits, TimeSlot.fromTime(reportTime), false
+        );
     }
 }

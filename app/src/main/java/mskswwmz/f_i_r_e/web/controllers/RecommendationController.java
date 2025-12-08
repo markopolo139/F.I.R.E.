@@ -53,7 +53,9 @@ public class RecommendationController {
         int offset = unitsLimit;
 
         for (int i = 0; i < loopLimit && !recommendationResult.notCoveredVehicles().isEmpty(); i++) {
-            recommendationResult = recommendationInteractor.getAdditionalUnits(report.getLocation(), recommendationResult.notCoveredVehicles(), offset);
+            recommendationResult = recommendationInteractor.getAdditionalUnits(
+                    report.getLocation(), recommendationResult.notCoveredVehicles(), offset, report.getReportTime().toLocalTime()
+            );
 
             if (!recommendationResult.ranking().isEmpty()) {
                 simpMessagingTemplate.convertAndSend(
