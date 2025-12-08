@@ -11,17 +11,25 @@ import java.util.List;
 
 import mskswwmz.f_i_r_e.businness.entities.RecommendationResult;
 import mskswwmz.f_i_r_e.businness.value.ProcessedUnit;
+import mskswwmz.f_i_r_e.businness.value.TimeSlot;
 import mskswwmz.f_i_r_e.businness.value.VehicleType;
 
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @RequiredArgsConstructor
 public class BrigadeEmergencyAssignmentRecommender {
 
-    public RecommendationResult getUnitsRankingForReport(List<VehicleType> requiredTypes, List<ProcessedUnit> processedUnits) {
+    public RecommendationResult getUnitsRankingForReport(
+            List<VehicleType> requiredTypes, List<ProcessedUnit> processedUnits, TimeSlot consideredTime, boolean takeFirst
+    ) {
+        val sortedUnits = processedUnits.stream()
+                .sorted(Comparator.comparing(
+                        it -> it.estimatedTravelDuration().getSeconds()
+                                + it.unitStatistics().getOrCreateDispatchEstimation(consideredTime).getSeconds())
+                ).toList();
+
         val missingTypes = new ArrayList<>(requiredTypes);
 
-        val ranking = processedUnits.stream()
-                .sorted(Comparator.comparing(ProcessedUnit::estimatedTravelDuration))
+        val ranking = sortedUnits.stream()
                 .takeWhile(it -> !missingTypes.isEmpty())
                 .filter(unit -> {
                     boolean isUseful = false;
