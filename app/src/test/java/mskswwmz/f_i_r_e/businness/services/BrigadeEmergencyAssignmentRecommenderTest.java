@@ -66,9 +66,9 @@ class BrigadeEmergencyAssignmentRecommenderTest {
 
         assertNotNull(result);
         assertEquals(3, result.ranking().size());
-        assertEquals(unitFastest, result.ranking().get(0));
-        assertEquals(unitFast, result.ranking().get(1));
-        assertEquals(unitSlow, result.ranking().get(2));
+        assertEquals(unitFastest, result.ranking().get(0).processedUnit());
+        assertEquals(unitFast, result.ranking().get(1).processedUnit());
+        assertEquals(unitSlow, result.ranking().get(2).processedUnit());
     }
 
     @Test
@@ -100,9 +100,9 @@ class BrigadeEmergencyAssignmentRecommenderTest {
 
         assertNotNull(result);
         assertEquals(3, result.ranking().size());
-        assertEquals(unitFast, result.ranking().get(0));
-        assertEquals(unitSlow, result.ranking().get(1));
-        assertEquals(unitSlowest, result.ranking().get(2));
+        assertEquals(unitFast, result.ranking().get(0).processedUnit());
+        assertEquals(unitSlow, result.ranking().get(1).processedUnit());
+        assertEquals(unitSlowest, result.ranking().get(2).processedUnit());
     }
 
     @Test
@@ -131,7 +131,7 @@ class BrigadeEmergencyAssignmentRecommenderTest {
 
         assertNotNull(result);
         assertEquals(1, result.ranking().size());
-        assertEquals(unitFastest, result.ranking().getFirst());
+        assertEquals(unitFastest, result.ranking().getFirst().processedUnit());
     }
 
     @Test
@@ -146,9 +146,9 @@ class BrigadeEmergencyAssignmentRecommenderTest {
 
         assertNotNull(result);
         assertEquals(3, result.ranking().size());
-        assertEquals(unitSlowestWithoutDispatch, result.ranking().get(0));
-        assertEquals(unitFastest, result.ranking().get(1));
-        assertEquals(unitFast, result.ranking().get(2));
+        assertEquals(unitSlowestWithoutDispatch, result.ranking().get(0).processedUnit());
+        assertEquals(unitFastest, result.ranking().get(1).processedUnit());
+        assertEquals(unitFast, result.ranking().get(2).processedUnit());
     }
 
     @Test
@@ -178,7 +178,7 @@ class BrigadeEmergencyAssignmentRecommenderTest {
 
         assertNotNull(result);
         assertEquals(2, result.ranking().size());
-        assertEquals(unitFastest, result.ranking().getFirst());
-        assertEquals(unitFast, result.ranking().get(1));
+        assertEquals(unitFastest, result.ranking().getFirst().processedUnit());
+        assertEquals(unitFast, result.ranking().get(1).processedUnit());
     }
 }
