@@ -10,8 +10,8 @@ import java.util.List;
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 public class UnitExplanation {
     static String FASTEST_UNIT_TEXT = "Fastest Unit in ranking";
-    static String ARRIVAL_TIME_TEMPLATE = "Estimated arrival time: %.2f seconds";
-    static String COVERED_VEHICLES_TEMPLATE = "Covered vehicle types: %d";
+    static String ARRIVAL_TIME_TEMPLATE = "Estimated arrival time: %d seconds";
+    static String COVERED_VEHICLES_TEMPLATE = "Covered vehicle types: %s";
 
     List<String> explanations;
 
