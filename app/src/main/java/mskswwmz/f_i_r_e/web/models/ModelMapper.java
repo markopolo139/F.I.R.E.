@@ -1,13 +1,14 @@
 package mskswwmz.f_i_r_e.web.models;
 
 import lombok.experimental.UtilityClass;
+import lombok.val;
 
 import java.util.List;
 import java.util.stream.Collectors;
 
 import mskswwmz.f_i_r_e.businness.entities.RawReport;
 import mskswwmz.f_i_r_e.businness.entities.Unit;
-import mskswwmz.f_i_r_e.businness.value.ProcessedUnit;
+import mskswwmz.f_i_r_e.businness.value.RankingUnit;
 import mskswwmz.f_i_r_e.businness.value.VehicleType;
 import mskswwmz.f_i_r_e.web.models.request.RawReportModel;
 import mskswwmz.f_i_r_e.web.models.response.ProcessedUnitModel;
@@ -24,7 +25,8 @@ public class ModelMapper {
         );
     }
 
-    public ProcessedUnitModel toProcessedUnitModel(ProcessedUnit processedUnit) {
+    public ProcessedUnitModel toProcessedUnitModel(RankingUnit rankingUnit) {
+        val processedUnit = rankingUnit.processedUnit();
         UnitModel unitModel = toUnitModel(processedUnit.unit());
         List<VehicleType> vehicleTypes = processedUnit.vehicleTypesWithVehicleId().values().stream().sorted().toList();
 
@@ -32,11 +34,12 @@ public class ModelMapper {
                 unitModel,
                 processedUnit.estimatedTravelDuration().toSeconds(),
                 processedUnit.unitStatistics(),
-                vehicleTypes
+                vehicleTypes,
+                rankingUnit.explanation().toString()
         );
     }
 
-    public List<ProcessedUnitModel> toProcessedUnitModelList(List<ProcessedUnit> processedUnits) {
+    public List<ProcessedUnitModel> toProcessedUnitModelList(List<RankingUnit> processedUnits) {
         return processedUnits.stream()
                 .map(ModelMapper::toProcessedUnitModel)
                 .collect(Collectors.toList());
