@@ -10,10 +10,7 @@ import java.util.Comparator;
 import java.util.List;
 import java.util.concurrent.atomic.AtomicBoolean;
 
-import mskswwmz.f_i_r_e.businness.entities.RecommendationResult;
-import mskswwmz.f_i_r_e.businness.value.ProcessedUnit;
-import mskswwmz.f_i_r_e.businness.value.TimeSlot;
-import mskswwmz.f_i_r_e.businness.value.VehicleType;
+import mskswwmz.f_i_r_e.businness.value.*;
 
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @RequiredArgsConstructor
@@ -42,7 +39,22 @@ public class BrigadeEmergencyAssignmentRecommender {
                 })
                 .toList();
 
-        return new RecommendationResult(ranking, missingTypes);
+        isFirst.set(true);
+        val finalRanking = ranking.stream().map(it -> {
+            val isFirstInRanking = isFirst.getAndSet(false) && takeFirst;
+            val totalArriveTime = getTotalDuration(it, consideredTime);
+            val coveredVehicles = it.vehicleTypesWithVehicleId().values().stream().distinct().filter(requiredTypes::contains).toList();
+
+            val explanation = UnitExplanation.builder()
+                    .isFirst(isFirstInRanking)
+                    .arrivalTime(totalArriveTime)
+                    .coveredVehicles(coveredVehicles)
+                    .build();
+
+            return new RankingUnit(it, explanation);
+        }).toList();
+
+        return new RecommendationResult(finalRanking, missingTypes);
     }
 
     private long getTotalDuration(ProcessedUnit unit, TimeSlot timeSlot) {

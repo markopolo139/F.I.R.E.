@@ -12,7 +12,7 @@ import java.time.LocalTime;
 import java.util.List;
 
 import mskswwmz.f_i_r_e.businness.entities.RawReport;
-import mskswwmz.f_i_r_e.businness.entities.RecommendationResult;
+import mskswwmz.f_i_r_e.businness.value.RecommendationResult;
 import mskswwmz.f_i_r_e.businness.services.BrigadeEmergencyAssignmentRecommender;
 import mskswwmz.f_i_r_e.businness.services.ReportClassificationToVehicleTypesMapper;
 import mskswwmz.f_i_r_e.businness.value.TimeSlot;
