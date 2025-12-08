@@ -150,4 +150,35 @@ class BrigadeEmergencyAssignmentRecommenderTest {
         assertEquals(unitFastest, result.ranking().get(1));
         assertEquals(unitFast, result.ranking().get(2));
     }
+
+    @Test
+    void testGetUnitsRankingForReport_ShouldIncludeFirstUnit() {
+        val unitSlowest = mock(ProcessedUnit.class);
+        when(unitSlowest.estimatedTravelDuration()).thenReturn(Duration.ofSeconds(100)); // Eduroam speed
+        when(unitSlowest.unitStatistics()).thenReturn(new UnitStatistics(List.of(new UnitStatisticsDispatchEstimation(TimeSlot.DAY, 0))));
+
+        val unitSlow = mock(ProcessedUnit.class);
+        when(unitSlow.estimatedTravelDuration()).thenReturn(Duration.ofSeconds(50)); // Internet Explorer speed
+        when(unitSlow.unitStatistics()).thenReturn(new UnitStatistics(List.of(new UnitStatisticsDispatchEstimation(TimeSlot.DAY, 0))));
+
+
+        val unitFast = mock(ProcessedUnit.class); // Mbappé speed
+        when(unitFast.estimatedTravelDuration()).thenReturn(Duration.ofSeconds(15));
+        when(unitFast.vehicleTypesWithVehicleId()).thenReturn(Map.of(1, VehicleType.SD, 2, VehicleType.GBA));
+        when(unitFast.unitStatistics()).thenReturn(new UnitStatistics(List.of(new UnitStatisticsDispatchEstimation(TimeSlot.DAY, 0))));
+
+        val unitFastest = mock(ProcessedUnit.class); // Kacper Błoński's 💧 speed
+        when(unitFastest.estimatedTravelDuration()).thenReturn(Duration.ofSeconds(10));
+        when(unitFastest.vehicleTypesWithVehicleId()).thenReturn(Map.of(4, VehicleType.GCBA));
+        when(unitFastest.unitStatistics()).thenReturn(new UnitStatistics(List.of(new UnitStatisticsDispatchEstimation(TimeSlot.DAY, 0))));
+
+
+        val processedUnits = List.of(unitSlowest, unitFast, unitSlow, unitFastest);
+        val result = brigadeEmergencyAssignmentRecommender.getUnitsRankingForReport(List.of(VehicleType.GBA, VehicleType.SD), processedUnits, TimeSlot.DAY, true);
+
+        assertNotNull(result);
+        assertEquals(2, result.ranking().size());
+        assertEquals(unitFastest, result.ranking().getFirst());
+        assertEquals(unitFast, result.ranking().get(1));
+    }
 }

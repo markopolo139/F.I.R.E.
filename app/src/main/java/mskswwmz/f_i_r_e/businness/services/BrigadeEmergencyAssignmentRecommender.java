@@ -8,6 +8,7 @@ import lombok.val;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
+import java.util.concurrent.atomic.AtomicBoolean;
 
 import mskswwmz.f_i_r_e.businness.entities.RecommendationResult;
 import mskswwmz.f_i_r_e.businness.value.ProcessedUnit;
@@ -22,24 +23,30 @@ public class BrigadeEmergencyAssignmentRecommender {
             List<VehicleType> requiredTypes, List<ProcessedUnit> processedUnits, TimeSlot consideredTime, boolean takeFirst
     ) {
         val sortedUnits = processedUnits.stream()
-                .sorted(Comparator.comparing(
-                        it -> it.estimatedTravelDuration().getSeconds()
-                                + it.unitStatistics().getOrCreateDispatchEstimation(consideredTime).getSeconds())
-                ).toList();
+                .sorted(Comparator.comparingLong(unit -> getTotalDuration(unit, consideredTime)))
+                .toList();
 
+        val isFirst = new AtomicBoolean(true);
         val missingTypes = new ArrayList<>(requiredTypes);
 
         val ranking = sortedUnits.stream()
                 .takeWhile(it -> !missingTypes.isEmpty())
                 .filter(unit -> {
+                    boolean first = isFirst.getAndSet(false);
+
                     boolean isUseful = false;
                     for (val vehicle : unit.vehicleTypesWithVehicleId().values()) {
                         if (missingTypes.remove(vehicle)) isUseful = true;
                     }
-                    return isUseful;
+                    return isUseful || (first && takeFirst);
                 })
                 .toList();
 
         return new RecommendationResult(ranking, missingTypes);
+    }
+
+    private long getTotalDuration(ProcessedUnit unit, TimeSlot timeSlot) {
+        return unit.estimatedTravelDuration().getSeconds()
+                + unit.unitStatistics().getOrCreateDispatchEstimation(timeSlot).getSeconds();
     }
 }
