@@ -1,22 +1,23 @@
 package mskswwmz.f_i_r_e.businness.value;
 
 import lombok.AccessLevel;
+import lombok.Getter;
 import lombok.experimental.FieldDefaults;
-import lombok.val;
 
 import java.util.ArrayList;
 import java.util.List;
 
+@Getter
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 public class UnitExplanation {
-    static String FASTEST_UNIT_TEXT = "Fastest Unit in ranking";
-    static String ARRIVAL_TIME_TEMPLATE = "Estimated arrival time: %d seconds";
-    static String COVERED_VEHICLES_TEMPLATE = "Covered vehicle types: %s";
+    boolean first;
+    Long arrivalTime;
+    List<VehicleType> coveredVehicles;
 
-    List<String> explanations;
-
-    private UnitExplanation(List<String> explanations) {
-        this.explanations = explanations;
+    private UnitExplanation(boolean first, Long arrivalTime, List<VehicleType> coveredVehicles) {
+        this.first = first;
+        this.arrivalTime = arrivalTime;
+        this.coveredVehicles = coveredVehicles;
     }
 
     public static Builder builder() {
@@ -45,27 +46,8 @@ public class UnitExplanation {
         }
 
         public UnitExplanation build() {
-            val explanations = new ArrayList<String>();
-            if(first) {
-                explanations.add(FASTEST_UNIT_TEXT);
-            }
-
-            if(arrivalTime != null) {
-                explanations.add(ARRIVAL_TIME_TEMPLATE.formatted(arrivalTime));
-            }
-
-            if(!coveredVehicles.isEmpty()) {
-                explanations.add(COVERED_VEHICLES_TEMPLATE.formatted(
-                        String.join(", ", coveredVehicles.stream().map(Enum::name).toList())
-                ));
-            }
-
-            return new UnitExplanation(explanations);
+            assert arrivalTime != null;
+            return new UnitExplanation(first, arrivalTime, coveredVehicles);
         }
-    }
-
-    @Override
-    public String toString() {
-        return String.join("\n", explanations);
     }
 }

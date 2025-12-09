@@ -181,4 +181,37 @@ class BrigadeEmergencyAssignmentRecommenderTest {
         assertEquals(unitFastest, result.ranking().getFirst().processedUnit());
         assertEquals(unitFast, result.ranking().get(1).processedUnit());
     }
+
+    @Test
+    void testComplexAssignmentWithProblemSolver() {
+        val unit1 = mock(ProcessedUnit.class);
+        when(unit1.estimatedTravelDuration()).thenReturn(Duration.ofSeconds(100));
+        when(unit1.vehicleTypesWithVehicleId()).thenReturn(Map.of(1, VehicleType.GBA));
+        lenient().when(unit1.unitStatistics()).thenReturn(new UnitStatistics(List.of(new UnitStatisticsDispatchEstimation(TimeSlot.DAY, 0))));
+
+        val unit2 = mock(ProcessedUnit.class);
+        when(unit2.estimatedTravelDuration()).thenReturn(Duration.ofSeconds(10));
+        when(unit2.vehicleTypesWithVehicleId()).thenReturn(Map.of(1, VehicleType.GBA, 2, VehicleType.GCBA));
+        lenient().when(unit2.unitStatistics()).thenReturn(new UnitStatistics(List.of(new UnitStatisticsDispatchEstimation(TimeSlot.DAY, 0))));
+
+        val unit3 = mock(ProcessedUnit.class);
+        when(unit3.estimatedTravelDuration()).thenReturn(Duration.ofSeconds(10));
+        when(unit3.vehicleTypesWithVehicleId()).thenReturn(Map.of(1, VehicleType.GCBA, 2, VehicleType.SD));
+        lenient().when(unit3.unitStatistics()).thenReturn(new UnitStatistics(List.of(new UnitStatisticsDispatchEstimation(TimeSlot.DAY, 0))));
+
+        val processedUnits = List.of(unit1, unit2, unit3);
+        val requirements = List.of(VehicleType.GBA, VehicleType.GCBA, VehicleType.SD);
+
+        val result = brigadeEmergencyAssignmentRecommender.getUnitsRankingForReport(requirements, processedUnits, TimeSlot.DAY, true);
+
+        assertNotNull(result);
+        assertEquals(3, result.ranking().size(), "Should find assignments for all 3 requirements");
+        
+        assertEquals(unit2, result.ranking().get(0).processedUnit());
+        assertEquals(VehicleType.GCBA, result.ranking().get(0).selectedVehicle());
+        assertEquals(unit3, result.ranking().get(1).processedUnit());
+        assertEquals(VehicleType.SD, result.ranking().get(1).selectedVehicle());
+        assertEquals(unit1, result.ranking().get(2).processedUnit());
+        assertEquals(VehicleType.GBA, result.ranking().get(2).selectedVehicle());
+    }
 }
