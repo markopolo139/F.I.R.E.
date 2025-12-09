@@ -110,18 +110,18 @@ public class AssignmentProblemSolver {
      * @return Array rowAssignment where rowAssignment[columnIdx] = rowIdx means Column columnIdx is assigned to Row rowIdx.
      */
     private int[] executeHungarian(long[][] costMatrix) {
-        int matrixSize = costMatrix.length - 1;
-        long[] rowPotentials = new long[matrixSize + 1];
-        long[] colPotentials = new long[matrixSize + 1];
-        int[] rowAssignment = new int[matrixSize + 1]; // rowAssignment[col] = row
-        int[] pathParent = new int[matrixSize + 1]; // stores the parent column in the alternating path
+        int matrixSize = costMatrix.length;
+        long[] rowPotentials = new long[matrixSize];
+        long[] colPotentials = new long[matrixSize];
+        int[] rowAssignment = new int[matrixSize]; // rowAssignment[col] = row
+        int[] pathParent = new int[matrixSize]; // stores the parent column in the alternating path
 
-        for (int row = 1; row <= matrixSize; row++) {
+        for (int row = 1; row < matrixSize; row++) {
             rowAssignment[0] = row;
             int currentColumn = 0;
-            long[] minCostToColumn = new long[matrixSize + 1];
+            long[] minCostToColumn = new long[matrixSize];
             Arrays.fill(minCostToColumn, Long.MAX_VALUE);
-            boolean[] columnVisited = new boolean[matrixSize + 1];
+            boolean[] columnVisited = new boolean[matrixSize];
 
             while (rowAssignment[currentColumn] != 0) {  // While the current column is not assigned to dummy row 0
                 columnVisited[currentColumn] = true;
@@ -129,7 +129,7 @@ public class AssignmentProblemSolver {
                 long potentialAdjustment = Long.MAX_VALUE;
                 int nextColumn = 0;
 
-                for (int col = 1; col <= matrixSize; col++) {
+                for (int col = 1; col < matrixSize; col++) {
                     if (!columnVisited[col]) {
                         long reducedCost = costMatrix[startRow][col] - rowPotentials[startRow] - colPotentials[col];
                         if (reducedCost < minCostToColumn[col]) {
@@ -142,7 +142,7 @@ public class AssignmentProblemSolver {
                         }
                     }
                 }
-                for (int col = 0; col <= matrixSize; col++) {
+                for (int col = 0; col < matrixSize; col++) {
                     if (columnVisited[col]) {
                         rowPotentials[rowAssignment[col]] += potentialAdjustment;
                         colPotentials[col] -= potentialAdjustment;
