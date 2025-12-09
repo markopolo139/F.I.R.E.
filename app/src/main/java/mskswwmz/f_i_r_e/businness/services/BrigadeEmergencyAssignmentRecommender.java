@@ -2,6 +2,7 @@ package mskswwmz.f_i_r_e.businness.services;
 
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
+import lombok.SneakyThrows;
 import lombok.experimental.FieldDefaults;
 import lombok.val;
 
@@ -63,13 +64,13 @@ public class BrigadeEmergencyAssignmentRecommender {
 
         if (!potentialUnits.isEmpty()) {
 
-            AssignmentResult bestAssignment = findBestAssignment(
+            List<AssignedUnit> bestAssignment = findBestAssignment(
                     missingTypes,
                     potentialUnits,
                     consideredTime
             );
 
-            for (AssignedUnit assignment : bestAssignment.assignments) {
+            for (AssignedUnit assignment : bestAssignment) {
                 finalRecommendations.add(assignment.unit());
                 missingTypes.remove(assignment.selectedType());
             }
@@ -112,15 +113,15 @@ public class BrigadeEmergencyAssignmentRecommender {
             int fulfilledCount
     ) {}
 
-    private AssignmentResult findBestAssignment(
+    private List<AssignedUnit> findBestAssignment(
             List<VehicleType> requirements,
             List<ProcessedUnit> candidates,
             TimeSlot timeSlot
     ) {
-        return solveRecursively(requirements, candidates, 0, new HashSet<>(), timeSlot);
+        return solveRecursively(requirements, candidates, 0, new HashSet<>(), timeSlot).assignments;
     }
 
-    private AssignmentResult solveRecursively(
+        private AssignmentResult solveRecursively(
             List<VehicleType> requirements,
             List<ProcessedUnit> candidates,
             int reqIndex,
@@ -143,16 +144,16 @@ public class BrigadeEmergencyAssignmentRecommender {
         for (ProcessedUnit unit : candidates) {
 
             // Check if unit is available AND has the SPECIFIC type we are looking for currently
-            if (!usedUnitIds.contains(unit.id()) &&
+            if (!usedUnitIds.contains(unit.unit().getName()) &&
                     unit.vehicleTypesWithVehicleId().values().contains(currentType)) {
 
-                usedUnitIds.add(unit.id());
+                usedUnitIds.add(unit.unit().getName());
 
                 AssignmentResult subResult = solveRecursively(
                         requirements, candidates, reqIndex + 1, usedUnitIds, timeSlot
                 );
 
-                usedUnitIds.remove(unit.id());
+                usedUnitIds.remove(unit.unit().getName());
 
                 long currentUnitCost = getTotalDuration(unit, timeSlot);
                 long pathTotalCost = subResult.totalDuration + currentUnitCost;
