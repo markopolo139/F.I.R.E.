@@ -54,7 +54,7 @@ public class BrigadeEmergencyAssignmentRecommender {
                         }
 
                         finalRecommendations.add(new RankingUnit(
-                                unit, VehicleType.ANY,
+                                unit, unit.vehicleTypesWithVehicleId().values().iterator().next(),
                                 UnitExplanation.builder().isFirst(true).arrivalTime(getTotalDuration(unit, consideredTime)).build()
                         ));
                         return;
