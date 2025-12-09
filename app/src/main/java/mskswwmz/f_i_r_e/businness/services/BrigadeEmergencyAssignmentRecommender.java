@@ -14,7 +14,7 @@ import mskswwmz.f_i_r_e.businness.value.*;
 @RequiredArgsConstructor
 public class BrigadeEmergencyAssignmentRecommender {
 
-    ProblemSolver solver = new ProblemSolver();
+    AssignmentProblemSolver solver = new AssignmentProblemSolver();
 
     public RecommendationResult getUnitsRankingForReport(
             List<VehicleType> requiredTypes, List<ProcessedUnit> processedUnits, TimeSlot consideredTime, boolean takeFirst
@@ -78,13 +78,13 @@ public class BrigadeEmergencyAssignmentRecommender {
 
         if (!potentialUnits.isEmpty()) {
 
-            List<ProblemSolver.AssignedUnit> bestAssignment = solver.findBestAssignment(
+            List<AssignmentProblemSolver.AssignedUnit> bestAssignment = solver.findBestAssignment(
                     missingTypes,
                     potentialUnits,
                     consideredTime
             );
 
-            for (ProblemSolver.AssignedUnit assignment : bestAssignment) {
+            for (AssignmentProblemSolver.AssignedUnit assignment : bestAssignment) {
                 val coveredVehicles = assignment.unit().vehicleTypesWithVehicleId().values().stream().distinct().filter(requiredTypes::contains).toList();
 
                 val unitExplanationBuilder = UnitExplanation.builder()

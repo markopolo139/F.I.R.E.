@@ -12,7 +12,7 @@ import mskswwmz.f_i_r_e.businness.value.TimeSlot;
 import mskswwmz.f_i_r_e.businness.value.VehicleType;
 
 @FieldDefaults(level = AccessLevel.PRIVATE,  makeFinal = true)
-public class ProblemSolver {
+public class AssignmentProblemSolver {
     static long COST_INF = 1_000_000_000_000_000L;
     static long COST_PENALTY = 1_000_000_000L;     //  Penalty for unfulfilled requirement
 

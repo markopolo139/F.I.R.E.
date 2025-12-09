@@ -22,9 +22,9 @@ import static org.mockito.ArgumentMatchers.*;
 import static org.mockito.Mockito.*;
 
 @ExtendWith(MockitoExtension.class)
-class ProblemSolverTest {
+class AssignmentProblemSolverTest {
 
-    private final ProblemSolver problemSolver = new ProblemSolver();
+    private final AssignmentProblemSolver solver = new AssignmentProblemSolver();
 
     @Mock
     private Unit unit1;
@@ -37,7 +37,7 @@ class ProblemSolverTest {
         List<ProcessedUnit> candidates = List.of(createProcessedUnit(unit1, VehicleType.GBA, 100));
         TimeSlot timeSlot = TimeSlot.DAY;
 
-        List<ProblemSolver.AssignedUnit> result = problemSolver.findBestAssignment(requirements, candidates, timeSlot);
+        List<AssignmentProblemSolver.AssignedUnit> result = solver.findBestAssignment(requirements, candidates, timeSlot);
 
         assertTrue(result.isEmpty());
     }
@@ -48,7 +48,7 @@ class ProblemSolverTest {
         List<ProcessedUnit> candidates = List.of(createProcessedUnit(unit1, VehicleType.GCBA, 100));
         TimeSlot timeSlot = TimeSlot.DAY;
 
-        List<ProblemSolver.AssignedUnit> result = problemSolver.findBestAssignment(requirements, candidates, timeSlot);
+        List<AssignmentProblemSolver.AssignedUnit> result = solver.findBestAssignment(requirements, candidates, timeSlot);
 
         assertTrue(result.isEmpty());
     }
@@ -60,7 +60,7 @@ class ProblemSolverTest {
         List<ProcessedUnit> candidates = List.of(candidate);
         TimeSlot timeSlot = TimeSlot.DAY;
 
-        List<ProblemSolver.AssignedUnit> result = problemSolver.findBestAssignment(requirements, candidates, timeSlot);
+        List<AssignmentProblemSolver.AssignedUnit> result = solver.findBestAssignment(requirements, candidates, timeSlot);
 
         assertEquals(1, result.size());
         assertEquals(candidate, result.getFirst().unit());
@@ -79,7 +79,7 @@ class ProblemSolverTest {
         List<ProcessedUnit> candidates = List.of(candidate1, candidate2);
         TimeSlot timeSlot = TimeSlot.DAY;
 
-        List<ProblemSolver.AssignedUnit> result = problemSolver.findBestAssignment(requirements, candidates, timeSlot);
+        List<AssignmentProblemSolver.AssignedUnit> result = solver.findBestAssignment(requirements, candidates, timeSlot);
 
         assertEquals(1, result.size());
         assertEquals(candidate2, result.getFirst().unit());
@@ -95,7 +95,7 @@ class ProblemSolverTest {
         List<ProcessedUnit> candidates = List.of(candidate1, candidate2);
         TimeSlot timeSlot = TimeSlot.DAY;
 
-        List<ProblemSolver.AssignedUnit> result = problemSolver.findBestAssignment(requirements, candidates, timeSlot);
+        List<AssignmentProblemSolver.AssignedUnit> result = solver.findBestAssignment(requirements, candidates, timeSlot);
 
         assertEquals(2, result.size());
 
@@ -114,7 +114,7 @@ class ProblemSolverTest {
         List<ProcessedUnit> candidates = List.of(candidate1);
         TimeSlot timeSlot = TimeSlot.DAY;
 
-        List<ProblemSolver.AssignedUnit> result = problemSolver.findBestAssignment(requirements, candidates, timeSlot);
+        List<AssignmentProblemSolver.AssignedUnit> result = solver.findBestAssignment(requirements, candidates, timeSlot);
 
         assertEquals(1, result.size());
     }
@@ -149,7 +149,7 @@ class ProblemSolverTest {
         List<ProcessedUnit> candidates = List.of(u1, u2, u3);
         TimeSlot timeSlot = TimeSlot.DAY;
 
-        List<ProblemSolver.AssignedUnit> result = problemSolver.findBestAssignment(requirements, candidates, timeSlot);
+        List<AssignmentProblemSolver.AssignedUnit> result = solver.findBestAssignment(requirements, candidates, timeSlot);
 
         assertEquals(3, result.size(), "Should fulfill all requirements even if it costs more");
 
@@ -158,7 +158,7 @@ class ProblemSolverTest {
         assertAssignment(result, "Unit3", VehicleType.SD);
     }
 
-    private void assertAssignment(List<ProblemSolver.AssignedUnit> results, String unitName, VehicleType type) {
+    private void assertAssignment(List<AssignmentProblemSolver.AssignedUnit> results, String unitName, VehicleType type) {
         boolean match = results.stream()
                 .anyMatch(a -> a.unit().unit().getName().equals(unitName) && a.selectedType() == type);
         assertTrue(match, "Expected " + unitName + " to be assigned to " + type);
