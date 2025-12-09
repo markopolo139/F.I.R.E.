@@ -6,6 +6,7 @@ import lombok.experimental.FieldDefaults;
 import lombok.val;
 
 import java.util.ArrayList;
+import java.util.Collection;
 import java.util.Comparator;
 import java.util.List;
 import java.util.concurrent.atomic.AtomicBoolean;
@@ -25,19 +26,46 @@ public class BrigadeEmergencyAssignmentRecommender {
 
         val isFirst = new AtomicBoolean(true);
         val missingTypes = new ArrayList<>(requiredTypes);
+        val potentialUnits = new ArrayList<ProcessedUnit>();
+        val finalRecommendations = new ArrayList<ProcessedUnit>();
 
-        val ranking = sortedUnits.stream()
-                .takeWhile(it -> !missingTypes.isEmpty())
-                .filter(unit -> {
-                    boolean first = isFirst.getAndSet(false);
+        sortedUnits.stream().takeWhile(it -> !missingTypes.isEmpty())
+                .forEach(unit -> {
+                    val covered = coveredTypes(
+                            unit.vehicleTypesWithVehicleId().values(),
+                            missingTypes
+                    );
 
-                    boolean isUseful = false;
-                    for (val vehicle : unit.vehicleTypesWithVehicleId().values()) {
-                        if (missingTypes.remove(vehicle)) isUseful = true;
+                    if(isFirst.getAndSet(false) && takeFirst) {
+                        if (covered.size() == 1) {
+                            missingTypes.remove(covered.getFirst());
+                            finalRecommendations.add(unit);
+                            return;
+                        }
+                        else if (covered.size() > 1) {
+                            potentialUnits.add(unit);
+                            return;
+                        }
+
+                        finalRecommendations.add(unit);
+                        return;
                     }
-                    return isUseful || (first && takeFirst);
-                })
-                .toList();
+
+                    if (covered.isEmpty()) {
+                        return;
+                    }
+
+                    if (covered.size() == 1 && potentialUnits.isEmpty()) {
+                        missingTypes.remove(covered.getFirst());
+                        finalRecommendations.add(unit);
+                        return;
+                    }
+
+                    potentialUnits.add(unit);
+                });
+
+        // Knapsack problem or assignement problem for potential units, selecting best vehicles from units so that we minimize arrival time (departure + estimated arrival)
+        // from potentialUnits list we select vehicles from required vehicles list (max 1 vehicle per unit), so that we get best coverage of required vehicles list, at the same time minimizing total arrival time to the incident (knapsack problem / job scheduling problem / cost flow / hungarian)
 
         isFirst.set(true);
         val finalRanking = ranking.stream().map(it -> {
@@ -60,5 +88,9 @@ public class BrigadeEmergencyAssignmentRecommender {
     private long getTotalDuration(ProcessedUnit unit, TimeSlot timeSlot) {
         return unit.estimatedTravelDuration().getSeconds()
                 + unit.unitStatistics().getOrCreateDispatchEstimation(timeSlot).getSeconds();
+    }
+
+    private List<VehicleType> coveredTypes(Collection<VehicleType> unitsVehicles, Collection<VehicleType> requiredTypes) {
+        return unitsVehicles.stream().distinct().filter(requiredTypes::contains).toList();
     }
 }
