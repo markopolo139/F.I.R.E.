@@ -1,6 +1,7 @@
 package mskswwmz.f_i_r_e.businness.value;
 
 public enum VehicleType {
+    ANY, //Should be only used by fastest unit in recommendation if does not have required type
     GLM,
     GLBA,
     GLBM,

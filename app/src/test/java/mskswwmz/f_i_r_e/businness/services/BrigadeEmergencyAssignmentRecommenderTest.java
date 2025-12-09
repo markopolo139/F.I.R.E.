@@ -202,13 +202,13 @@ class BrigadeEmergencyAssignmentRecommenderTest {
         val processedUnits = List.of(unit1, unit2, unit3);
         val requirements = List.of(VehicleType.GBA, VehicleType.GCBA, VehicleType.SD);
 
-        val result = brigadeEmergencyAssignmentRecommender.getUnitsRankingForReport(requirements, processedUnits, TimeSlot.DAY, false);
+        val result = brigadeEmergencyAssignmentRecommender.getUnitsRankingForReport(requirements, processedUnits, TimeSlot.DAY, true);
 
         assertNotNull(result);
         assertEquals(3, result.ranking().size(), "Should find assignments for all 3 requirements");
         
-        assertTrue(result.ranking().contains(unit1));
-        assertTrue(result.ranking().contains(unit2));
-        assertTrue(result.ranking().contains(unit3));
+        assertEquals(unit2, result.ranking().get(0).processedUnit());
+        assertEquals(unit3, result.ranking().get(1).processedUnit());
+        assertEquals(unit1, result.ranking().get(2).processedUnit());
     }
 }
