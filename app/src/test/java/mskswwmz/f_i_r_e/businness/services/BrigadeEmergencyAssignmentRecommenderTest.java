@@ -208,7 +208,10 @@ class BrigadeEmergencyAssignmentRecommenderTest {
         assertEquals(3, result.ranking().size(), "Should find assignments for all 3 requirements");
         
         assertEquals(unit2, result.ranking().get(0).processedUnit());
+        assertEquals(VehicleType.GCBA, result.ranking().get(0).selectedVehicle());
         assertEquals(unit3, result.ranking().get(1).processedUnit());
+        assertEquals(VehicleType.SD, result.ranking().get(1).selectedVehicle());
         assertEquals(unit1, result.ranking().get(2).processedUnit());
+        assertEquals(VehicleType.GBA, result.ranking().get(2).selectedVehicle());
     }
 }
