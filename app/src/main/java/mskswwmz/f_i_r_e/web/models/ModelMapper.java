@@ -35,7 +35,7 @@ public class ModelMapper {
                 processedUnit.estimatedTravelDuration().toSeconds(),
                 processedUnit.unitStatistics(),
                 vehicleTypes,
-                rankingUnit.explanation().toString()
+                rankingUnit.explanation()
         );
     }
 
