@@ -1,20 +1,21 @@
 import os
 import sys
-from transformers import AutoModelForCausalLM, AutoTokenizer
+from huggingface_hub import hf_hub_download
 
-MODEL_NAME = os.environ.get("HF_MODEL_NAME")
+REPO_ID = os.environ.get("HF_REPO_ID")
+FILENAME = os.environ.get("HF_MODEL_FILENAME")
 
 if __name__ == "__main__":
-    if not MODEL_NAME:
-        print("Missing 'HF_MODEL_NAME' env variable. Check your Dockerfile definition", file=sys.stderr)
+    if not REPO_ID or not FILENAME:
+        print("Missing HF environment variables.", file=sys.stderr)
         sys.exit(1)
 
-    print(f"Downloading model {MODEL_NAME}...")
+    print(f"Downloading {FILENAME} from {REPO_ID} to cache...")
 
     try:
-        AutoModelForCausalLM.from_pretrained(MODEL_NAME)
-        AutoTokenizer.from_pretrained(MODEL_NAME)
-        print("Model successfully downloaded and cached in Hugging Face cache.")
+        # This will download and cache the model file to the local Hugging Face cache
+        path = hf_hub_download(repo_id=REPO_ID, filename=FILENAME)
+        print(f"Successfully cached at: {path}")
     except Exception as e:
-        print(f"Error during model loading: {e}", file=sys.stderr)
+        print(f"Error downloading model: {e}", file=sys.stderr)
         sys.exit(1)
