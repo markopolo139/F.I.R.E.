@@ -7,7 +7,7 @@ from llama_cpp import Llama
 from huggingface_hub import hf_hub_download
 
 # CONFIG
-HF_REPO_ID = os.environ.get("HF_REPO_ID", "TTorcikofan/parameterextractor")
+HF_REPO_ID = os.environ.get("HF_REPO_ID", "Torcikofan/parameterextractor")
 HF_MODEL_FILENAME = os.environ.get("HF_MODEL_FILENAME", "model_straz_final.Q4_K_M.gguf")
 
 N_GPU_LAYERS = int(os.environ.get("N_GPU_LAYERS", -1))
