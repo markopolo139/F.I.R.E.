@@ -35,7 +35,8 @@ out/
 /.idea/inspectionProfiles/*
 !/.idea/inspectionProfiles/Project_Default.xml
 # Keep run configurations
-!/.idea/runConfigurations/
+!/.idea/runConfigurations
+/.idea/runConfigurations/*
 !/.idea/runConfigurations/*.xml
 # Keep required dependencies (Plugins)
 !/.idea/externalDependencies.xml
