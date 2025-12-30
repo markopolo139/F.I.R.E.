@@ -1,4 +1,4 @@
-package mskswwmz.f_i_r_e.app.services;
+package mskswwmz.f_i_r_e.infrastructure.config.db;
 
 import lombok.experimental.UtilityClass;
 import lombok.val;
@@ -11,8 +11,8 @@ import mskswwmz.f_i_r_e.app.entities.AppFirefighter;
 import mskswwmz.f_i_r_e.businness.value.TrainingTypes;
 
 @UtilityClass
-class FirefighterMock {
-     ArrayList<AppFirefighter> getMockedFirefighters() {
+public class FirefighterMock {
+     public ArrayList<AppFirefighter> getMockedFirefighters() {
          val mockedFirefighters = new ArrayList<AppFirefighter>();
          val kdrs = EnumSet.of(TrainingTypes.KDR);
          val kpps = EnumSet.of(TrainingTypes.KPP);

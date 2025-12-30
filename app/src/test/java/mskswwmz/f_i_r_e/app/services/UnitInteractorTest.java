@@ -10,6 +10,7 @@ import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 
 import mskswwmz.f_i_r_e.app.services.repositories.VehicleRepository;
+import mskswwmz.f_i_r_e.infrastructure.config.db.VehicleMock;
 
 import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.Mockito.*;
