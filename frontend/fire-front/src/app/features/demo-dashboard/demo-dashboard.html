@@ -1,0 +1,8 @@
+<main>
+  <h1>F.I.R.E Demo dashboard!</h1>
+  <ff-report-form (rawReport)="getRecommendation($event)"/>
+  Raw report value:
+  {{ rawReport() | json }}
+
+  <ff-ranking [units]="units()"/>
+</main>
