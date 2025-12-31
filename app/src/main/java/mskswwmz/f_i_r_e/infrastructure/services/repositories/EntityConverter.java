@@ -12,7 +12,7 @@ import mskswwmz.f_i_r_e.infrastructure.persistence.entities.*;
 @UtilityClass
 public class EntityConverter {
 
-    public FirefighterEntity firefighterToEntity(AppFirefighter firefighter) {
+    FirefighterEntity firefighterToEntity(AppFirefighter firefighter) {
         return new FirefighterEntity(firefighter.getId(), null, firefighter.getTrainings());
     }
 
@@ -24,7 +24,7 @@ public class EntityConverter {
         return new AppFirefighter(entity.getId(), entity.getTrainings());
     }
 
-    public VehicleEntity vehicleToEntity(AppVehicle vehicle) {
+    VehicleEntity vehicleToEntity(AppVehicle vehicle) {
         return new VehicleEntity(vehicle.getId(), null, vehicle.getType(), vehicle.getOffroadCapability());
     }
 
@@ -75,7 +75,7 @@ public class EntityConverter {
         );
     }
 
-    public UnitEntity unitToEntity(AppUnit unit) {
+    UnitEntity unitToEntity(AppUnit unit) {
         UnitEntity unitEntity = new UnitEntity(unit.getId(), unit.getName(), unit.getLocation(), unit.getLatitude(), unit.getLongitude(), null, new HashSet<>(), new HashSet<>(), new HashSet<>());
 
         if (unit.getStatistics() != null) {
@@ -95,7 +95,7 @@ public class EntityConverter {
                 .map(i -> {
                     IncidentDeploymentEntity entity = incidentDeploymentToEntity((AppIncidentDeployment) i);
                     if (i.getIncident() != null) {
-                        entity.setIncident(incidentToEntity((AppIncident) i.getIncident()));
+                        entity.setIncident(incidentToEntity((AppIncident) i.getIncident(), unitEntity));
                     }
                     return entity;
                 })
@@ -253,7 +253,7 @@ public class EntityConverter {
         return deployment;
     }
 
-    public IncidentEntity incidentToEntity(AppIncident incident) {
+    IncidentEntity incidentToEntity(AppIncident incident) {
         IncidentEntity incidentEntity = new IncidentEntity(
                 incident.getId(),
                 incident.getIsFalseAlarm(),
@@ -265,6 +265,26 @@ public class EntityConverter {
                     IncidentDeploymentEntity entity = incidentDeploymentToEntity((AppIncidentDeployment) d);
                     if (d.getUnit() != null) {
                         entity.setUnit(unitToEntity((AppUnit) d.getUnit()));
+                    }
+                    return entity;
+                })
+                .forEach(incidentEntity::addDeployment);
+
+        return incidentEntity;
+    }
+
+    IncidentEntity incidentToEntity(AppIncident incident, UnitEntity unit) {
+        IncidentEntity incidentEntity = new IncidentEntity(
+                incident.getId(),
+                incident.getIsFalseAlarm(),
+                new HashSet<>()
+        );
+
+        incident.getDeployments().stream()
+                .map(d -> {
+                    IncidentDeploymentEntity entity = incidentDeploymentToEntity((AppIncidentDeployment) d);
+                    if (d.getUnit() != null) {
+                        entity.setUnit(unit);
                     }
                     return entity;
                 })
