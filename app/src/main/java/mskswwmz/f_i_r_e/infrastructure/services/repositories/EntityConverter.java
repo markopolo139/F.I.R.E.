@@ -10,9 +10,9 @@ import mskswwmz.f_i_r_e.app.entities.*;
 import mskswwmz.f_i_r_e.infrastructure.persistence.entities.*;
 
 @UtilityClass
-class EntityConverter {
+public class EntityConverter {
 
-    FirefighterEntity firefighterToEntity(AppFirefighter firefighter) {
+    public FirefighterEntity firefighterToEntity(AppFirefighter firefighter) {
         return new FirefighterEntity(firefighter.getId(), null, firefighter.getTrainings());
     }
 
@@ -24,7 +24,7 @@ class EntityConverter {
         return new AppFirefighter(entity.getId(), entity.getTrainings());
     }
 
-    VehicleEntity vehicleToEntity(AppVehicle vehicle) {
+    public VehicleEntity vehicleToEntity(AppVehicle vehicle) {
         return new VehicleEntity(vehicle.getId(), null, vehicle.getType(), vehicle.getOffroadCapability());
     }
 
@@ -75,7 +75,7 @@ class EntityConverter {
         );
     }
 
-    UnitEntity unitToEntity(AppUnit unit) {
+    public UnitEntity unitToEntity(AppUnit unit) {
         UnitEntity unitEntity = new UnitEntity(unit.getId(), unit.getName(), unit.getLocation(), unit.getLatitude(), unit.getLongitude(), null, new HashSet<>(), new HashSet<>(), new HashSet<>());
 
         if (unit.getStatistics() != null) {
@@ -253,7 +253,7 @@ class EntityConverter {
         return deployment;
     }
 
-    IncidentEntity incidentToEntity(AppIncident incident) {
+    public IncidentEntity incidentToEntity(AppIncident incident) {
         IncidentEntity incidentEntity = new IncidentEntity(
                 incident.getId(),
                 incident.getIsFalseAlarm(),
