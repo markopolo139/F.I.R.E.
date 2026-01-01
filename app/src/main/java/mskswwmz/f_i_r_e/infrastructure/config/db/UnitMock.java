@@ -1,4 +1,4 @@
-package mskswwmz.f_i_r_e.app.services;
+package mskswwmz.f_i_r_e.infrastructure.config.db;
 
 import lombok.experimental.UtilityClass;
 import lombok.val;
@@ -9,10 +9,10 @@ import java.util.List;
 import mskswwmz.f_i_r_e.app.entities.AppUnit;
 import mskswwmz.f_i_r_e.businness.entities.Firefighter;
 
-import static mskswwmz.f_i_r_e.app.services.IncidentMock.*;
+import static mskswwmz.f_i_r_e.infrastructure.config.db.IncidentMock.*;
 
 @UtilityClass
-class UnitMock {
+public class UnitMock {
     public ArrayList<AppUnit> getMockedUnits() {
         val mockedUnits = new ArrayList<AppUnit>();
         val mockedVehicles = VehicleMock.getMockedVehicles();

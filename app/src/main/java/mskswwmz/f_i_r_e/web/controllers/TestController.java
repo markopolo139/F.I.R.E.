@@ -48,7 +48,8 @@ public class TestController {
     // Because of bidirectional connection in one-to-many relationships json response would loop, to omit it we either would map entities to some app objects or we can use annotation to disable showing in json, or change to unidirectional
     @GetMapping(path = "/unit")
     public UnitEntity getUnit() {
-        return unitRepository.findAll().getLast();
+        val unitEntity = unitRepository.findAll().getLast();
+        return unitEntity;
     }
 
     @GetMapping(path = "/llm")

@@ -15,7 +15,7 @@ import mskswwmz.f_i_r_e.businness.services.IncidentService;
 import mskswwmz.f_i_r_e.businness.value.TimeSlot;
 
 import static org.junit.jupiter.api.Assertions.*;
-import static mskswwmz.f_i_r_e.app.services.IncidentMock.*;
+import static mskswwmz.f_i_r_e.infrastructure.config.db.IncidentMock.*;
 
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 class IncidentServiceTest {

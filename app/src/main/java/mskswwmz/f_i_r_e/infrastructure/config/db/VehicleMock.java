@@ -1,4 +1,4 @@
-package mskswwmz.f_i_r_e.app.services;
+package mskswwmz.f_i_r_e.infrastructure.config.db;
 
 import lombok.experimental.UtilityClass;
 import lombok.val;
@@ -10,7 +10,7 @@ import mskswwmz.f_i_r_e.businness.value.VehicleOffroadCapability;
 import mskswwmz.f_i_r_e.businness.value.VehicleType;
 
 @UtilityClass
-class VehicleMock {
+public class VehicleMock {
     public ArrayList<AppVehicle> getMockedVehicles() {
         val mockedVehicles = new ArrayList<AppVehicle>();
 
