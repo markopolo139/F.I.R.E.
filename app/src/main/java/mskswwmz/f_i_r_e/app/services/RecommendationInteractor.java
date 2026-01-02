@@ -34,7 +34,9 @@ public class RecommendationInteractor {
     public RecommendationResult getUnitsRankingForReport(RawReport rawReport) {
         log.info(Markers.append("rawReport", rawReport).and(FRONTEND_PUSH), "Raw Report");
         val unitsWithEstimatedTravelTime = computedArrivalTimeSystem.getUnitsWithEstimatedTravelDurationMap(rawReport.getLocation());
-        log.info(Markers.append("unitsWithEstimatedTravelTime", unitsWithEstimatedTravelTime).and(FRONTEND_PUSH), "Units With Estimated Travel Time");
+        log.info(Markers.append("units", unitsWithEstimatedTravelTime.keySet())
+                        .and(Markers.append("estimatedTravelTimes", unitsWithEstimatedTravelTime.values()))
+                        .and(FRONTEND_PUSH), "Units With Estimated Travel Time");
         val processedUnits = processedUnitService.getProcessedUnits(unitsWithEstimatedTravelTime);
         log.info(Markers.append("processedUnits", processedUnits).and(FRONTEND_PUSH), "Processed Units");
         val processedReport = processedReportService.createProcessedReport(rawReport);
