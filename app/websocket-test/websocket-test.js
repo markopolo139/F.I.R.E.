@@ -26,6 +26,11 @@ client.onConnect = function (frame) {
         // client.deactivate(); // You might want to disconnect after receiving the final message
     });
 
+    client.subscribe('/topic/recommender-logs', function (message) {
+        console.log('Received recommendation log: ' + message.body);
+        // client.deactivate(); // You might want to disconnect after receiving the final message
+    });
+
     const payload = {
         reportTime: new Date().toISOString(),
         location: "ul. Kwiatowa 1, 00-001 Warszawa",

@@ -24,7 +24,11 @@
         </filter>
     </appender>
 
+    <appender name="WS_JSON" class="mskswwmz.f_i_r_e.infrastructure.config.logs.WebSocketJsonAppender">
+        <filter class="mskswwmz.f_i_r_e.infrastructure.config.logs.FrontendMarkerFilter" />
+    </appender>
+
     <root level="INFO">
-        <appender-ref ref="CONSOLE" /> <appender-ref ref="FILE" />    </root>
+        <appender-ref ref="CONSOLE" /> <appender-ref ref="FILE" /> <appender-ref ref="WS_JSON" /> </root>
 
 </configuration>
