@@ -13,7 +13,7 @@ public class FrontendMarkerFilter extends Filter<ILoggingEvent> {
             return FilterReply.DENY;
         }
 
-        boolean hasMarker = event.getMarkerList().stream().anyMatch(m -> m.equals(FRONTEND_PUSH));
+        boolean hasMarker = event.getMarkerList().stream().anyMatch(m -> m.contains(FRONTEND_PUSH));
 
         return hasMarker ? FilterReply.ACCEPT : FilterReply.DENY;
     }
