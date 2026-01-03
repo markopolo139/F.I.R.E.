@@ -42,7 +42,7 @@ public class UnitStatisticsEntity extends BaseEntity {
         }
     }
 
-    @OneToMany(mappedBy = "unitStatistics", cascade = CascadeType.ALL, orphanRemoval = true)
+    @OneToMany(mappedBy = "unitStatistics", cascade = CascadeType.ALL, orphanRemoval = true, fetch = FetchType.EAGER)
     Set<UnitStatisticsDispatchEstimationEntity> dispatchEstimations = new HashSet<>();
 
     public void addDispatchEstimation(UnitStatisticsDispatchEstimationEntity usde) {

@@ -21,6 +21,8 @@ import mskswwmz.f_i_r_e.app.services.repositories.IncidentRepository;
 import mskswwmz.f_i_r_e.app.services.repositories.UnitRepository;
 import mskswwmz.f_i_r_e.businness.entities.Unit;
 import mskswwmz.f_i_r_e.businness.services.IncidentService;
+import mskswwmz.f_i_r_e.infrastructure.config.db.IncidentMock;
+import mskswwmz.f_i_r_e.infrastructure.config.db.UnitMock;
 
 import static org.mockito.Mockito.*;
 
