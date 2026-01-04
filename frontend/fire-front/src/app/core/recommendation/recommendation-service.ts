@@ -28,14 +28,14 @@ export class RecommendationService {
 
       this.stompClient.subscribe('/topic/recommendation', (message: IMessage) => {
         const newUnits = JSON.parse(message.body);
-        console.log(message)
+        console.log(message.body)
         this.appendUnits(newUnits);
       });
 
       this.stompClient.subscribe('/topic/recommendation/final', (message: IMessage) => {
         console.log('Final recommendation received');
         this.unitsSubject.next(JSON.parse(message.body));
-        console.log(message);
+        console.log(message.body);
       });
     };
 

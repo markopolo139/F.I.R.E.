@@ -8,6 +8,7 @@ import {
 import {DateAdapter, provideNativeDateAdapter} from '@angular/material/core';
 import {MatFormFieldModule} from '@angular/material/form-field';
 import {MatTimepickerModule} from '@angular/material/timepicker';
+import {MatButton} from '@angular/material/button';
 
 
 @Component({
@@ -18,6 +19,7 @@ import {MatTimepickerModule} from '@angular/material/timepicker';
     MatInputModule,
     MatDatepickerModule,
     MatTimepickerModule,
+    MatButton,
   ],
   providers: [
     provideNativeDateAdapter()
@@ -46,18 +48,18 @@ export class ReportForm {
     const {reportDate, reportTime, location, description} = this.form.getRawValue();
     reportDate.setHours(reportTime.getHours(), reportTime.getMinutes(), reportTime.getSeconds());
 
-    // this.rawReport.emit({
-    //   reportTime: this.toLocalISOString(reportDate),
-    //   location,
-    //   description,
-    // });
-    const payload = {
-      reportTime: new Date().toISOString(),
-      location: "ul. Kwiatowa 1, 00-001 Warszawa",
-      description: "Pożar w budynku mieszkalnym, 3 piętro. Widoczne zadymienie z okien.",
-    };
-
-    this.rawReport.emit(payload);
+    this.rawReport.emit({
+      reportTime: this.toLocalISOString(reportDate),
+      location,
+      description,
+    });
+    // const payload = {
+    //   reportTime: new Date().toISOString(),
+    //   location: "ul. Kwiatowa 1, 00-001 Warszawa",
+    //   description: "Pożar w budynku mieszkalnym, 3 piętro. Widoczne zadymienie z okien.",
+    // };
+    //
+    // this.rawReport.emit(payload);
   }
 
   private toLocalISOString(date: Date): string {

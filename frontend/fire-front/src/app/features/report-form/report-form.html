@@ -1,5 +1,9 @@
+<h2>
+  Enter new report
+</h2>
+
 <form [formGroup]="form" (ngSubmit)="sendReport()">
-  <div>
+  <div class="report-form__time">
     <mat-form-field appearance="outline">
       <mat-label>Choose a date</mat-label>
       <input matInput [matDatepicker]="picker" formControlName="reportDate">
@@ -25,5 +29,5 @@
     <textarea matInput formControlName="description"></textarea>
   </mat-form-field>
 
-  <button type="submit" [disabled]="form.invalid">Request Recommendation</button>
+  <button matButton="filled" type="submit" [disabled]="form.invalid">Request Recommendation</button>
 </form>

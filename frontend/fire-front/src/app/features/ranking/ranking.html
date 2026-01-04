@@ -1,9 +1,7 @@
-<h3>Ranking!</h3>
+<h2>Ranking!</h2>
 
 @if (units()) {
   @for (unit of units(); track $index) {
-    <div style="border: 2px solid black; margin: 10px">
-      {{ unit | json }}
-    </div>
+    <ff-recommended-unit [unit]="unit"/>
   }
 }

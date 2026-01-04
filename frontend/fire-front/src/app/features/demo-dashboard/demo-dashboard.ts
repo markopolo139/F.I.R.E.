@@ -1,7 +1,6 @@
 import {Component, inject, signal} from '@angular/core';
 import {ReportForm} from '../report-form/report-form';
 import {RawReport} from '../../core/recommendation/RawReport';
-import {JsonPipe} from '@angular/common';
 import {RecommendationService} from '../../core/recommendation/recommendation-service';
 import {Ranking} from '../ranking/ranking';
 
@@ -9,7 +8,6 @@ import {Ranking} from '../ranking/ranking';
   selector: 'ff-demo-dashboard',
   imports: [
     ReportForm,
-    JsonPipe,
     Ranking
   ],
   templateUrl: './demo-dashboard.html',
