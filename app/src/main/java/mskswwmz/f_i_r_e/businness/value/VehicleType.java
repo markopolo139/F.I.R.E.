@@ -39,11 +39,5 @@ public enum VehicleType {
     GBAM,
     GLMRt,
     GLBAM,
-    Łódź,
-    Mikrobus,
-    Motopompa,
-    SH_18,
-    SHD_21,
-    PRZYCZEPA_GAŚNICZA,
-    PRZYCZEPKA_GAŚNICZA,
+    SHD,
 }
