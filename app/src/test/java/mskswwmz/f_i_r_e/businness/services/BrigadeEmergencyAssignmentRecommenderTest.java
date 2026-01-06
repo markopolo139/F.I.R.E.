@@ -233,4 +233,24 @@ class BrigadeEmergencyAssignmentRecommenderTest {
         assertEquals(VehicleType.GBARt, result.ranking().get(0).selectedVehicle());
         assertTrue(result.ranking().get(0).explanation().getCoveredVehicles().contains(VehicleType.GBARt));
     }
+
+    @Test
+    void testExactMatchPriority_ShouldMatchGBAWhenBothGBAAndGBARtArePresent() {
+        val unit = mock(ProcessedUnit.class);
+        when(unit.estimatedTravelDuration()).thenReturn(Duration.ofSeconds(10));
+        // Unit has both GBA and GBARt. Requirement is GBA. Should pick GBA.
+        when(unit.vehicleTypesWithVehicleId()).thenReturn(Map.of(1, VehicleType.GBARt, 2, VehicleType.GBA));
+        when(unit.unitStatistics()).thenReturn(new UnitStatistics(List.of(new UnitStatisticsDispatchEstimation(TimeSlot.DAY, 0))));
+
+        val processedUnits = List.of(unit);
+        val requirements = List.of(VehicleType.GBA);
+
+        val result = brigadeEmergencyAssignmentRecommender.getUnitsRankingForReport(requirements, processedUnits, TimeSlot.DAY, false);
+
+        assertNotNull(result);
+        assertEquals(1, result.ranking().size());
+        assertEquals(unit, result.ranking().get(0).processedUnit());
+        assertEquals(VehicleType.GBA, result.ranking().get(0).selectedVehicle());
+        assertTrue(result.ranking().get(0).explanation().getCoveredVehicles().contains(VehicleType.GBA));
+    }
 }
