@@ -31,24 +31,26 @@ public class BrigadeEmergencyAssignmentRecommender {
 
         sortedUnits.stream().takeWhile(it -> !missingTypes.isEmpty())
                 .forEach(unit -> {
-                    val covered = coveredTypes(
+                    val coveredReqs = coveredRequirements(
                             unit.vehicleTypesWithVehicleId().values(),
                             missingTypes
                     );
 
                     if(isFirst.getAndSet(false) && takeFirst) {
-                        if (covered.size() == 1) {
-                            missingTypes.remove(covered.getFirst());
+                        if (coveredReqs.size() == 1) {
+                            val req = coveredReqs.getFirst();
+                            val actual = getMatchingActualType(unit, req);
+                            missingTypes.remove(req);
                             finalRecommendations.add(
                                     new RankingUnit(
-                                            unit, covered.getFirst(),
+                                            unit, actual,
                                             UnitExplanation.builder().isFirst(true)
-                                                    .arrivalTime(getTotalDuration(unit, consideredTime)).coveredVehicles(covered).build()
+                                                    .arrivalTime(getTotalDuration(unit, consideredTime)).coveredVehicles(List.of(actual)).build()
                                     )
                             );
                             return;
                         }
-                        else if (covered.size() > 1) {
+                        else if (coveredReqs.size() > 1) {
                             potentialUnits.add(unit);
                             return;
                         }
@@ -60,15 +62,17 @@ public class BrigadeEmergencyAssignmentRecommender {
                         return;
                     }
 
-                    if (covered.isEmpty()) {
+                    if (coveredReqs.isEmpty()) {
                         return;
                     }
 
-                    if (covered.size() == 1 && potentialUnits.isEmpty()) {
-                        missingTypes.remove(covered.getFirst());
+                    if (coveredReqs.size() == 1 && potentialUnits.isEmpty()) {
+                        val req = coveredReqs.getFirst();
+                        val actual = getMatchingActualType(unit, req);
+                        missingTypes.remove(req);
                         finalRecommendations.add(new RankingUnit(
-                                unit, covered.getFirst(),
-                                UnitExplanation.builder().arrivalTime(getTotalDuration(unit, consideredTime)).coveredVehicles(covered).build()
+                                unit, actual,
+                                UnitExplanation.builder().arrivalTime(getTotalDuration(unit, consideredTime)).coveredVehicles(List.of(actual)).build()
                         ));
                         return;
                     }
@@ -85,7 +89,12 @@ public class BrigadeEmergencyAssignmentRecommender {
             );
 
             for (AssignmentProblemSolver.AssignedUnit assignment : bestAssignment) {
-                val coveredVehicles = assignment.unit().vehicleTypesWithVehicleId().values().stream().distinct().filter(requiredTypes::contains).toList();
+                val req = assignment.selectedType();
+                val actual = getMatchingActualType(assignment.unit(), req);
+                val coveredVehicles = getMatchingActualTypes(
+                        assignment.unit().vehicleTypesWithVehicleId().values(),
+                        requiredTypes
+                );
 
                 val unitExplanationBuilder = UnitExplanation.builder()
                         .arrivalTime(getTotalDuration(assignment.unit(), consideredTime)).coveredVehicles(coveredVehicles);
@@ -95,10 +104,10 @@ public class BrigadeEmergencyAssignmentRecommender {
                 }
 
                 finalRecommendations.add(new RankingUnit(
-                        assignment.unit(), assignment.selectedType(),
+                        assignment.unit(), actual,
                         unitExplanationBuilder.build()
                 ));
-                missingTypes.remove(assignment.selectedType());
+                missingTypes.remove(req);
             }
         }
 
@@ -110,7 +119,23 @@ public class BrigadeEmergencyAssignmentRecommender {
                 + unit.unitStatistics().getOrCreateDispatchEstimation(timeSlot).getSeconds();
     }
 
-    private List<VehicleType> coveredTypes(Collection<VehicleType> unitsVehicles, Collection<VehicleType> requiredTypes) {
-        return unitsVehicles.stream().distinct().filter(requiredTypes::contains).toList();
+    private List<VehicleType> coveredRequirements(Collection<VehicleType> unitsVehicles, Collection<VehicleType> requiredTypes) {
+        return requiredTypes.stream()
+                .filter(req -> unitsVehicles.stream().anyMatch(actual -> actual.name().startsWith(req.name())))
+                .toList();
+    }
+
+    private VehicleType getMatchingActualType(ProcessedUnit unit, VehicleType requirement) {
+        return unit.vehicleTypesWithVehicleId().values().stream()
+                .filter(actual -> actual.name().startsWith(requirement.name()))
+                .findFirst()
+                .orElse(requirement);
+    }
+
+    private List<VehicleType> getMatchingActualTypes(Collection<VehicleType> unitsVehicles, Collection<VehicleType> requiredTypes) {
+        return unitsVehicles.stream()
+                .filter(actual -> requiredTypes.stream().anyMatch(req -> actual.name().startsWith(req.name())))
+                .distinct()
+                .toList();
     }
 }
