@@ -126,13 +126,7 @@ public class BrigadeEmergencyAssignmentRecommender {
     }
 
     private VehicleType getMatchingActualType(ProcessedUnit unit, VehicleType requirement) {
-        val vehicles = unit.vehicleTypesWithVehicleId().values();
-
-        if (vehicles.contains(requirement)) {
-            return requirement;
-        }
-
-        return vehicles.stream()
+        return unit.vehicleTypesWithVehicleId().values().stream()
                 .filter(actual -> actual.name().startsWith(requirement.name()))
                 .findFirst()
                 .orElse(requirement);
