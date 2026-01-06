@@ -65,10 +65,8 @@ spring:
     url: ${SPRING_DATASOURCE_URL:jdbc:mariadb://localhost:3306/fire}
     username: ${SPRING_DATASOURCE_USERNAME:username}
     password: ${SPRING_DATASOURCE_PASSWORD:password}
-    driver-class-name: org.mariadb.jdbc.Driver
 
   jpa:
-    database-platform: org.hibernate.dialect.MariaDBDialect
     hibernate:
       ddl-auto: update
   sql:

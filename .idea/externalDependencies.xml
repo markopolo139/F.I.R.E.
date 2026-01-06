@@ -3,5 +3,7 @@
     <component name="ExternalDependencies">
         <plugin id="net.ashald.envfile" />
         <plugin id="ru.adelf.idea.dotenv" />
+        <plugin id="JavaScript" />
+        <plugin id="intellij.angular" />
     </component>
 </project>
