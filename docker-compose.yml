@@ -12,7 +12,8 @@ services:
       - db_data:/var/lib/postgresql/data
 
   spring-app:
-    build: .
+    build:
+      context: ./app
     restart: on-failure
     depends_on:
       - db
@@ -29,8 +30,7 @@ services:
       - SPRING_PROFILES_ACTIVE=persistent
   flask-app:
     build:
-      context: .
-      dockerfile: ./python/Dockerfile
+      context: ./app/python
       args:
         USE_CUDA: "false"
     restart: on-failure
