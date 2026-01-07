@@ -1,5 +1,7 @@
 # By default, ignore everything in .idea/
 .idea/*
+# Ignore IntelliJ module files
+*.iml
 
 # Keep running configurations
 !.idea/runConfigurations/
