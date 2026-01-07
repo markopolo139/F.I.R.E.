@@ -1,10 +1,17 @@
-/.idea/*
-# Keep the code styles.
-!/.idea/codeStyles
-/.idea/codeStyles/*
-!/.idea/codeStyles/Project.xml
-!/.idea/codeStyles/codeStyleConfig.xml
+# By default, ignore everything in .idea/
+.idea/*
+# Ignore IntelliJ module files
+*.iml
+
+# Keep running configurations
+!.idea/runConfigurations/
+# Keep code style guidelines
+!.idea/codeStyles/
 # Keep the inspection levels
-!/.idea/inspectionProfiles
-/.idea/inspectionProfiles/*
-!/.idea/inspectionProfiles/Project_Default.xml
+!.idea/inspectionProfiles/
+# Keep .git repository location
+!.idea/vcs.xml
+# Keep recommended plugins
+!.idea/externalDependencies.xml
+# Keep shared scopes
+!.idea/scopes/

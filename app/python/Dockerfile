@@ -10,7 +10,7 @@ RUN apt-get update && apt-get install -y \
     cmake \
     && rm -rf /var/lib/apt/lists/*
 
-COPY python/requirements.txt requirements.txt
+COPY requirements.txt requirements.txt
 
 # Change if GPU neeeded
 RUN pip install --no-cache-dir -r requirements.txt
@@ -18,10 +18,10 @@ RUN pip install --no-cache-dir -r requirements.txt
 ENV HF_REPO_ID="Torcikofan/parameterextractor"
 ENV HF_MODEL_FILENAME="model_straz_final.Q4_K_M.gguf"
 
-COPY python/LoadModels.py /tmp/LoadModels.py
+COPY LoadModels.py /tmp/LoadModels.py
 RUN python /tmp/LoadModels.py
 
-COPY python/LlmClassificationServer.py .
+COPY LlmClassificationServer.py .
 
 EXPOSE 5000
 CMD ["python", "LlmClassificationServer.py"]

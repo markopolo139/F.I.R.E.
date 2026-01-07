@@ -12,7 +12,8 @@ services:
       - db_data:/var/lib/postgresql/data
 
   spring-app:
-    build: .
+    build:
+      context: ./app
     restart: on-failure
     depends_on:
       - db
@@ -26,11 +27,10 @@ services:
       - SPRING_JPA_HIBERNATE_DDL_AUTO=update
       - LLM_API_URL=http://flask-app:5000
       - GOOGLE_MAPS_API_KEY=${GOOGLE_MAPS_API_KEY}
-      - SPRING_PROFILES_ACTIVE=${SPRING_PROFILES_ACTIVE}
+      - SPRING_PROFILES_ACTIVE=persistent
   flask-app:
     build:
-      context: .
-      dockerfile: ./python/Dockerfile
+      context: ./app/python
       args:
         USE_CUDA: "false"
     restart: on-failure
