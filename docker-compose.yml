@@ -19,7 +19,7 @@ services:
       - db
       - flask-app
     ports:
-      - '4200:4200'
+      - '8080:8080'
     environment:
       - SPRING_DATASOURCE_URL=jdbc:postgresql://db:5432/fire
       - SPRING_DATASOURCE_USERNAME=${SPRING_DATASOURCE_USERNAME}

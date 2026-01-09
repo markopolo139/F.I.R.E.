@@ -15,3 +15,5 @@
 !.idea/externalDependencies.xml
 # Keep shared scopes
 !.idea/scopes/
+
+.env

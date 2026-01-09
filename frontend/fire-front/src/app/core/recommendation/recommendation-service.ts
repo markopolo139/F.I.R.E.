@@ -16,7 +16,7 @@ export class RecommendationService {
 
   constructor() {
     this.stompClient = new Client({
-      webSocketFactory: () => new SockJS('http://localhost:4200/websocket'),
+      webSocketFactory: () => new SockJS('http://localhost:8080/websocket'),
       debug: (str) => console.log(str),
       reconnectDelay: 5000,
       heartbeatIncoming: 4000,

@@ -6,7 +6,7 @@ spring:
     active: ${SPRING_PROFILES_ACTIVE:inmemory}
 
 server:
-  port: 4200
+  port: 8080
 
 google:
   maps:

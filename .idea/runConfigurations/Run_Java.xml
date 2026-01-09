@@ -1,7 +1,7 @@
 <component name="ProjectRunConfigurationManager">
     <configuration default="false" name="Run Java" type="SpringBootApplicationConfigurationType" factoryName="Spring Boot">
         <option name="envFilePaths">
-            <option value="$PROJECT_DIR$/app/.env" />
+            <option value="$PROJECT_DIR$/.env" />
         </option>
         <module name="F_I_R_E.main" />
         <selectedOptions>
@@ -17,7 +17,7 @@
             <option name="IS_ENABLE_EXPERIMENTAL_INTEGRATIONS" value="false" />
             <ENTRIES>
                 <ENTRY IS_ENABLED="true" PARSER="runconfig" IS_EXECUTABLE="false" />
-                <ENTRY IS_ENABLED="true" PARSER="env" IS_EXECUTABLE="false" PATH="app/.env" />
+                <ENTRY IS_ENABLED="true" PARSER="env" IS_EXECUTABLE="false" PATH=".env" />
             </ENTRIES>
         </extension>
         <method v="2">

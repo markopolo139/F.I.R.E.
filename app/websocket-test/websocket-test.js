@@ -4,7 +4,7 @@ const WebSocket = require('ws');
 Object.assign(global, { WebSocket });
 
 const client = new Client({
-    brokerURL: 'ws://localhost:4200/websocket',
+    brokerURL: 'ws://localhost:8080/websocket',
     connectHeaders: {},
     debug: function (str) {
         console.log(str);
