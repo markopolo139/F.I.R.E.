@@ -79,7 +79,7 @@ public class AssignmentProblemSolver {
                     VehicleType requiredType = requirements.get(reqIdx);
                     ProcessedUnit unit = candidates.get(candIdx);
 
-                    if (unit.vehicleTypesWithVehicleId().containsValue(requiredType)) {
+                    if (unit.vehicleTypesWithVehicleId().values().stream().anyMatch(v -> v.name().startsWith(requiredType.name()))) {
                         long duration = unit.estimatedTravelDuration().getSeconds()
                                 + unit.unitStatistics().getOrCreateDispatchEstimation(timeSlot).getSeconds();
                         costMatrix[i][j] = duration;

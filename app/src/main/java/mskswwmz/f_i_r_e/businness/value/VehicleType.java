@@ -33,4 +33,11 @@ public enum VehicleType {
     SLOp,
     SCKw,
     SLRr,
+    GBARt,
+    GCBARt,
+    GLBARt,
+    GBAM,
+    GLMRt,
+    GLBAM,
+    SHD,
 }
