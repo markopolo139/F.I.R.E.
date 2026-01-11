@@ -1,0 +1,41 @@
+<mat-card appearance="outlined">
+  <mat-card-header>
+    <mat-card-title>
+      {{ unit().unit.name }}
+    </mat-card-title>
+    <mat-card-subtitle>
+      {{ unit().unit.location }}
+    </mat-card-subtitle>
+  </mat-card-header>
+  <mat-card-content>
+    <div class="unit__explanation">
+      <div class="unit__explanation__time">
+        <h3>Estimated arrival time: </h3>
+        <div>
+          @if (unit().explanation.first) {
+            <mat-icon style="font-size: 2rem; height: 100%" fontIcon="bolt"></mat-icon>
+          }
+          {{ unit().explanation.arrivalTime | duration }}
+        </div>
+      </div>
+    </div>
+    <div class="unit__vehicles">
+      @for (cvt of coveredVehicleTypes(); track $index) {
+        <div class="unit__vehicle">
+          <h3 class="unit__vehicle__type">
+            {{ cvt }}
+          </h3>
+          <button matButton="filled">Deploy!</button>
+        </div>
+      }
+      @for (ovt of otherVehicleTypes(); track $index) {
+        <div class="unit__vehicle">
+          <h3 class="unit__vehicle__type">
+            {{ ovt }}
+          </h3>
+          <button matButton="outlined">Deploy!</button>
+        </div>
+      }
+    </div>
+  </mat-card-content>
+</mat-card>

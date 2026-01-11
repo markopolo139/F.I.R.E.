@@ -1,0 +1,7 @@
+<h2>Ranking!</h2>
+
+@if (units()) {
+  @for (unit of units(); track $index) {
+    <ff-recommended-unit [unit]="unit"/>
+  }
+}
