@@ -40,4 +40,5 @@ public enum VehicleType {
     GLMRt,
     GLBAM,
     SHD,
+    SLBus,
 }
