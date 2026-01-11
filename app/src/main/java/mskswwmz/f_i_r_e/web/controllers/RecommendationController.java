@@ -52,9 +52,9 @@ public class RecommendationController {
         val ranking = new ArrayList<>(recommendationResult.ranking());
         int offset = unitsLimit;
 
-        for (int i = 0; i < loopLimit && !recommendationResult.notCoveredVehicles().isEmpty(); i++) {
+        for (int i = 0; i < loopLimit && !recommendationResult.notCoveredVehicleTypes().isEmpty(); i++) {
             recommendationResult = recommendationInteractor.getAdditionalUnits(
-                    report.getLocation(), recommendationResult.notCoveredVehicles(), offset, report.getReportTime().toLocalTime()
+                    report.getLocation(), recommendationResult.notCoveredVehicleTypes(), offset, report.getReportTime().toLocalTime()
             );
 
             if (!recommendationResult.ranking().isEmpty()) {

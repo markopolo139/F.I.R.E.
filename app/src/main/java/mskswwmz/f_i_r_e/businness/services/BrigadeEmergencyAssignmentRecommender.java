@@ -20,6 +20,7 @@ public class BrigadeEmergencyAssignmentRecommender {
             List<VehicleType> requiredTypes, List<ProcessedUnit> processedUnits, TimeSlot consideredTime, boolean takeFirst
     ) {
         val sortedUnits = processedUnits.stream()
+                .filter(unit -> !unit.vehicleTypesWithVehicleId().isEmpty())
                 .sorted(Comparator.comparingLong(unit -> getTotalDuration(unit, consideredTime)))
                 .toList();
 
