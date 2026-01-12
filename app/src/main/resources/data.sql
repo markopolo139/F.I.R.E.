@@ -94,7 +94,6 @@ INSERT INTO vehicle (id, type, offroad_capability, unit_id) VALUES
 (27, 'GBA', 'URBAN', 11),
 (28, 'GLM', 'CROSSROAD', 11),
 (29, 'GLM', 'URBAN', 12),
-(30, 'GBA', 'URBAN', 12),
 (31, 'GLBA', 'URBAN', 13),
 (32, 'GCBA', 'URBAN', 13),
 (33, 'GBA', 'URBAN', 14),
@@ -153,7 +152,7 @@ INSERT INTO vehicle (id, type, offroad_capability, unit_id) VALUES
 (86, 'GBA', 'URBAN', 59),
 (87, 'GLBM', 'CROSSROAD', 60),
 (88, 'GLM', 'URBAN', 61),
-(89, 'GLBM', 'URBAN', 62);
+(30, 'GLBM', 'URBAN', 62);
 
 -- Firefighters
 INSERT INTO firefighter (id, unit_id) VALUES 
