@@ -9,11 +9,12 @@ import org.springframework.web.bind.annotation.*;
 import java.time.LocalDateTime;
 import java.util.Set;
 
-import mskswwmz.f_i_r_e.app.entities.TravelInfo;
-import mskswwmz.f_i_r_e.app.exceptions.DistanceServiceException;
 import mskswwmz.f_i_r_e.app.services.DistanceService;
 import mskswwmz.f_i_r_e.app.services.LlmReportClassificationService;
-import mskswwmz.f_i_r_e.businness.value.*;
+import mskswwmz.f_i_r_e.businness.value.ClassificationResult;
+import mskswwmz.f_i_r_e.businness.value.TrainingTypes;
+import mskswwmz.f_i_r_e.businness.value.VehicleOffroadCapability;
+import mskswwmz.f_i_r_e.businness.value.VehicleType;
 import mskswwmz.f_i_r_e.infrastructure.persistence.entities.*;
 import mskswwmz.f_i_r_e.infrastructure.persistence.repositories.*;
 
@@ -55,11 +56,6 @@ public class TestController {
     @GetMapping(path = "/llm")
     public ClassificationResult getLlmDescription(@RequestParam String description) {
         return llmReportClassificationService.classifyDescription(description);
-    }
-
-    @GetMapping (path = "/google/maps")
-    public TravelInfo testGoogleMaps(@RequestParam String from, @RequestParam String to) throws DistanceServiceException {
-        return distanceService.getDistanceAndTime(from, to);
     }
 
     @GetMapping (path = "/google/maps/geocoding")

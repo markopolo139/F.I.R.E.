@@ -34,18 +34,18 @@ public class DistanceServiceImpl implements DistanceService {
     }
 
     @Override
-    public TravelInfo getDistanceAndTime(String originAddress, String destinationAddress) throws DistanceServiceException {
+    public TravelInfo getDistanceAndTime(LatLng originGeoLocation, LatLng destinationGeoLocation) throws DistanceServiceException {
 
         try {
             DistanceMatrix result = DistanceMatrixApi.newRequest(context)
-                    .origins(originAddress)
-                    .destinations(destinationAddress)
+                    .origins(originGeoLocation)
+                    .destinations(destinationGeoLocation)
                     .mode(TravelMode.DRIVING)
                     .await();
 
             if (result.rows.length == 0 || result.rows[0].elements.length == 0) {
-                log.error("No route found between {} and {}", originAddress, destinationAddress);
-                throw new DistanceMatrixApiException("No route found between " + originAddress + " and " + destinationAddress);
+                log.error("No route found between {} and {}", originGeoLocation, destinationGeoLocation);
+                throw new DistanceMatrixApiException("No route found between " + originGeoLocation + " and " + destinationGeoLocation);
             }
 
             DistanceMatrixRow row = result.rows[0];
