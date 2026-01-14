@@ -6,6 +6,6 @@ import mskswwmz.f_i_r_e.app.entities.TravelInfo;
 import mskswwmz.f_i_r_e.app.exceptions.DistanceServiceException;
 
 public interface DistanceService {
-    TravelInfo getDistanceAndTime(String originAddress, String destinationAddress) throws DistanceServiceException;
+    TravelInfo getDistanceAndTime(LatLng originAddress, LatLng destinationAddress) throws DistanceServiceException;
     LatLng getLocationCoordinates(String location);
 }

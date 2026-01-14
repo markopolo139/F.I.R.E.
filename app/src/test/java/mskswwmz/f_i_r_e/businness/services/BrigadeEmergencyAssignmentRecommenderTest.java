@@ -41,6 +41,7 @@ class BrigadeEmergencyAssignmentRecommenderTest {
     void testGetUnitsRankingForReport_ShouldReturnTop3SortedByTime() {
         val unitSlowest = mock(ProcessedUnit.class);
         when(unitSlowest.estimatedTravelDuration()).thenReturn(Duration.ofSeconds(100)); // Eduroam speed
+        when(unitSlowest.vehicleTypesWithVehicleId()).thenReturn(Map.of(1, VehicleType.GBA));
         when(unitSlowest.unitStatistics()).thenReturn(new UnitStatistics(List.of(new UnitStatisticsDispatchEstimation(TimeSlot.DAY, 0))));
 
         val unitSlow = mock(ProcessedUnit.class);
@@ -109,15 +110,18 @@ class BrigadeEmergencyAssignmentRecommenderTest {
     void testGetUnitsRankingForReport_ShouldReturnUnitWithAllRequiredVehicleTypes() {
         val unitSlowest = mock(ProcessedUnit.class);
         when(unitSlowest.estimatedTravelDuration()).thenReturn(Duration.ofSeconds(100)); // Eduroam speed
+        when(unitSlowest.vehicleTypesWithVehicleId()).thenReturn(Map.of(1, VehicleType.GCBA));
         when(unitSlowest.unitStatistics()).thenReturn(new UnitStatistics(List.of(new UnitStatisticsDispatchEstimation(TimeSlot.DAY, 0))));
 
         val unitSlow = mock(ProcessedUnit.class);
         when(unitSlow.estimatedTravelDuration()).thenReturn(Duration.ofSeconds(50)); // Internet Explorer speed
+        when(unitSlow.vehicleTypesWithVehicleId()).thenReturn(Map.of(2, VehicleType.GPr));
         when(unitSlow.unitStatistics()).thenReturn(new UnitStatistics(List.of(new UnitStatisticsDispatchEstimation(TimeSlot.DAY, 0))));
 
 
         val unitFast = mock(ProcessedUnit.class); // Mbappé speed
         when(unitFast.estimatedTravelDuration()).thenReturn(Duration.ofSeconds(15));
+        when(unitFast.vehicleTypesWithVehicleId()).thenReturn(Map.of(3, VehicleType.GLM));
         when(unitFast.unitStatistics()).thenReturn(new UnitStatistics(List.of(new UnitStatisticsDispatchEstimation(TimeSlot.DAY, 0))));
 
         val unitFastest = mock(ProcessedUnit.class); // Kacper Błoński's 💧 speed
@@ -155,10 +159,12 @@ class BrigadeEmergencyAssignmentRecommenderTest {
     void testGetUnitsRankingForReport_ShouldIncludeFirstUnit() {
         val unitSlowest = mock(ProcessedUnit.class);
         when(unitSlowest.estimatedTravelDuration()).thenReturn(Duration.ofSeconds(100)); // Eduroam speed
+        when(unitSlowest.vehicleTypesWithVehicleId()).thenReturn(Map.of(1, VehicleType.GCBA));
         when(unitSlowest.unitStatistics()).thenReturn(new UnitStatistics(List.of(new UnitStatisticsDispatchEstimation(TimeSlot.DAY, 0))));
 
         val unitSlow = mock(ProcessedUnit.class);
         when(unitSlow.estimatedTravelDuration()).thenReturn(Duration.ofSeconds(50)); // Internet Explorer speed
+        when(unitSlow.vehicleTypesWithVehicleId()).thenReturn(Map.of(1, VehicleType.GCBA));
         when(unitSlow.unitStatistics()).thenReturn(new UnitStatistics(List.of(new UnitStatisticsDispatchEstimation(TimeSlot.DAY, 0))));
 
 

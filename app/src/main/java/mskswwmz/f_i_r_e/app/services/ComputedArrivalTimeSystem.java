@@ -1,5 +1,6 @@
 package mskswwmz.f_i_r_e.app.services;
 
+import com.google.maps.model.LatLng;
 import lombok.AccessLevel;
 import lombok.experimental.FieldDefaults;
 import lombok.extern.slf4j.Slf4j;
@@ -39,13 +40,13 @@ public class ComputedArrivalTimeSystem {
     }
 
     public Map<AppUnit, Duration> getUnitsWithEstimatedTravelDurationMap(String location, int offset) {
-        val geoLocation = distanceService.getLocationCoordinates(location);
+        val targetGeoLocation = distanceService.getLocationCoordinates(location);
         val units = unitRepository.getAllFetchedEagerly();
         return units.stream()
                 .filter(it -> it.getLatitude() != null && it.getLongitude() != null)
                 .sorted(Comparator.comparing(
                                 it -> Math.sqrt(
-                                        Math.pow((it.getLatitude() - geoLocation.lat), 2) + Math.pow((it.getLongitude() - geoLocation.lng), 2)
+                                        Math.pow((it.getLatitude() - targetGeoLocation.lat), 2) + Math.pow((it.getLongitude() - targetGeoLocation.lng), 2)
                                 )
                         )
                 )
@@ -53,7 +54,7 @@ public class ComputedArrivalTimeSystem {
                 .limit(unitsLimit)
                 .map(it -> {
                     try {
-                        return Map.entry(it, distanceService.getDistanceAndTime(it.getLocation(), location));
+                        return Map.entry(it, distanceService.getDistanceAndTime(new LatLng(it.getLatitude(), it.getLongitude()), targetGeoLocation));
                     } catch (DistanceServiceException e) {
                         log.warn("Error getting distance and time for unit id {}, giving max possible values to continue.", it.getId(), e);
                         return Map.entry(
