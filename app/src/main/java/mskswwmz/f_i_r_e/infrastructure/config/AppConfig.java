@@ -18,10 +18,21 @@ import mskswwmz.f_i_r_e.businness.services.BrigadeEmergencyAssignmentRecommender
 import mskswwmz.f_i_r_e.businness.services.IncidentService;
 import mskswwmz.f_i_r_e.businness.services.ReportClassificationToVehicleTypesMapper;
 import mskswwmz.f_i_r_e.businness.services.UnitService;
+import mskswwmz.f_i_r_e.businness.config.BusinessProperties;
+import jakarta.annotation.PostConstruct;
 
 @Slf4j
 @Configuration
 public class AppConfig {
+
+    @Value("${units.statistics.departure.time}")
+    private int defaultDepartureTime;
+
+    @PostConstruct
+    public void init() {
+        BusinessProperties.setDefaultDepartureTimeSeconds(defaultDepartureTime);
+    }
+
     @Bean
     public RestTemplate restTemplate() {
         DefaultHttpRequestRetryStrategy retryStrategy = new DefaultHttpRequestRetryStrategy(

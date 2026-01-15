@@ -9,7 +9,6 @@ import java.util.stream.Collectors;
 import mskswwmz.f_i_r_e.businness.entities.IncidentDeployment;
 import mskswwmz.f_i_r_e.businness.entities.Unit;
 import mskswwmz.f_i_r_e.businness.entities.UnitStatistics;
-import mskswwmz.f_i_r_e.businness.entities.UnitStatisticsDispatchEstimation;
 import mskswwmz.f_i_r_e.businness.value.TimeSlot;
 
 public class IncidentService {
@@ -40,8 +39,7 @@ public class IncidentService {
             UnitStatistics stats = unit.getOrCreateStatistics();
 
             timeSlotMap.forEach((timeSlot, estimatedSeconds) -> {
-                UnitStatisticsDispatchEstimation dispatchEstimation = stats.getOrCreateDispatchEstimation(timeSlot);
-                dispatchEstimation.setSeconds((int) Math.round(estimatedSeconds));
+                stats.createDispatchEstimation(timeSlot, (int) Math.round(estimatedSeconds));
             });
         });
 
