@@ -1,0 +1,2242 @@
+[
+    {
+        "opis": "Pali się altanka na ogródkach działkowych.",
+        "isFire": true,
+        "isOverSecondFloor": false,
+        "isOverTwoCasualties": false,
+        "isHazmat": false,
+        "incidentLocationCategory": "B"
+    },
+    {
+        "opis": "Dachówki spadają na chodnik, zagrożenie dla pieszych.",
+        "isFire": false,
+        "isOverSecondFloor": false,
+        "isOverTwoCasualties": false,
+        "isHazmat": false,
+        "incidentLocationCategory": "A"
+    },
+    {
+        "opis": "Zapach spalenizny w lesie między wsiami, brak ognia.",
+        "isFire": true,
+        "isOverSecondFloor": false,
+        "isOverTwoCasualties": false,
+        "isHazmat": false,
+        "incidentLocationCategory": "B"
+    },
+    {
+        "opis": "Pęknięta rura, zalanie całego parteru budynku.",
+        "isFire": false,
+        "isOverSecondFloor": false,
+        "isOverTwoCasualties": false,
+        "isHazmat": false,
+        "incidentLocationCategory": "A"
+    },
+    {
+        "opis": "Ciężarówka zablokowała drogę, wyciek paliwa.",
+        "isFire": false,
+        "isOverSecondFloor": false,
+        "isOverTwoCasualties": false,
+        "isHazmat": true,
+        "incidentLocationCategory": "B"
+    },
+    {
+        "opis": "Osoba nieprzytomna w rozgrzanym samochodzie.",
+        "isFire": false,
+        "isOverSecondFloor": false,
+        "isOverTwoCasualties": false,
+        "isHazmat": false,
+        "incidentLocationCategory": "B"
+    },
+    {
+        "opis": "Wycieka gaz z instalacji, silny zapach w budynku.",
+        "isFire": false,
+        "isOverSecondFloor": false,
+        "isOverTwoCasualties": false,
+        "isHazmat": true,
+        "incidentLocationCategory": "A"
+    },
+    {
+        "opis": "Drzewo przewróciło się na linię energetyczną.",
+        "isFire": false,
+        "isOverSecondFloor": false,
+        "isOverTwoCasualties": false,
+        "isHazmat": false,
+        "incidentLocationCategory": "B"
+    },
+    {
+        "opis": "Niepokojące odgłosy z kotłowni, podejrzenie wycieku.",
+        "isFire": false,
+        "isOverSecondFloor": false,
+        "isOverTwoCasualties": false,
+        "isHazmat": true,
+        "incidentLocationCategory": "A"
+    },
+    {
+        "opis": "Zalana piwnica po intensywnych opadach.",
+        "isFire": false,
+        "isOverSecondFloor": false,
+        "isOverTwoCasualties": false,
+        "isHazmat": false,
+        "incidentLocationCategory": "A"
+    },
+    {
+        "opis": "Zderzenie trzech pojazdów, jedna osoba zakleszczona.",
+        "isFire": false,
+        "isOverSecondFloor": false,
+        "isOverTwoCasualties": false,
+        "isHazmat": false,
+        "incidentLocationCategory": "B"
+    },
+    {
+        "opis": "Uwięzione zwierzę w studzience kanalizacyjnej.",
+        "isFire": false,
+        "isOverSecondFloor": false,
+        "isOverTwoCasualties": false,
+        "isHazmat": false,
+        "incidentLocationCategory": "A"
+    },
+    {
+        "opis": "Iskrzenie w skrzynce elektrycznej na klatce.",
+        "isFire": true,
+        "isOverSecondFloor": false,
+        "isOverTwoCasualties": false,
+        "isHazmat": false,
+        "incidentLocationCategory": "A"
+    },
+    {
+        "opis": "Motocykl wypadł z drogi, kierowca nieprzytomny.",
+        "isFire": false,
+        "isOverSecondFloor": false,
+        "isOverTwoCasualties": false,
+        "isHazmat": false,
+        "incidentLocationCategory": "B"
+    },
+    {
+        "opis": "Samochód zawisł na skarpie, ryzyko stoczenia.",
+        "isFire": false,
+        "isOverSecondFloor": false,
+        "isOverTwoCasualties": false,
+        "isHazmat": false,
+        "incidentLocationCategory": "B"
+    },
+    {
+        "opis": "Kłęby dymu z lasu, możliwy pożar ściółki.",
+        "isFire": true,
+        "isOverSecondFloor": false,
+        "isOverTwoCasualties": false,
+        "isHazmat": false,
+        "incidentLocationCategory": "B"
+    },
+    {
+        "opis": "Wypadek rowerzysty, brak kontaktu z poszkodowanym.",
+        "isFire": false,
+        "isOverSecondFloor": false,
+        "isOverTwoCasualties": false,
+        "isHazmat": false,
+        "incidentLocationCategory": "B"
+    },
+    {
+        "opis": "Gniazdo os nad wejściem do przedszkola.",
+        "isFire": false,
+        "isOverSecondFloor": false,
+        "isOverTwoCasualties": false,
+        "isHazmat": false,
+        "incidentLocationCategory": "A"
+    },
+    {
+        "opis": "Pożar w mieszkaniu, płomienie widoczne w oknach.",
+        "isFire": true,
+        "isOverSecondFloor": false,
+        "isOverTwoCasualties": false,
+        "isHazmat": false,
+        "incidentLocationCategory": "A"
+    },
+    {
+        "opis": "Dym w piwnicy, podejrzenie zwarcia instalacji.",
+        "isFire": true,
+        "isOverSecondFloor": false,
+        "isOverTwoCasualties": false,
+        "isHazmat": false,
+        "incidentLocationCategory": "A"
+    },
+    {
+        "opis": "Pożar mieszkania na czwartym piętrze bloku, gęsty dym na klatce.",
+        "isFire": true,
+        "isOverSecondFloor": true,
+        "isOverTwoCasualties": false,
+        "isHazmat": false,
+        "incidentLocationCategory": "A"
+    },
+    {
+        "opis": "Pali się balkon na siódmym piętrze wieżowca, ogień zagraża wyższym kondygnacjom.",
+        "isFire": true,
+        "isOverSecondFloor": true,
+        "isOverTwoCasualties": false,
+        "isHazmat": false,
+        "incidentLocationCategory": "A"
+    },
+    {
+        "opis": "Ogień w serwerowni na piątym piętrze biurowca, możliwe toksyczne opary z izolacji.",
+        "isFire": true,
+        "isOverSecondFloor": true,
+        "isOverTwoCasualties": false,
+        "isHazmat": true,
+        "incidentLocationCategory": "A"
+    },
+    {
+        "opis": "Płonie poddasze w czteropiętrowej kamienicy, widoczne otwarte płomienie.",
+        "isFire": true,
+        "isOverSecondFloor": true,
+        "isOverTwoCasualties": false,
+        "isHazmat": false,
+        "incidentLocationCategory": "A"
+    },
+    {
+        "opis": "Zadymienie w szybie windy między 6 a 7 piętrem w hotelu.",
+        "isFire": true,
+        "isOverSecondFloor": true,
+        "isOverTwoCasualties": false,
+        "isHazmat": false,
+        "incidentLocationCategory": "A"
+    },
+    {
+        "opis": "Pożar w laboratorium chemicznym na trzecim piętrze uczelni.",
+        "isFire": true,
+        "isOverSecondFloor": true,
+        "isOverTwoCasualties": false,
+        "isHazmat": true,
+        "incidentLocationCategory": "A"
+    },
+    {
+        "opis": "Zapaliła się instalacja klimatyzacyjna na dachu pięciopiętrowego szpitala.",
+        "isFire": true,
+        "isOverSecondFloor": true,
+        "isOverTwoCasualties": false,
+        "isHazmat": true,
+        "incidentLocationCategory": "A"
+    },
+    {
+        "opis": "Pożar kuchni w restauracji widokowej na ostatnim piętrze drapacza chmur.",
+        "isFire": true,
+        "isOverSecondFloor": true,
+        "isOverTwoCasualties": false,
+        "isHazmat": false,
+        "incidentLocationCategory": "A"
+    },
+    {
+        "opis": "Płonie gabinet archiwum na trzecim piętrze urzędu miasta.",
+        "isFire": true,
+        "isOverSecondFloor": true,
+        "isOverTwoCasualties": false,
+        "isHazmat": false,
+        "incidentLocationCategory": "A"
+    },
+    {
+        "opis": "Ogień w zsypie na śmieci na wysokości ósmego piętra.",
+        "isFire": true,
+        "isOverSecondFloor": true,
+        "isOverTwoCasualties": false,
+        "isHazmat": true,
+        "incidentLocationCategory": "A"
+    },
+    {
+        "opis": "Pożar hulajnogi elektrycznej ładowanej na balkonie na 5. piętrze.",
+        "isFire": true,
+        "isOverSecondFloor": true,
+        "isOverTwoCasualties": false,
+        "isHazmat": true,
+        "incidentLocationCategory": "A"
+    },
+    {
+        "opis": "Dym wydobywa się z okna apartamentu na 10. piętrze.",
+        "isFire": true,
+        "isOverSecondFloor": true,
+        "isOverTwoCasualties": false,
+        "isHazmat": false,
+        "incidentLocationCategory": "A"
+    },
+    {
+        "opis": "Pożar sauny w klubie fitness znajdującym się na 3. piętrze galerii handlowej.",
+        "isFire": true,
+        "isOverSecondFloor": true,
+        "isOverTwoCasualties": false,
+        "isHazmat": false,
+        "incidentLocationCategory": "A"
+    },
+    {
+        "opis": "Pali się sterta starych mebli na korytarzu strychu w bloku 4-piętrowym.",
+        "isFire": true,
+        "isOverSecondFloor": true,
+        "isOverTwoCasualties": false,
+        "isHazmat": false,
+        "incidentLocationCategory": "A"
+    },
+    {
+        "opis": "Wybuch i pożar w pracowni plastycznej na poddaszu szkoły.",
+        "isFire": true,
+        "isOverSecondFloor": true,
+        "isOverTwoCasualties": false,
+        "isHazmat": true,
+        "incidentLocationCategory": "A"
+    },
+    {
+        "opis": "Iskrzenie i ogień w skrzynce rozdzielczej na 9. piętrze wieżowca.",
+        "isFire": true,
+        "isOverSecondFloor": true,
+        "isOverTwoCasualties": false,
+        "isHazmat": false,
+        "incidentLocationCategory": "A"
+    },
+    {
+        "opis": "Pożar w sali kinowej położonej na 3. kondygnacji centrum rozrywki.",
+        "isFire": true,
+        "isOverSecondFloor": true,
+        "isOverTwoCasualties": false,
+        "isHazmat": false,
+        "incidentLocationCategory": "A"
+    },
+    {
+        "opis": "Zapalił się materac w sypialni na 6. piętrze, jedna osoba podtruta dymem.",
+        "isFire": true,
+        "isOverSecondFloor": true,
+        "isOverTwoCasualties": false,
+        "isHazmat": false,
+        "incidentLocationCategory": "A"
+    },
+    {
+        "opis": "Pożar dekoracji świątecznych na elewacji budynku powyżej 2. piętra.",
+        "isFire": true,
+        "isOverSecondFloor": true,
+        "isOverTwoCasualties": false,
+        "isHazmat": false,
+        "incidentLocationCategory": "A"
+    },
+    {
+        "opis": "Ogień w pomieszczeniu socjalnym biura na 12. piętrze.",
+        "isFire": true,
+        "isOverSecondFloor": true,
+        "isOverTwoCasualties": false,
+        "isHazmat": false,
+        "incidentLocationCategory": "A"
+    },
+    {
+        "opis": "Pożar taśmociągu transportującego węgiel na wysokości 20 metrów.",
+        "isFire": true,
+        "isOverSecondFloor": true,
+        "isOverTwoCasualties": false,
+        "isHazmat": false,
+        "incidentLocationCategory": "C"
+    },
+    {
+        "opis": "Wybuch pyłu i ogień w górnej części silosu zbożowego.",
+        "isFire": true,
+        "isOverSecondFloor": true,
+        "isOverTwoCasualties": false,
+        "isHazmat": true,
+        "incidentLocationCategory": "C"
+    },
+    {
+        "opis": "Płoną palety na najwyższym poziomie regału wysokiego składowania w hali.",
+        "isFire": true,
+        "isOverSecondFloor": true,
+        "isOverTwoCasualties": false,
+        "isHazmat": false,
+        "incidentLocationCategory": "C"
+    },
+    {
+        "opis": "Pożar w sterowni suwnicy pod dachem hali produkcyjnej.",
+        "isFire": true,
+        "isOverSecondFloor": true,
+        "isOverTwoCasualties": false,
+        "isHazmat": true,
+        "incidentLocationCategory": "C"
+    },
+    {
+        "opis": "Zapalenie się filtrów w instalacji wentylacyjnej na dachu fabryki chemicznej.",
+        "isFire": true,
+        "isOverSecondFloor": true,
+        "isOverTwoCasualties": false,
+        "isHazmat": true,
+        "incidentLocationCategory": "C"
+    },
+    {
+        "opis": "Ogień w pomieszczeniu socjalnym dla pracowników na 3. piętrze magazynu.",
+        "isFire": true,
+        "isOverSecondFloor": true,
+        "isOverTwoCasualties": false,
+        "isHazmat": false,
+        "incidentLocationCategory": "C"
+    },
+    {
+        "opis": "Pożar maszyny tkackiej na 4. kondygnacji zakładów włókienniczych.",
+        "isFire": true,
+        "isOverSecondFloor": true,
+        "isOverTwoCasualties": false,
+        "isHazmat": false,
+        "incidentLocationCategory": "C"
+    },
+    {
+        "opis": "Wyciek i zapłon rozpuszczalników na pomoście technicznym 10 metrów nad ziemią.",
+        "isFire": true,
+        "isOverSecondFloor": true,
+        "isOverTwoCasualties": false,
+        "isHazmat": true,
+        "incidentLocationCategory": "C"
+    },
+    {
+        "opis": "Płonie szafa sterownicza na 3. poziomie instalacji rafineryjnej.",
+        "isFire": true,
+        "isOverSecondFloor": true,
+        "isOverTwoCasualties": false,
+        "isHazmat": true,
+        "incidentLocationCategory": "C"
+    },
+    {
+        "opis": "Pożar odpadów produkcyjnych na antresoli w hali montażowej.",
+        "isFire": true,
+        "isOverSecondFloor": true,
+        "isOverTwoCasualties": false,
+        "isHazmat": false,
+        "incidentLocationCategory": "C"
+    },
+    {
+        "opis": "Zapalenie się izolacji rur ciepłowniczych na estakadzie między budynkami fabryki.",
+        "isFire": true,
+        "isOverSecondFloor": true,
+        "isOverTwoCasualties": false,
+        "isHazmat": false,
+        "incidentLocationCategory": "C"
+    },
+    {
+        "opis": "Ogień w suszarni drewna zlokalizowanej na piętrze zakładu stolarskiego.",
+        "isFire": true,
+        "isOverSecondFloor": true,
+        "isOverTwoCasualties": false,
+        "isHazmat": false,
+        "incidentLocationCategory": "C"
+    },
+    {
+        "opis": "Pożar transformatora olejowego na dachu stacji energetycznej.",
+        "isFire": true,
+        "isOverSecondFloor": true,
+        "isOverTwoCasualties": false,
+        "isHazmat": true,
+        "incidentLocationCategory": "C"
+    },
+    {
+        "opis": "Płonie zbiornik z żywicą na 3. kondygnacji wytwórni tworzyw sztucznych.",
+        "isFire": true,
+        "isOverSecondFloor": true,
+        "isOverTwoCasualties": false,
+        "isHazmat": true,
+        "incidentLocationCategory": "C"
+    },
+    {
+        "opis": "Pożar w archiwum dokumentacji technicznej na poddaszu biurowca przyzakładowego.",
+        "isFire": true,
+        "isOverSecondFloor": true,
+        "isOverTwoCasualties": false,
+        "isHazmat": false,
+        "incidentLocationCategory": "C"
+    },
+    {
+        "opis": "Zapalenie się silnika windy towarowej na szczycie szybu w magazynie.",
+        "isFire": true,
+        "isOverSecondFloor": true,
+        "isOverTwoCasualties": false,
+        "isHazmat": true,
+        "incidentLocationCategory": "C"
+    },
+    {
+        "opis": "Ogień na taśmie produkcyjnej w piekarni przemysłowej na 2. piętrze (wysoki parter + piętro).",
+        "isFire": true,
+        "isOverSecondFloor": true,
+        "isOverTwoCasualties": false,
+        "isHazmat": false,
+        "incidentLocationCategory": "C"
+    },
+    {
+        "opis": "Pożar w laboratorium badawczym na 5. piętrze parku technologicznego.",
+        "isFire": true,
+        "isOverSecondFloor": true,
+        "isOverTwoCasualties": false,
+        "isHazmat": true,
+        "incidentLocationCategory": "C"
+    },
+    {
+        "opis": "Płonie wózek akumulatorowy w strefie ładowania na 3. poziomie magazynu.",
+        "isFire": true,
+        "isOverSecondFloor": true,
+        "isOverTwoCasualties": false,
+        "isHazmat": true,
+        "incidentLocationCategory": "C"
+    },
+    {
+        "opis": "Pożar pokrycia dachowego hali przemysłowej podczas prac remontowych.",
+        "isFire": true,
+        "isOverSecondFloor": true,
+        "isOverTwoCasualties": false,
+        "isHazmat": true,
+        "incidentLocationCategory": "C"
+    },
+    {
+        "opis": "Pożar samochodu osobowego na pasie awaryjnym autostrady, ogień wychodzi spod maski.",
+        "isFire": true,
+        "isOverSecondFloor": false,
+        "isOverTwoCasualties": false,
+        "isHazmat": false,
+        "incidentLocationCategory": "B"
+    },
+    {
+        "opis": "Płonie stóg siana na polu uprawnym, zagrożenie dla pobliskiego lasu.",
+        "isFire": true,
+        "isOverSecondFloor": false,
+        "isOverTwoCasualties": false,
+        "isHazmat": false,
+        "incidentLocationCategory": "B"
+    },
+    {
+        "opis": "Cysterna z paliwem przewróciła się do rowu i zajęła ogniem.",
+        "isFire": true,
+        "isOverSecondFloor": false,
+        "isOverTwoCasualties": false,
+        "isHazmat": true,
+        "incidentLocationCategory": "B"
+    },
+    {
+        "opis": "Pożar poszycia leśnego na powierzchni około 20 arów.",
+        "isFire": true,
+        "isOverSecondFloor": false,
+        "isOverTwoCasualties": false,
+        "isHazmat": false,
+        "incidentLocationCategory": "B"
+    },
+    {
+        "opis": "Kombajn rolniczy zapalił się podczas prac żniwnych.",
+        "isFire": true,
+        "isOverSecondFloor": false,
+        "isOverTwoCasualties": false,
+        "isHazmat": false,
+        "incidentLocationCategory": "B"
+    },
+    {
+        "opis": "Pożar naczepy ciężarówki przewożącej materiały budowlane na parkingu leśnym.",
+        "isFire": true,
+        "isOverSecondFloor": false,
+        "isOverTwoCasualties": false,
+        "isHazmat": false,
+        "incidentLocationCategory": "B"
+    },
+    {
+        "opis": "Płonie nielegalne składowisko opon w lesie, gęsty czarny dym.",
+        "isFire": true,
+        "isOverSecondFloor": false,
+        "isOverTwoCasualties": false,
+        "isHazmat": true,
+        "incidentLocationCategory": "B"
+    },
+    {
+        "opis": "Pożar silnika w autobusie podmiejskim, pasażerowie opuścili pojazd.",
+        "isFire": true,
+        "isOverSecondFloor": false,
+        "isOverTwoCasualties": false,
+        "isHazmat": false,
+        "incidentLocationCategory": "B"
+    },
+    {
+        "opis": "Zapalenie się suchej trawy na łące, ogień zbliża się do drogi.",
+        "isFire": true,
+        "isOverSecondFloor": false,
+        "isOverTwoCasualties": false,
+        "isHazmat": false,
+        "incidentLocationCategory": "B"
+    },
+    {
+        "opis": "Samochód dostawczy przewożący farby i rozpuszczalniki w ogniu.",
+        "isFire": true,
+        "isOverSecondFloor": false,
+        "isOverTwoCasualties": false,
+        "isHazmat": true,
+        "incidentLocationCategory": "B"
+    },
+    {
+        "opis": "Pożar ciągnika rolniczego w sadzie.",
+        "isFire": true,
+        "isOverSecondFloor": false,
+        "isOverTwoCasualties": false,
+        "isHazmat": false,
+        "incidentLocationCategory": "B"
+    },
+    {
+        "opis": "Płonie bateria w samochodzie elektrycznym zaparkowanym przy lesie.",
+        "isFire": true,
+        "isOverSecondFloor": false,
+        "isOverTwoCasualties": false,
+        "isHazmat": true,
+        "incidentLocationCategory": "B"
+    },
+    {
+        "opis": "Torfowisko dymi, widoczne zarzewia ognia na dużej powierzchni.",
+        "isFire": true,
+        "isOverSecondFloor": false,
+        "isOverTwoCasualties": false,
+        "isHazmat": false,
+        "incidentLocationCategory": "B"
+    },
+    {
+        "opis": "Pożar motocykla po zderzeniu z dzikim zwierzęciem.",
+        "isFire": true,
+        "isOverSecondFloor": false,
+        "isOverTwoCasualties": false,
+        "isHazmat": false,
+        "incidentLocationCategory": "B"
+    },
+    {
+        "opis": "Płonie sterta gałęzi i odpadów zielonych na terenie ogródków działkowych.",
+        "isFire": true,
+        "isOverSecondFloor": false,
+        "isOverTwoCasualties": false,
+        "isHazmat": false,
+        "incidentLocationCategory": "B"
+    },
+    {
+        "opis": "Wypalanie traw wymknęło się spod kontroli, zagrożone ule.",
+        "isFire": true,
+        "isOverSecondFloor": false,
+        "isOverTwoCasualties": false,
+        "isHazmat": false,
+        "incidentLocationCategory": "B"
+    },
+    {
+        "opis": "Pożar maszyny leśnej (harwestera) podczas wycinki.",
+        "isFire": true,
+        "isOverSecondFloor": false,
+        "isOverTwoCasualties": false,
+        "isHazmat": true,
+        "incidentLocationCategory": "B"
+    },
+    {
+        "opis": "Płonie samochód kempingowy na dzikim postoju.",
+        "isFire": true,
+        "isOverSecondFloor": false,
+        "isOverTwoCasualties": false,
+        "isHazmat": false,
+        "incidentLocationCategory": "B"
+    },
+    {
+        "opis": "Pożar przyczepy rolniczej ze zbożem na drodze gruntowej.",
+        "isFire": true,
+        "isOverSecondFloor": false,
+        "isOverTwoCasualties": false,
+        "isHazmat": false,
+        "incidentLocationCategory": "B"
+    },
+    {
+        "opis": "Zapalenie się poszycia od uderzenia pioruna w samotne drzewo.",
+        "isFire": true,
+        "isOverSecondFloor": false,
+        "isOverTwoCasualties": false,
+        "isHazmat": false,
+        "incidentLocationCategory": "B"
+    },
+    {
+        "opis": "Pożar w kuchni na parterze domu jednorodzinnego, zapalił się olej na patelni.",
+        "isFire": true,
+        "isOverSecondFloor": false,
+        "isOverTwoCasualties": false,
+        "isHazmat": false,
+        "incidentLocationCategory": "A"
+    },
+    {
+        "opis": "Gęsty dym wydobywający się z piwnicy bloku mieszkalnego.",
+        "isFire": true,
+        "isOverSecondFloor": false,
+        "isOverTwoCasualties": false,
+        "isHazmat": false,
+        "incidentLocationCategory": "A"
+    },
+    {
+        "opis": "Pożar w pracowni chemicznej w szkole podstawowej, palą się odczynniki.",
+        "isFire": true,
+        "isOverSecondFloor": false,
+        "isOverTwoCasualties": false,
+        "isHazmat": true,
+        "incidentLocationCategory": "A"
+    },
+    {
+        "opis": "Płonie sadza w kominie domu jednorodzinnego, ryzyko pęknięcia przewodu kominowego.",
+        "isFire": true,
+        "isOverSecondFloor": false,
+        "isOverTwoCasualties": false,
+        "isHazmat": false,
+        "incidentLocationCategory": "A"
+    },
+    {
+        "opis": "Pożar śmietnika wewnątrz wiaty przylegającej do supermarketu.",
+        "isFire": true,
+        "isOverSecondFloor": false,
+        "isOverTwoCasualties": false,
+        "isHazmat": false,
+        "incidentLocationCategory": "A"
+    },
+    {
+        "opis": "Wybuch i pożar butli z gazem w domku letniskowym.",
+        "isFire": true,
+        "isOverSecondFloor": false,
+        "isOverTwoCasualties": false,
+        "isHazmat": true,
+        "incidentLocationCategory": "A"
+    },
+    {
+        "opis": "Zapalenie się dekoracji w kościele od świec, ogień przy ołtarzu.",
+        "isFire": true,
+        "isOverSecondFloor": false,
+        "isOverTwoCasualties": false,
+        "isHazmat": false,
+        "incidentLocationCategory": "A"
+    },
+    {
+        "opis": "Pożar w garażu podziemnym budynku biurowego, płonie samochód.",
+        "isFire": true,
+        "isOverSecondFloor": false,
+        "isOverTwoCasualties": false,
+        "isHazmat": true,
+        "incidentLocationCategory": "A"
+    },
+    {
+        "opis": "Ogień w szatni sali gimnastycznej, palą się ławki i ubrania.",
+        "isFire": true,
+        "isOverSecondFloor": false,
+        "isOverTwoCasualties": false,
+        "isHazmat": false,
+        "incidentLocationCategory": "A"
+    },
+    {
+        "opis": "Pożar rozdzielni elektrycznej na parterze przychodni lekarskiej.",
+        "isFire": true,
+        "isOverSecondFloor": false,
+        "isOverTwoCasualties": false,
+        "isHazmat": false,
+        "incidentLocationCategory": "A"
+    },
+    {
+        "opis": "Zapaliła się bateria hulajnogi elektrycznej ładowanej w korytarzu bloku.",
+        "isFire": true,
+        "isOverSecondFloor": false,
+        "isOverTwoCasualties": false,
+        "isHazmat": true,
+        "incidentLocationCategory": "A"
+    },
+    {
+        "opis": "Pożar w magazynku środków czystości w hotelu, silny zapach chemikaliów.",
+        "isFire": true,
+        "isOverSecondFloor": false,
+        "isOverTwoCasualties": false,
+        "isHazmat": true,
+        "incidentLocationCategory": "A"
+    },
+    {
+        "opis": "Płonie pustostan przy głównej ulicy, ogień na parterze.",
+        "isFire": true,
+        "isOverSecondFloor": false,
+        "isOverTwoCasualties": false,
+        "isHazmat": false,
+        "incidentLocationCategory": "A"
+    },
+    {
+        "opis": "Pożar pieca w piekarni, zadymienie na sali sprzedaży.",
+        "isFire": true,
+        "isOverSecondFloor": false,
+        "isOverTwoCasualties": false,
+        "isHazmat": false,
+        "incidentLocationCategory": "A"
+    },
+    {
+        "opis": "Zapalenie się materaca w mieszkaniu na pierwszym piętrze.",
+        "isFire": true,
+        "isOverSecondFloor": false,
+        "isOverTwoCasualties": false,
+        "isHazmat": false,
+        "incidentLocationCategory": "A"
+    },
+    {
+        "opis": "Pożar w archiwum urzędu gminy w piwnicy, palą się dokumenty.",
+        "isFire": true,
+        "isOverSecondFloor": false,
+        "isOverTwoCasualties": false,
+        "isHazmat": false,
+        "incidentLocationCategory": "A"
+    },
+    {
+        "opis": "Ogień w salonie fryzjerskim, palą się lakiery i kosmetyki.",
+        "isFire": true,
+        "isOverSecondFloor": false,
+        "isOverTwoCasualties": false,
+        "isHazmat": true,
+        "incidentLocationCategory": "A"
+    },
+    {
+        "opis": "Pożar sauny w obiekcie sportowym (basenie).",
+        "isFire": true,
+        "isOverSecondFloor": false,
+        "isOverTwoCasualties": false,
+        "isHazmat": false,
+        "incidentLocationCategory": "A"
+    },
+    {
+        "opis": "Zapalenie się kotłowni olejowej w domu wielorodzinnym.",
+        "isFire": true,
+        "isOverSecondFloor": false,
+        "isOverTwoCasualties": false,
+        "isHazmat": true,
+        "incidentLocationCategory": "A"
+    },
+    {
+        "opis": "Pożar w budce gastronomicznej typu kebab, nieszczelna instalacja gazowa.",
+        "isFire": true,
+        "isOverSecondFloor": false,
+        "isOverTwoCasualties": false,
+        "isHazmat": true,
+        "incidentLocationCategory": "A"
+    },
+    {
+        "opis": "Pożar w hali magazynowej, palą się drewniane palety i opakowania tekturowe.",
+        "isFire": true,
+        "isOverSecondFloor": false,
+        "isOverTwoCasualties": false,
+        "isHazmat": false,
+        "incidentLocationCategory": "C"
+    },
+    {
+        "opis": "Zapłon oparów w lakierni zakładu meblarskiego, ogień na stanowisku natryskowym.",
+        "isFire": true,
+        "isOverSecondFloor": false,
+        "isOverTwoCasualties": false,
+        "isHazmat": true,
+        "incidentLocationCategory": "C"
+    },
+    {
+        "opis": "Pożar wózka widłowego z napędem LPG wewnątrz hali produkcyjnej.",
+        "isFire": true,
+        "isOverSecondFloor": false,
+        "isOverTwoCasualties": false,
+        "isHazmat": true,
+        "incidentLocationCategory": "C"
+    },
+    {
+        "opis": "Płonie taśmociąg w sortowni odpadów komunalnych.",
+        "isFire": true,
+        "isOverSecondFloor": false,
+        "isOverTwoCasualties": false,
+        "isHazmat": true,
+        "incidentLocationCategory": "C"
+    },
+    {
+        "opis": "Ogień w stolarni, zapalił się system odciągu trocin.",
+        "isFire": true,
+        "isOverSecondFloor": false,
+        "isOverTwoCasualties": false,
+        "isHazmat": false,
+        "incidentLocationCategory": "C"
+    },
+    {
+        "opis": "Pożar zbiornika z olejem technologicznym w hartowni metali.",
+        "isFire": true,
+        "isOverSecondFloor": false,
+        "isOverTwoCasualties": false,
+        "isHazmat": true,
+        "incidentLocationCategory": "C"
+    },
+    {
+        "opis": "Dym wydobywający się z silosu zbożowego, podejrzenie pożaru wewnątrz.",
+        "isFire": true,
+        "isOverSecondFloor": false,
+        "isOverTwoCasualties": false,
+        "isHazmat": false,
+        "incidentLocationCategory": "C"
+    },
+    {
+        "opis": "Pożar maszyny drukarskiej w drukarni wielkoformatowej, palą się farby.",
+        "isFire": true,
+        "isOverSecondFloor": false,
+        "isOverTwoCasualties": false,
+        "isHazmat": true,
+        "incidentLocationCategory": "C"
+    },
+    {
+        "opis": "Zapalenie się sterty opon w magazynie wulkanizacyjnym, silne zadymienie.",
+        "isFire": true,
+        "isOverSecondFloor": false,
+        "isOverTwoCasualties": false,
+        "isHazmat": true,
+        "incidentLocationCategory": "C"
+    },
+    {
+        "opis": "Pożar w rozdzielni elektrycznej niskiego napięcia na terenie zakładu produkcyjnego.",
+        "isFire": true,
+        "isOverSecondFloor": false,
+        "isOverTwoCasualties": false,
+        "isHazmat": false,
+        "incidentLocationCategory": "C"
+    },
+    {
+        "opis": "Wyciek i zapłon amoniaku w maszynowni chłodni przemysłowej.",
+        "isFire": true,
+        "isOverSecondFloor": false,
+        "isOverTwoCasualties": false,
+        "isHazmat": true,
+        "incidentLocationCategory": "C"
+    },
+    {
+        "opis": "Pożar suszarni drewna w tartaku.",
+        "isFire": true,
+        "isOverSecondFloor": false,
+        "isOverTwoCasualties": false,
+        "isHazmat": false,
+        "incidentLocationCategory": "C"
+    },
+    {
+        "opis": "Płonie kontener z odpadami budowlanymi przy hali montażowej.",
+        "isFire": true,
+        "isOverSecondFloor": false,
+        "isOverTwoCasualties": false,
+        "isHazmat": false,
+        "incidentLocationCategory": "C"
+    },
+    {
+        "opis": "Pożar w akumulatorowni, palą się baterie trakcyjne do wózków.",
+        "isFire": true,
+        "isOverSecondFloor": false,
+        "isOverTwoCasualties": false,
+        "isHazmat": true,
+        "incidentLocationCategory": "C"
+    },
+    {
+        "opis": "Ogień na linii produkcyjnej tekstyliów, zapaliły się bele materiału.",
+        "isFire": true,
+        "isOverSecondFloor": false,
+        "isOverTwoCasualties": false,
+        "isHazmat": false,
+        "incidentLocationCategory": "C"
+    },
+    {
+        "opis": "Pożar wtryskarki tworzyw sztucznych, topiący się plastik.",
+        "isFire": true,
+        "isOverSecondFloor": false,
+        "isOverTwoCasualties": false,
+        "isHazmat": true,
+        "incidentLocationCategory": "C"
+    },
+    {
+        "opis": "Zapalenie się oleju we frytkownicy przemysłowej w zakładzie przetwórstwa spożywczego.",
+        "isFire": true,
+        "isOverSecondFloor": false,
+        "isOverTwoCasualties": false,
+        "isHazmat": false,
+        "incidentLocationCategory": "C"
+    },
+    {
+        "opis": "Pożar podczas prac spawalniczych w warsztacie konstrukcji stalowych.",
+        "isFire": true,
+        "isOverSecondFloor": false,
+        "isOverTwoCasualties": false,
+        "isHazmat": false,
+        "incidentLocationCategory": "C"
+    },
+    {
+        "opis": "Płonie magazyn środków ochrony roślin, ryzyko skażenia.",
+        "isFire": true,
+        "isOverSecondFloor": false,
+        "isOverTwoCasualties": false,
+        "isHazmat": true,
+        "incidentLocationCategory": "C"
+    },
+    {
+        "opis": "Pożar stacji transformatorowej zasilającej fabrykę.",
+        "isFire": true,
+        "isOverSecondFloor": false,
+        "isOverTwoCasualties": false,
+        "isHazmat": true,
+        "incidentLocationCategory": "C"
+    },
+    {
+        "opis": "Zderzenie dwóch samochodów osobowych na skrzyżowaniu, brak osób zakleszczonych.",
+        "isFire": false,
+        "isOverSecondFloor": false,
+        "isOverTwoCasualties": false,
+        "isHazmat": false,
+        "incidentLocationCategory": "B"
+    },
+    {
+        "opis": "Pęknięta rura wodociągowa, zalana piwnica w domu jednorodzinnym.",
+        "isFire": false,
+        "isOverSecondFloor": false,
+        "isOverTwoCasualties": false,
+        "isHazmat": false,
+        "incidentLocationCategory": "A"
+    },
+    {
+        "opis": "Powalone drzewo całkowicie blokuje drogę powiatową.",
+        "isFire": false,
+        "isOverSecondFloor": false,
+        "isOverTwoCasualties": false,
+        "isHazmat": false,
+        "incidentLocationCategory": "B"
+    },
+    {
+        "opis": "Awaria windy w bloku mieszkalnym, jedna osoba uwięziona między piętrami.",
+        "isFire": false,
+        "isOverSecondFloor": false,
+        "isOverTwoCasualties": false,
+        "isHazmat": false,
+        "incidentLocationCategory": "A"
+    },
+    {
+        "opis": "Pracownik ma zakleszczoną dłoń w taśmociągu sortowniczym.",
+        "isFire": false,
+        "isOverSecondFloor": false,
+        "isOverTwoCasualties": false,
+        "isHazmat": false,
+        "incidentLocationCategory": "C"
+    },
+    {
+        "opis": "Sarna zaklinowała się w metalowym ogrodzeniu posesji.",
+        "isFire": false,
+        "isOverSecondFloor": false,
+        "isOverTwoCasualties": false,
+        "isHazmat": false,
+        "incidentLocationCategory": "B"
+    },
+    {
+        "opis": "Pomoc Policji w otwarciu mieszkania na parterze, podejrzenie zgonu.",
+        "isFire": false,
+        "isOverSecondFloor": false,
+        "isOverTwoCasualties": false,
+        "isHazmat": false,
+        "incidentLocationCategory": "A"
+    },
+    {
+        "opis": "Zalanie hali magazynowej wodą deszczową przez nieszczelny dach.",
+        "isFire": false,
+        "isOverSecondFloor": false,
+        "isOverTwoCasualties": false,
+        "isHazmat": false,
+        "incidentLocationCategory": "C"
+    },
+    {
+        "opis": "Samochód dostawczy wpadł do rowu, leży na boku, kierowca bez obrażeń.",
+        "isFire": false,
+        "isOverSecondFloor": false,
+        "isOverTwoCasualties": false,
+        "isHazmat": false,
+        "incidentLocationCategory": "B"
+    },
+    {
+        "opis": "Usunięcie gniazda os z wejścia do przedszkola.",
+        "isFire": false,
+        "isOverSecondFloor": false,
+        "isOverTwoCasualties": false,
+        "isHazmat": false,
+        "incidentLocationCategory": "A"
+    },
+    {
+        "opis": "Zerwany baner reklamowy zwisa nad chodnikiem, zagrożenie dla przechodniów.",
+        "isFire": false,
+        "isOverSecondFloor": false,
+        "isOverTwoCasualties": false,
+        "isHazmat": false,
+        "incidentLocationCategory": "A"
+    },
+    {
+        "opis": "Kolizja wózka widłowego z regałem, naruszona konstrukcja magazynowa.",
+        "isFire": false,
+        "isOverSecondFloor": false,
+        "isOverTwoCasualties": false,
+        "isHazmat": false,
+        "incidentLocationCategory": "C"
+    },
+    {
+        "opis": "Konar drzewa spadł na zaparkowany samochód, brak osób w środku.",
+        "isFire": false,
+        "isOverSecondFloor": false,
+        "isOverTwoCasualties": false,
+        "isHazmat": false,
+        "incidentLocationCategory": "A"
+    },
+    {
+        "opis": "Pomoc ZRM w zniesieniu pacjenta z otyłością do karetki.",
+        "isFire": false,
+        "isOverSecondFloor": false,
+        "isOverTwoCasualties": false,
+        "isHazmat": false,
+        "incidentLocationCategory": "A"
+    },
+    {
+        "opis": "Błoto naniesione na jezdnię z pola stwarza zagrożenie poślizgu.",
+        "isFire": false,
+        "isOverSecondFloor": false,
+        "isOverTwoCasualties": false,
+        "isHazmat": false,
+        "incidentLocationCategory": "B"
+    },
+    {
+        "opis": "Kot wszedł do rynny budynku gospodarczego i nie może wyjść.",
+        "isFire": false,
+        "isOverSecondFloor": false,
+        "isOverTwoCasualties": false,
+        "isHazmat": false,
+        "incidentLocationCategory": "A"
+    },
+    {
+        "opis": "Awaria bramy wjazdowej do zakładu przemysłowego, element grozi upadkiem.",
+        "isFire": false,
+        "isOverSecondFloor": false,
+        "isOverTwoCasualties": false,
+        "isHazmat": false,
+        "incidentLocationCategory": "C"
+    },
+    {
+        "opis": "Woda wdziera się do garażu podziemnego z niedrożnej studzienki.",
+        "isFire": false,
+        "isOverSecondFloor": false,
+        "isOverTwoCasualties": false,
+        "isHazmat": false,
+        "incidentLocationCategory": "A"
+    },
+    {
+        "opis": "Rowerzysta przewrócił się na ścieżce w lesie, uraz kończyny dolnej.",
+        "isFire": false,
+        "isOverSecondFloor": false,
+        "isOverTwoCasualties": false,
+        "isHazmat": false,
+        "incidentLocationCategory": "B"
+    },
+    {
+        "opis": "Zabezpieczenie lądowiska dla śmigłowca LPR na boisku szkolnym.",
+        "isFire": false,
+        "isOverSecondFloor": false,
+        "isOverTwoCasualties": false,
+        "isHazmat": false,
+        "incidentLocationCategory": "A"
+    },
+    {
+        "opis": "Wyciek kwasu solnego z pękniętego zbiornika typu mauzer na hali magazynowej.",
+        "isFire": false,
+        "isOverSecondFloor": false,
+        "isOverTwoCasualties": false,
+        "isHazmat": true,
+        "incidentLocationCategory": "C"
+    },
+    {
+        "opis": "Rozszczelnienie rurociągu z amoniakiem w zakładzie przetwórstwa mięsnego.",
+        "isFire": false,
+        "isOverSecondFloor": false,
+        "isOverTwoCasualties": false,
+        "isHazmat": true,
+        "incidentLocationCategory": "C"
+    },
+    {
+        "opis": "Wyczuwalny zapach gazu na klatce schodowej bloku mieszkalnego, parter.",
+        "isFire": false,
+        "isOverSecondFloor": false,
+        "isOverTwoCasualties": false,
+        "isHazmat": true,
+        "incidentLocationCategory": "A"
+    },
+    {
+        "opis": "Wyciek oleju napędowego z rozerwanego zbiornika ciężarówki po wjechaniu do rowu.",
+        "isFire": false,
+        "isOverSecondFloor": false,
+        "isOverTwoCasualties": false,
+        "isHazmat": true,
+        "incidentLocationCategory": "B"
+    },
+    {
+        "opis": "Rozbity termometr rtęciowy w sali lekcyjnej szkoły podstawowej.",
+        "isFire": false,
+        "isOverSecondFloor": false,
+        "isOverTwoCasualties": false,
+        "isHazmat": true,
+        "incidentLocationCategory": "A"
+    },
+    {
+        "opis": "Znaleziono porzucone beczki z nieznaną substancją w lesie, widać wyciek.",
+        "isFire": false,
+        "isOverSecondFloor": false,
+        "isOverTwoCasualties": false,
+        "isHazmat": true,
+        "incidentLocationCategory": "B"
+    },
+    {
+        "opis": "Uszkodzenie gazociągu średniego ciśnienia przez koparkę podczas prac ziemnych.",
+        "isFire": false,
+        "isOverSecondFloor": false,
+        "isOverTwoCasualties": false,
+        "isHazmat": true,
+        "incidentLocationCategory": "A"
+    },
+    {
+        "opis": "Włączenie się czujki tlenku węgla w łazience, jedna osoba uskarża się na ból głowy.",
+        "isFire": false,
+        "isOverSecondFloor": false,
+        "isOverTwoCasualties": false,
+        "isHazmat": true,
+        "incidentLocationCategory": "A"
+    },
+    {
+        "opis": "Plama substancji ropopochodnej na rzece ciągnąca się na długości 500 metrów.",
+        "isFire": false,
+        "isOverSecondFloor": false,
+        "isOverTwoCasualties": false,
+        "isHazmat": true,
+        "incidentLocationCategory": "B"
+    },
+    {
+        "opis": "Rozpylenie nieznanej substancji drażniącej (gaz pieprzowy) na korytarzu szkoły.",
+        "isFire": false,
+        "isOverSecondFloor": false,
+        "isOverTwoCasualties": false,
+        "isHazmat": true,
+        "incidentLocationCategory": "A"
+    },
+    {
+        "opis": "Wyciek elektrolitu z uszkodzonej baterii wózka widłowego w centrum logistycznym.",
+        "isFire": false,
+        "isOverSecondFloor": false,
+        "isOverTwoCasualties": false,
+        "isHazmat": true,
+        "incidentLocationCategory": "C"
+    },
+    {
+        "opis": "Opary chloru w pomieszczeniu technicznym basenu, awaria dozownika.",
+        "isFire": false,
+        "isOverSecondFloor": false,
+        "isOverTwoCasualties": false,
+        "isHazmat": true,
+        "incidentLocationCategory": "A"
+    },
+    {
+        "opis": "Przewrócony opryskiwacz rolniczy na polu, wyciek środków ochrony roślin do gleby.",
+        "isFire": false,
+        "isOverSecondFloor": false,
+        "isOverTwoCasualties": false,
+        "isHazmat": true,
+        "incidentLocationCategory": "B"
+    },
+    {
+        "opis": "Włączenie się monitoringu radiacyjnego na bramie wjazdowej skupu złomu.",
+        "isFire": false,
+        "isOverSecondFloor": false,
+        "isOverTwoCasualties": false,
+        "isHazmat": true,
+        "incidentLocationCategory": "C"
+    },
+    {
+        "opis": "Zmieszanie dwóch środków czystości w toalecie publicznej, silne wydzielanie oparów.",
+        "isFire": false,
+        "isOverSecondFloor": false,
+        "isOverTwoCasualties": false,
+        "isHazmat": true,
+        "incidentLocationCategory": "A"
+    },
+    {
+        "opis": "Rozszczelnienie butli z gazem propan-butan w kuchni domowej, brak zapłonu.",
+        "isFire": false,
+        "isOverSecondFloor": false,
+        "isOverTwoCasualties": false,
+        "isHazmat": true,
+        "incidentLocationCategory": "A"
+    },
+    {
+        "opis": "Wyciek rozpuszczalników z beczki uszkodzonej przez wózek w lakierni.",
+        "isFire": false,
+        "isOverSecondFloor": false,
+        "isOverTwoCasualties": false,
+        "isHazmat": true,
+        "incidentLocationCategory": "C"
+    },
+    {
+        "opis": "Otrzymanie przesyłki z nieznanym białym proszkiem w urzędzie gminy.",
+        "isFire": false,
+        "isOverSecondFloor": false,
+        "isOverTwoCasualties": false,
+        "isHazmat": true,
+        "incidentLocationCategory": "A"
+    },
+    {
+        "opis": "Wyciek oleju hydraulicznego z prasy przemysłowej do studzienki kanalizacyjnej.",
+        "isFire": false,
+        "isOverSecondFloor": false,
+        "isOverTwoCasualties": false,
+        "isHazmat": true,
+        "incidentLocationCategory": "C"
+    },
+    {
+        "opis": "Awaria instalacji przesyłowej na stacji paliw, wyciek benzyny na podjazd.",
+        "isFire": false,
+        "isOverSecondFloor": false,
+        "isOverTwoCasualties": false,
+        "isHazmat": true,
+        "incidentLocationCategory": "A"
+    },
+    {
+        "opis": "Karambol na autostradzie, zderzenie 5 samochodów osobowych, 6 osób poszkodowanych.",
+        "isFire": false,
+        "isOverSecondFloor": false,
+        "isOverTwoCasualties": true,
+        "isHazmat": false,
+        "incidentLocationCategory": "B"
+    },
+    {
+        "opis": "Autobus rejsowy wpadł do rowu, kilkunastu pasażerów z potłuczeniami.",
+        "isFire": false,
+        "isOverSecondFloor": false,
+        "isOverTwoCasualties": true,
+        "isHazmat": false,
+        "incidentLocationCategory": "B"
+    },
+    {
+        "opis": "Zawalenie się trybuny na wiejskim boisku sportowym, wielu rannych.",
+        "isFire": false,
+        "isOverSecondFloor": false,
+        "isOverTwoCasualties": true,
+        "isHazmat": false,
+        "incidentLocationCategory": "A"
+    },
+    {
+        "opis": "Samochód osobowy wjechał w grupę pieszych na przystanku, 4 osoby leżące.",
+        "isFire": false,
+        "isOverSecondFloor": false,
+        "isOverTwoCasualties": true,
+        "isHazmat": false,
+        "incidentLocationCategory": "B"
+    },
+    {
+        "opis": "Masowe zasłabnięcia na weselu w domu ludowym, podejrzenie zatrucia pokarmowego u 15 osób.",
+        "isFire": false,
+        "isOverSecondFloor": false,
+        "isOverTwoCasualties": true,
+        "isHazmat": false,
+        "incidentLocationCategory": "A"
+    },
+    {
+        "opis": "Zderzenie pociągu z busem pracowniczym na niestrzeżonym przejeździe, 5 osób ciężko rannych.",
+        "isFire": false,
+        "isOverSecondFloor": false,
+        "isOverTwoCasualties": true,
+        "isHazmat": false,
+        "incidentLocationCategory": "B"
+    },
+    {
+        "opis": "Przewrócenie się rusztowania przy ścianie hali magazynowej, 3 pracowników spadło z wysokości.",
+        "isFire": false,
+        "isOverSecondFloor": false,
+        "isOverTwoCasualties": true,
+        "isHazmat": false,
+        "incidentLocationCategory": "C"
+    },
+    {
+        "opis": "Piorun uderzył w drzewo, pod którym chroniła się grupa turystów, 4 osoby porażone.",
+        "isFire": false,
+        "isOverSecondFloor": false,
+        "isOverTwoCasualties": true,
+        "isHazmat": false,
+        "incidentLocationCategory": "B"
+    },
+    {
+        "opis": "Oberwanie się sufitu podwieszanego w sali gimnastycznej szkoły, poszkodowana grupa dzieci.",
+        "isFire": false,
+        "isOverSecondFloor": false,
+        "isOverTwoCasualties": true,
+        "isHazmat": false,
+        "incidentLocationCategory": "A"
+    },
+    {
+        "opis": "Czołowe zderzenie dwóch samochodów osobowych, w każdym komplet pasażerów, wszyscy zakleszczeni.",
+        "isFire": false,
+        "isOverSecondFloor": false,
+        "isOverTwoCasualties": true,
+        "isHazmat": false,
+        "incidentLocationCategory": "B"
+    },
+    {
+        "opis": "Wybuch paniki na koncercie plenerowym, wiele osób podeptanych przy barierkach.",
+        "isFire": false,
+        "isOverSecondFloor": false,
+        "isOverTwoCasualties": true,
+        "isHazmat": false,
+        "incidentLocationCategory": "A"
+    },
+    {
+        "opis": "Zawalenie się regałów wysokiego składowania, przygniecionych 3 magazynierów.",
+        "isFire": false,
+        "isOverSecondFloor": false,
+        "isOverTwoCasualties": true,
+        "isHazmat": false,
+        "incidentLocationCategory": "C"
+    },
+    {
+        "opis": "Silny podmuch wiatru przewrócił dmuchany zamek, 5 dzieci rannych.",
+        "isFire": false,
+        "isOverSecondFloor": false,
+        "isOverTwoCasualties": true,
+        "isHazmat": false,
+        "incidentLocationCategory": "A"
+    },
+    {
+        "opis": "Samochód dostawczy potrącił grupę kolarzy na drodze wojewódzkiej, 3 osoby nieprzytomne.",
+        "isFire": false,
+        "isOverSecondFloor": false,
+        "isOverTwoCasualties": true,
+        "isHazmat": false,
+        "incidentLocationCategory": "B"
+    },
+    {
+        "opis": "Wywrócenie się łodzi motorowej na jeziorze, 4 osoby w wodzie, w tym dzieci.",
+        "isFire": false,
+        "isOverSecondFloor": false,
+        "isOverTwoCasualties": true,
+        "isHazmat": false,
+        "incidentLocationCategory": "B"
+    },
+    {
+        "opis": "Bójka z udziałem kilkunastu osób pod dyskoteką, liczne obrażenia ciała.",
+        "isFire": false,
+        "isOverSecondFloor": false,
+        "isOverTwoCasualties": true,
+        "isHazmat": false,
+        "incidentLocationCategory": "A"
+    },
+    {
+        "opis": "Zerwanie się liny windy towarowej, w kabinie przebywało 3 pracowników.",
+        "isFire": false,
+        "isOverSecondFloor": false,
+        "isOverTwoCasualties": true,
+        "isHazmat": false,
+        "incidentLocationCategory": "C"
+    },
+    {
+        "opis": "Drzewo spadło na namiot na polu kempingowym, w środku 4-osobowa rodzina.",
+        "isFire": false,
+        "isOverSecondFloor": false,
+        "isOverTwoCasualties": true,
+        "isHazmat": false,
+        "incidentLocationCategory": "B"
+    },
+    {
+        "opis": "Awaria schodów ruchomych w galerii handlowej, upadek dużej grupy ludzi.",
+        "isFire": false,
+        "isOverSecondFloor": false,
+        "isOverTwoCasualties": true,
+        "isHazmat": false,
+        "incidentLocationCategory": "A"
+    },
+    {
+        "opis": "Zerwanie balkonu na parterze starej kamienicy, na którym stało 5 osób.",
+        "isFire": false,
+        "isOverSecondFloor": false,
+        "isOverTwoCasualties": true,
+        "isHazmat": false,
+        "incidentLocationCategory": "A"
+    },
+    {
+        "opis": "Rozszczelnienie instalacji z chlorem na basenie miejskim, duszności zgłasza grupa 15 dzieci.",
+        "isFire": false,
+        "isOverSecondFloor": false,
+        "isOverTwoCasualties": true,
+        "isHazmat": true,
+        "incidentLocationCategory": "A"
+    },
+    {
+        "opis": "Rozpylenie gazu pieprzowego w zatłoczonym korytarzu szkolnym, panika i duszności u wielu uczniów.",
+        "isFire": false,
+        "isOverSecondFloor": false,
+        "isOverTwoCasualties": true,
+        "isHazmat": true,
+        "incidentLocationCategory": "A"
+    },
+    {
+        "opis": "Masowe zatrucie tlenkiem węgla w kościele podczas nabożeństwa, 8 osób zemdlało.",
+        "isFire": false,
+        "isOverSecondFloor": false,
+        "isOverTwoCasualties": true,
+        "isHazmat": true,
+        "incidentLocationCategory": "A"
+    },
+    {
+        "opis": "Wypadek cysterny z kwasem siarkowym, wyciek na jezdnię, opary podrażniły kierowców stojących w korku.",
+        "isFire": false,
+        "isOverSecondFloor": false,
+        "isOverTwoCasualties": true,
+        "isHazmat": true,
+        "incidentLocationCategory": "B"
+    },
+    {
+        "opis": "Awaria instalacji amoniakalnej w chłodni zakładu mięsnego, ewakuacja hali, 4 pracowników podtrutych.",
+        "isFire": false,
+        "isOverSecondFloor": false,
+        "isOverTwoCasualties": true,
+        "isHazmat": true,
+        "incidentLocationCategory": "C"
+    },
+    {
+        "opis": "Zasłabnięcie 3 pracowników w studzience kanalizacyjnej, obecność siarkowodoru.",
+        "isFire": false,
+        "isOverSecondFloor": false,
+        "isOverTwoCasualties": true,
+        "isHazmat": true,
+        "incidentLocationCategory": "A"
+    },
+    {
+        "opis": "Wiatr zniósł oprysk chemiczny z pola na grupę rowerzystów, objawy zatrucia u 5 osób.",
+        "isFire": false,
+        "isOverSecondFloor": false,
+        "isOverTwoCasualties": true,
+        "isHazmat": true,
+        "incidentLocationCategory": "B"
+    },
+    {
+        "opis": "Pęknięcie rury z gazem ziemnym przy przedszkolu, dzieci skarżą się na bóle głowy i nudności.",
+        "isFire": false,
+        "isOverSecondFloor": false,
+        "isOverTwoCasualties": true,
+        "isHazmat": true,
+        "incidentLocationCategory": "A"
+    },
+    {
+        "opis": "Zderzenie busa z ciężarówką przewożącą rozpuszczalniki, pasażerowie busa oblani substancją drażniącą.",
+        "isFire": false,
+        "isOverSecondFloor": false,
+        "isOverTwoCasualties": true,
+        "isHazmat": true,
+        "incidentLocationCategory": "B"
+    },
+    {
+        "opis": "Zatrucie spalinami z agregatu prądotwórczego w namiocie handlowym, poszkodowana obsługa stoisk.",
+        "isFire": false,
+        "isOverSecondFloor": false,
+        "isOverTwoCasualties": true,
+        "isHazmat": true,
+        "incidentLocationCategory": "A"
+    },
+    {
+        "opis": "Wylanie nieznanej substancji w dyskotece, ewakuacja 200 osób, liczne przypadki omdleń.",
+        "isFire": false,
+        "isOverSecondFloor": false,
+        "isOverTwoCasualties": true,
+        "isHazmat": true,
+        "incidentLocationCategory": "A"
+    },
+    {
+        "opis": "Rozszczelnienie beczki z pestycydami w magazynie rolniczym, 3 magazynierów nieprzytomnych.",
+        "isFire": false,
+        "isOverSecondFloor": false,
+        "isOverTwoCasualties": true,
+        "isHazmat": true,
+        "incidentLocationCategory": "C"
+    },
+    {
+        "opis": "Zatrucie pokarmowe oparami środka czyszczącego w wentylacji biurowca, cały parter ewakuowany.",
+        "isFire": false,
+        "isOverSecondFloor": false,
+        "isOverTwoCasualties": true,
+        "isHazmat": true,
+        "incidentLocationCategory": "A"
+    },
+    {
+        "opis": "Uszkodzenie pojemnika z formaliną w prosektorium szpitala, personel medyczny z objawami duszności.",
+        "isFire": false,
+        "isOverSecondFloor": false,
+        "isOverTwoCasualties": true,
+        "isHazmat": true,
+        "incidentLocationCategory": "A"
+    },
+    {
+        "opis": "Wyciek paliwa lotniczego na płycie lotniska, opary dostały się do autobusu dowożącego pasażerów.",
+        "isFire": false,
+        "isOverSecondFloor": false,
+        "isOverTwoCasualties": true,
+        "isHazmat": true,
+        "incidentLocationCategory": "C"
+    },
+    {
+        "opis": "Zatrucie gazami fermentacyjnymi w silosie na kiszonkę, rolnik i dwie osoby ratujące wpadły do środka.",
+        "isFire": false,
+        "isOverSecondFloor": false,
+        "isOverTwoCasualties": true,
+        "isHazmat": true,
+        "incidentLocationCategory": "B"
+    },
+    {
+        "opis": "Wybuch opony w maszynie budowlanej, która uszkodziła zbiornik z chemikaliami, 4 robotników poparzonych chemicznie.",
+        "isFire": false,
+        "isOverSecondFloor": false,
+        "isOverTwoCasualties": true,
+        "isHazmat": true,
+        "incidentLocationCategory": "C"
+    },
+    {
+        "opis": "Zatrucie chlorem na myjni samochodowej, awaria systemu dozowania, klienci i obsługa poszkodowani.",
+        "isFire": false,
+        "isOverSecondFloor": false,
+        "isOverTwoCasualties": true,
+        "isHazmat": true,
+        "incidentLocationCategory": "A"
+    },
+    {
+        "opis": "Otwarcie przesyłki kurierskiej z uszkodzonymi fiolkami laboratoryjnymi, duszności u pracowników sortowni.",
+        "isFire": false,
+        "isOverSecondFloor": false,
+        "isOverTwoCasualties": true,
+        "isHazmat": true,
+        "incidentLocationCategory": "C"
+    },
+    {
+        "opis": "Złe stężenie środków do dezynfekcji wody w aquaparku, liczne podrażnienia skóry i oczu u kąpiących się.",
+        "isFire": false,
+        "isOverSecondFloor": false,
+        "isOverTwoCasualties": true,
+        "isHazmat": true,
+        "incidentLocationCategory": "A"
+    },
+    {
+        "opis": "Zacięcie się windy między 7 a 8 piętrem w wieżowcu, jedna osoba w środku.",
+        "isFire": false,
+        "isOverSecondFloor": true,
+        "isOverTwoCasualties": false,
+        "isHazmat": false,
+        "incidentLocationCategory": "A"
+    },
+    {
+        "opis": "Kot utknął na dachu 4-piętrowej kamienicy i nie może zejść.",
+        "isFire": false,
+        "isOverSecondFloor": true,
+        "isOverTwoCasualties": false,
+        "isHazmat": false,
+        "incidentLocationCategory": "A"
+    },
+    {
+        "opis": "Operator żurawia wieżowego zasłabł w kabinie na wysokości 30 metrów.",
+        "isFire": false,
+        "isOverSecondFloor": true,
+        "isOverTwoCasualties": false,
+        "isHazmat": false,
+        "incidentLocationCategory": "C"
+    },
+    {
+        "opis": "Oderwany fragment gzymsu na 5 piętrze grozi upadkiem na chodnik.",
+        "isFire": false,
+        "isOverSecondFloor": true,
+        "isOverTwoCasualties": false,
+        "isHazmat": false,
+        "incidentLocationCategory": "A"
+    },
+    {
+        "opis": "Pomoc ZRM w transporcie pacjenta leżącego z 4 piętra, brak windy.",
+        "isFire": false,
+        "isOverSecondFloor": true,
+        "isOverTwoCasualties": false,
+        "isHazmat": false,
+        "incidentLocationCategory": "A"
+    },
+    {
+        "opis": "Dziecko zamknęło się na balkonie na 6 piętrze, rodzice są w mieszkaniu.",
+        "isFire": false,
+        "isOverSecondFloor": true,
+        "isOverTwoCasualties": false,
+        "isHazmat": false,
+        "incidentLocationCategory": "A"
+    },
+    {
+        "opis": "Zwisająca blacha z dachu kościoła po wichurze, duża wysokość.",
+        "isFire": false,
+        "isOverSecondFloor": true,
+        "isOverTwoCasualties": false,
+        "isHazmat": false,
+        "incidentLocationCategory": "A"
+    },
+    {
+        "opis": "Pracownik firmy sprzątającej uwięziony na platformie wiszącej na 12 piętrze biurowca.",
+        "isFire": false,
+        "isOverSecondFloor": true,
+        "isOverTwoCasualties": false,
+        "isHazmat": false,
+        "incidentLocationCategory": "A"
+    },
+    {
+        "opis": "Pęknięta rura z wodą na 9 piętrze, zalewa mieszkania poniżej.",
+        "isFire": false,
+        "isOverSecondFloor": true,
+        "isOverTwoCasualties": false,
+        "isHazmat": false,
+        "incidentLocationCategory": "A"
+    },
+    {
+        "opis": "Próba samobójcza, osoba siedzi na krawędzi dachu bloku 10-piętrowego.",
+        "isFire": false,
+        "isOverSecondFloor": true,
+        "isOverTwoCasualties": false,
+        "isHazmat": false,
+        "incidentLocationCategory": "A"
+    },
+    {
+        "opis": "Gniazdo szerszeni w oknie dachowym na 3 piętrze domu wielorodzinnego.",
+        "isFire": false,
+        "isOverSecondFloor": true,
+        "isOverTwoCasualties": false,
+        "isHazmat": false,
+        "incidentLocationCategory": "A"
+    },
+    {
+        "opis": "Wypadek na budowie, robotnik spadł z rusztowania na poziomie 4 piętra, przytomny.",
+        "isFire": false,
+        "isOverSecondFloor": true,
+        "isOverTwoCasualties": false,
+        "isHazmat": false,
+        "incidentLocationCategory": "C"
+    },
+    {
+        "opis": "Technik utknął na szczycie silosu zbożowego z powodu awarii drabiny.",
+        "isFire": false,
+        "isOverSecondFloor": true,
+        "isOverTwoCasualties": false,
+        "isHazmat": false,
+        "incidentLocationCategory": "C"
+    },
+    {
+        "opis": "Otwarcie mieszkania na prośbę policji, 7 piętro, brak kontaktu z lokatorem.",
+        "isFire": false,
+        "isOverSecondFloor": true,
+        "isOverTwoCasualties": false,
+        "isHazmat": false,
+        "incidentLocationCategory": "A"
+    },
+    {
+        "opis": "Drzewo oparło się o budynek, konary wybiły szybę na 3 piętrze.",
+        "isFire": false,
+        "isOverSecondFloor": true,
+        "isOverTwoCasualties": false,
+        "isHazmat": false,
+        "incidentLocationCategory": "B"
+    },
+    {
+        "opis": "Antena satelitarna zerwała się z mocowania na 11 piętrze i wisi na kablu.",
+        "isFire": false,
+        "isOverSecondFloor": true,
+        "isOverTwoCasualties": false,
+        "isHazmat": false,
+        "incidentLocationCategory": "A"
+    },
+    {
+        "opis": "Ptak zaplątany w linki na dachu hali sportowej (wysokość 4 piętra).",
+        "isFire": false,
+        "isOverSecondFloor": true,
+        "isOverTwoCasualties": false,
+        "isHazmat": false,
+        "incidentLocationCategory": "A"
+    },
+    {
+        "opis": "Zalanie serwerowni na ostatnim piętrze biurowca przez nieszczelny dach.",
+        "isFire": false,
+        "isOverSecondFloor": true,
+        "isOverTwoCasualties": false,
+        "isHazmat": false,
+        "incidentLocationCategory": "A"
+    },
+    {
+        "opis": "Pracownik zasłabł na dachu hali magazynowej podczas odśnieżania.",
+        "isFire": false,
+        "isOverSecondFloor": true,
+        "isOverTwoCasualties": false,
+        "isHazmat": false,
+        "incidentLocationCategory": "C"
+    },
+    {
+        "opis": "Zerwany baner reklamowy na elewacji centrum handlowego na wysokości 3 piętra.",
+        "isFire": false,
+        "isOverSecondFloor": true,
+        "isOverTwoCasualties": false,
+        "isHazmat": false,
+        "incidentLocationCategory": "A"
+    },
+    {
+        "opis": "Rozszczelnienie instalacji z amoniakiem w chłodni wentylatorowej na dachu supermarketu (wysokość 3 piętra).",
+        "isFire": false,
+        "isOverSecondFloor": true,
+        "isOverTwoCasualties": false,
+        "isHazmat": true,
+        "incidentLocationCategory": "A"
+    },
+    {
+        "opis": "Wyczuwalny silny zapach gazu na klatce schodowej wieżowca, 8. piętro.",
+        "isFire": false,
+        "isOverSecondFloor": true,
+        "isOverTwoCasualties": false,
+        "isHazmat": true,
+        "incidentLocationCategory": "A"
+    },
+    {
+        "opis": "Rozlanie kwasu w pracowni chemicznej na 3. piętrze liceum, ewakuacja klasy.",
+        "isFire": false,
+        "isOverSecondFloor": true,
+        "isOverTwoCasualties": false,
+        "isHazmat": true,
+        "incidentLocationCategory": "A"
+    },
+    {
+        "opis": "Pracownik zasłabł od oparów podczas czyszczenia wnętrza silosu zbożowego (wysokość 20m).",
+        "isFire": false,
+        "isOverSecondFloor": true,
+        "isOverTwoCasualties": false,
+        "isHazmat": true,
+        "incidentLocationCategory": "C"
+    },
+    {
+        "opis": "Tlenek węgla w mieszkaniu na ostatnim piętrze kamienicy, jedna osoba podtruta.",
+        "isFire": false,
+        "isOverSecondFloor": true,
+        "isOverTwoCasualties": false,
+        "isHazmat": true,
+        "incidentLocationCategory": "A"
+    },
+    {
+        "opis": "Wyciek substancji żrącej z pękniętej rury technologicznej na estakadzie między halami (wysokość 10m).",
+        "isFire": false,
+        "isOverSecondFloor": true,
+        "isOverTwoCasualties": false,
+        "isHazmat": true,
+        "incidentLocationCategory": "C"
+    },
+    {
+        "opis": "Rozbicie słoika z formaliną w szpitalnym oddziale patomorfologii na 4. piętrze.",
+        "isFire": false,
+        "isOverSecondFloor": true,
+        "isOverTwoCasualties": false,
+        "isHazmat": true,
+        "incidentLocationCategory": "A"
+    },
+    {
+        "opis": "Mieszkaniec bloku na 6. piętrze zmieszał środki czystości, silne opary chloru w łazience.",
+        "isFire": false,
+        "isOverSecondFloor": true,
+        "isOverTwoCasualties": false,
+        "isHazmat": true,
+        "incidentLocationCategory": "A"
+    },
+    {
+        "opis": "Podejrzana przesyłka z wysypującym się proszkiem w biurze zarządu na 12. piętrze biurowca.",
+        "isFire": false,
+        "isOverSecondFloor": true,
+        "isOverTwoCasualties": false,
+        "isHazmat": true,
+        "incidentLocationCategory": "A"
+    },
+    {
+        "opis": "Wyciek paliwa z agregatu prądotwórczego umieszczonego na dachu galerii handlowej.",
+        "isFire": false,
+        "isOverSecondFloor": true,
+        "isOverTwoCasualties": false,
+        "isHazmat": true,
+        "incidentLocationCategory": "A"
+    },
+    {
+        "opis": "Operator żurawia zgłasza dziwny chemiczny zapach w kabinie na wysokości 40 metrów.",
+        "isFire": false,
+        "isOverSecondFloor": true,
+        "isOverTwoCasualties": false,
+        "isHazmat": true,
+        "incidentLocationCategory": "C"
+    },
+    {
+        "opis": "Rozszczelnienie butli z propan-butanem na balkonie mieszkania na 7. piętrze.",
+        "isFire": false,
+        "isOverSecondFloor": true,
+        "isOverTwoCasualties": false,
+        "isHazmat": true,
+        "incidentLocationCategory": "A"
+    },
+    {
+        "opis": "Rozpylenie gazu pieprzowego na dyskotece znajdującej się na 3. poziomie centrum rozrywki.",
+        "isFire": false,
+        "isOverSecondFloor": true,
+        "isOverTwoCasualties": false,
+        "isHazmat": true,
+        "incidentLocationCategory": "A"
+    },
+    {
+        "opis": "Wyciek oleju hydraulicznego z maszynowni windy na dachu 10-piętrowego bloku.",
+        "isFire": false,
+        "isOverSecondFloor": true,
+        "isOverTwoCasualties": false,
+        "isHazmat": true,
+        "incidentLocationCategory": "A"
+    },
+    {
+        "opis": "Awaria systemu klimatyzacji w biurowcu, pracownicy na 20. piętrze skarżą się na duszności (czynnik chłodniczy).",
+        "isFire": false,
+        "isOverSecondFloor": true,
+        "isOverTwoCasualties": false,
+        "isHazmat": true,
+        "incidentLocationCategory": "A"
+    },
+    {
+        "opis": "Technik serwisujący nadajniki GSM na kominie elektrociepłowni zgłasza wyciek elektrolitu z akumulatorów.",
+        "isFire": false,
+        "isOverSecondFloor": true,
+        "isOverTwoCasualties": false,
+        "isHazmat": true,
+        "incidentLocationCategory": "C"
+    },
+    {
+        "opis": "Uszkodzenie pojemnika z rtęcią w pracowni fizycznej uniwersytetu (3. piętro).",
+        "isFire": false,
+        "isOverSecondFloor": true,
+        "isOverTwoCasualties": false,
+        "isHazmat": true,
+        "incidentLocationCategory": "A"
+    },
+    {
+        "opis": "Wyciek rozpuszczalnika z beczki transportowanej windą towarową na 4. piętro magazynu wysokiego składowania.",
+        "isFire": false,
+        "isOverSecondFloor": true,
+        "isOverTwoCasualties": false,
+        "isHazmat": true,
+        "incidentLocationCategory": "C"
+    },
+    {
+        "opis": "Dymienie ze studzienki wentylacyjnej na dachu, zapach palonego plastiku i chemikaliów (brak ognia).",
+        "isFire": false,
+        "isOverSecondFloor": true,
+        "isOverTwoCasualties": false,
+        "isHazmat": true,
+        "incidentLocationCategory": "A"
+    },
+    {
+        "opis": "Zatrucie oparami farb podczas malowania klatki schodowej na ostatniej kondygnacji, malarz zasłabł.",
+        "isFire": false,
+        "isOverSecondFloor": true,
+        "isOverTwoCasualties": false,
+        "isHazmat": true,
+        "incidentLocationCategory": "A"
+    },
+    {
+        "opis": "Zerwanie się balkonu w starej kamienicy na 3. piętrze, na którym stały 4 osoby.",
+        "isFire": false,
+        "isOverSecondFloor": true,
+        "isOverTwoCasualties": true,
+        "isHazmat": false,
+        "incidentLocationCategory": "A"
+    },
+    {
+        "opis": "Awaria windy w biurowcu, kabina z 8 osobami spadła z poziomu 6. piętra do szybu (hamulce zadziałały gwałtownie).",
+        "isFire": false,
+        "isOverSecondFloor": true,
+        "isOverTwoCasualties": true,
+        "isHazmat": false,
+        "incidentLocationCategory": "A"
+    },
+    {
+        "opis": "Zawalenie się stropu podczas remontu na 4. piętrze, 3 robotników przysypanych gruzem.",
+        "isFire": false,
+        "isOverSecondFloor": true,
+        "isOverTwoCasualties": true,
+        "isHazmat": false,
+        "incidentLocationCategory": "A"
+    },
+    {
+        "opis": "Zerwanie liny podestu roboczego (gondoli) na 10. piętrze wieżowca, 3 osoby wiszą na zabezpieczeniach, są ranni.",
+        "isFire": false,
+        "isOverSecondFloor": true,
+        "isOverTwoCasualties": true,
+        "isHazmat": false,
+        "incidentLocationCategory": "C"
+    },
+    {
+        "opis": "Panika w klubie nocnym na ostatnim piętrze galerii handlowej, 5 osób stratowanych przy wyjściu.",
+        "isFire": false,
+        "isOverSecondFloor": true,
+        "isOverTwoCasualties": true,
+        "isHazmat": false,
+        "incidentLocationCategory": "A"
+    },
+    {
+        "opis": "Przewrócenie się ściany działowej w biurze na 5. piętrze, przygniecionych 3 pracowników.",
+        "isFire": false,
+        "isOverSecondFloor": true,
+        "isOverTwoCasualties": true,
+        "isHazmat": false,
+        "incidentLocationCategory": "A"
+    },
+    {
+        "opis": "Piorun uderzył w taras widokowy na dachu wieży, 4 osoby porażone/poparzone.",
+        "isFire": false,
+        "isOverSecondFloor": true,
+        "isOverTwoCasualties": true,
+        "isHazmat": false,
+        "incidentLocationCategory": "A"
+    },
+    {
+        "opis": "Zawalenie się regałów magazynowych na wysokiej antresoli (poziom +3), 3 magazynierów poszkodowanych.",
+        "isFire": false,
+        "isOverSecondFloor": true,
+        "isOverTwoCasualties": true,
+        "isHazmat": false,
+        "incidentLocationCategory": "C"
+    },
+    {
+        "opis": "Złamanie się pomostu technicznego wewnątrz wysokiego silosu, 3 techników spadło na dno.",
+        "isFire": false,
+        "isOverSecondFloor": true,
+        "isOverTwoCasualties": true,
+        "isHazmat": false,
+        "incidentLocationCategory": "C"
+    },
+    {
+        "opis": "Silny podmuch wiatru przewrócił rusztowanie przy bloku (sięgało 4. piętra), spadło 3 pracowników.",
+        "isFire": false,
+        "isOverSecondFloor": true,
+        "isOverTwoCasualties": true,
+        "isHazmat": false,
+        "incidentLocationCategory": "A"
+    },
+    {
+        "opis": "Masowe zasłabnięcia w sali konferencyjnej na 12. piętrze (awaria klimatyzacji, duchota), 6 osób wymaga pomocy.",
+        "isFire": false,
+        "isOverSecondFloor": true,
+        "isOverTwoCasualties": true,
+        "isHazmat": false,
+        "incidentLocationCategory": "A"
+    },
+    {
+        "opis": "Oberwanie się sufitu podwieszanego w auli wykładowej na 3. piętrze uczelni, ranna grupa studentów.",
+        "isFire": false,
+        "isOverSecondFloor": true,
+        "isOverTwoCasualties": true,
+        "isHazmat": false,
+        "incidentLocationCategory": "A"
+    },
+    {
+        "opis": "Zderzenie dwóch dźwigów towarowych na budowie wieżowca (poziom 15. piętra), ranni operatorzy i sygnalista.",
+        "isFire": false,
+        "isOverSecondFloor": true,
+        "isOverTwoCasualties": true,
+        "isHazmat": false,
+        "incidentLocationCategory": "C"
+    },
+    {
+        "opis": "Zawalenie się drewnianych schodów w kamienicy między 3. a 4. piętrem, spadła 3-osobowa rodzina.",
+        "isFire": false,
+        "isOverSecondFloor": true,
+        "isOverTwoCasualties": true,
+        "isHazmat": false,
+        "incidentLocationCategory": "A"
+    },
+    {
+        "opis": "Bójka z użyciem niebezpiecznych narzędzi na dachu bloku, 3 osoby z ranami kłutymi.",
+        "isFire": false,
+        "isOverSecondFloor": true,
+        "isOverTwoCasualties": true,
+        "isHazmat": false,
+        "incidentLocationCategory": "A"
+    },
+    {
+        "opis": "Wybuch instalacji sprężonego powietrza w hali produkcyjnej na poziomie antresoli, 4 osoby z urazami słuchu i ranam.",
+        "isFire": false,
+        "isOverSecondFloor": true,
+        "isOverTwoCasualties": true,
+        "isHazmat": false,
+        "incidentLocationCategory": "C"
+    },
+    {
+        "opis": "Awaria schodów ruchomych jadących na 3. piętro galerii, gwałtowne zatrzymanie, upadek grupy osób.",
+        "isFire": false,
+        "isOverSecondFloor": true,
+        "isOverTwoCasualties": true,
+        "isHazmat": false,
+        "incidentLocationCategory": "A"
+    },
+    {
+        "opis": "Obsunięcie się dachówki z dachu kościoła na rusztowanie poniżej, 3 rannych konserwatorów zabytków.",
+        "isFire": false,
+        "isOverSecondFloor": true,
+        "isOverTwoCasualties": true,
+        "isHazmat": false,
+        "incidentLocationCategory": "A"
+    },
+    {
+        "opis": "Uderzenie dźwigu HDS w okna biurowca na 3. piętrze, szkło raniło 3 pracowników biurowych.",
+        "isFire": false,
+        "isOverSecondFloor": true,
+        "isOverTwoCasualties": true,
+        "isHazmat": false,
+        "incidentLocationCategory": "A"
+    },
+    {
+        "opis": "Zatrucie pokarmowe na weselu odbywającym się w sali bankietowej na 5. piętrze hotelu, 10 osób z silnymi objawami.",
+        "isFire": false,
+        "isOverSecondFloor": true,
+        "isOverTwoCasualties": true,
+        "isHazmat": false,
+        "incidentLocationCategory": "A"
+    },
+    {
+        "opis": "Wyciek amoniaku z instalacji chłodniczej na dachu biurowca, opary dostały się do wentylacji, 5 osób podtrutych na ostatnim piętrze.",
+        "isFire": false,
+        "isOverSecondFloor": true,
+        "isOverTwoCasualties": true,
+        "isHazmat": true,
+        "incidentLocationCategory": "A"
+    },
+    {
+        "opis": "Masowe zatrucie tlenkiem węgla w bloku, nieszczelny pion kominowy, poszkodowane rodziny na 3, 4 i 5 piętrze (łącznie 7 osób).",
+        "isFire": false,
+        "isOverSecondFloor": true,
+        "isOverTwoCasualties": true,
+        "isHazmat": true,
+        "incidentLocationCategory": "A"
+    },
+    {
+        "opis": "Rozbicie butli z chlorem w laboratorium uczelnianym na 4. piętrze, ewakuacja piętra, 3 studentów z silnymi dusznościami.",
+        "isFire": false,
+        "isOverSecondFloor": true,
+        "isOverTwoCasualties": true,
+        "isHazmat": true,
+        "incidentLocationCategory": "A"
+    },
+    {
+        "opis": "Awaria systemu dozowania chemii na basenie hotelowym (zlokalizowanym na dachu), 6 kąpiących się osób z podrażnieniami dróg oddechowych.",
+        "isFire": false,
+        "isOverSecondFloor": true,
+        "isOverTwoCasualties": true,
+        "isHazmat": true,
+        "incidentLocationCategory": "A"
+    },
+    {
+        "opis": "Rozpylenie gazu pieprzowego na korytarzu szkoły na 3. piętrze, panika, 12 uczniów uskarża się na pieczenie oczu i duszności.",
+        "isFire": false,
+        "isOverSecondFloor": true,
+        "isOverTwoCasualties": true,
+        "isHazmat": true,
+        "incidentLocationCategory": "A"
+    },
+    {
+        "opis": "Zatrucie gazami fermentacyjnymi w górnej części silosu zbożowego, 3 pracowników nieprzytomnych na pomoście technicznym.",
+        "isFire": false,
+        "isOverSecondFloor": true,
+        "isOverTwoCasualties": true,
+        "isHazmat": true,
+        "incidentLocationCategory": "C"
+    },
+    {
+        "opis": "Opary rozpuszczalników w niewentylowanym pomieszczeniu na 20. piętrze budowanego wieżowca, 4 robotników zasłabło.",
+        "isFire": false,
+        "isOverSecondFloor": true,
+        "isOverTwoCasualties": true,
+        "isHazmat": true,
+        "incidentLocationCategory": "C"
+    },
+    {
+        "opis": "Rozszczelnienie instalacji gazowej w kamienicy na 3. piętrze, stężenie wybuchowe, 3 osoby podtrute gazem (brak zapłonu).",
+        "isFire": false,
+        "isOverSecondFloor": true,
+        "isOverTwoCasualties": true,
+        "isHazmat": true,
+        "incidentLocationCategory": "A"
+    },
+    {
+        "opis": "Pęknięcie rurociągu z kwasem solnym na estakadzie przemysłowej (wysokość 12m), chmura oparów poraziła 3 operatorów.",
+        "isFire": false,
+        "isOverSecondFloor": true,
+        "isOverTwoCasualties": true,
+        "isHazmat": true,
+        "incidentLocationCategory": "C"
+    },
+    {
+        "opis": "Masowe omdlenia pracowników call center na 15. piętrze, podejrzenie 'syndromu chorego budynku' lub awarii HVAC, 8 osób poszkodowanych.",
+        "isFire": false,
+        "isOverSecondFloor": true,
+        "isOverTwoCasualties": true,
+        "isHazmat": true,
+        "incidentLocationCategory": "A"
+    },
+    {
+        "opis": "Rozlanie nieznanej substancji żrącej na klatce schodowej bloku (pomiędzy 6 a 7 piętrem), opary podrażniły 4 mieszkańców.",
+        "isFire": false,
+        "isOverSecondFloor": true,
+        "isOverTwoCasualties": true,
+        "isHazmat": true,
+        "incidentLocationCategory": "A"
+    },
+    {
+        "opis": "Wyciek z baterii akumulatorów w serwerowni na poddaszu urzędu, 3 informatyków podtrutych oparami siarki.",
+        "isFire": false,
+        "isOverSecondFloor": true,
+        "isOverTwoCasualties": true,
+        "isHazmat": true,
+        "incidentLocationCategory": "A"
+    },
+    {
+        "opis": "Rozpylenie nieznanej substancji w klubie nocnym znajdującym się na 4. piętrze galerii, ewakuacja, 20 osób z nudnościami.",
+        "isFire": false,
+        "isOverSecondFloor": true,
+        "isOverTwoCasualties": true,
+        "isHazmat": true,
+        "incidentLocationCategory": "A"
+    },
+    {
+        "opis": "Zatrucie tlenkiem węgla w szatni siłowni na 3. piętrze (niesprawny piecyk gazowy), 3 osoby nieprzytomne.",
+        "isFire": false,
+        "isOverSecondFloor": true,
+        "isOverTwoCasualties": true,
+        "isHazmat": true,
+        "incidentLocationCategory": "A"
+    },
+    {
+        "opis": "Wyciek gazów medycznych w sali zabiegowej na 5. piętrze szpitala, 4 osoby z personelu zgłaszają zawroty głowy.",
+        "isFire": false,
+        "isOverSecondFloor": true,
+        "isOverTwoCasualties": true,
+        "isHazmat": true,
+        "incidentLocationCategory": "A"
+    },
+    {
+        "opis": "Opary z wanny galwanicznej na antresoli hali produkcyjnej, awaria odciągu, 5 pracowników z objawami zatrucia.",
+        "isFire": false,
+        "isOverSecondFloor": true,
+        "isOverTwoCasualties": true,
+        "isHazmat": true,
+        "incidentLocationCategory": "C"
+    },
+    {
+        "opis": "Zasysanie spalin z agregatu prądotwórczego przez czerpnię powietrza na 10. piętrze, podtrucie 6 pracowników biurowych.",
+        "isFire": false,
+        "isOverSecondFloor": true,
+        "isOverTwoCasualties": true,
+        "isHazmat": true,
+        "incidentLocationCategory": "A"
+    },
+    {
+        "opis": "Rozlanie stężonego środka do dezynfekcji w windzie towarowej na poziomie 8. piętra, 3 sprzątaczki z oparzeniami chemicznymi.",
+        "isFire": false,
+        "isOverSecondFloor": true,
+        "isOverTwoCasualties": true,
+        "isHazmat": true,
+        "incidentLocationCategory": "A"
+    },
+    {
+        "opis": "Otwarcie podejrzanej przesyłki w biurze zarządu na 12. piętrze, wysypał się proszek, 3 osoby izolowane z dusznościami.",
+        "isFire": false,
+        "isOverSecondFloor": true,
+        "isOverTwoCasualties": true,
+        "isHazmat": true,
+        "incidentLocationCategory": "A"
+    },
+    {
+        "opis": "Wyciek rtęci z rozbitego urządzenia pomiarowego w laboratorium na 3. piętrze, 4 laborantów uskarża się na złe samopoczucie.",
+        "isFire": false,
+        "isOverSecondFloor": true,
+        "isOverTwoCasualties": true,
+        "isHazmat": true,
+        "incidentLocationCategory": "A"
+    }
+]
