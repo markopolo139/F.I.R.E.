@@ -4,37 +4,33 @@ import re
 from datetime import datetime, timedelta
 import os
 
-# --- KONFIGURACJA PLIKÓW ---
 INPUT_JSONL = 'data/2_3_recommendation_results.jsonl'
-INPUT_SQL_STRUCTURE = 'data/0_3_data.sql'  # Twój plik źródłowy z insertami units/vehicles
+INPUT_SQL_STRUCTURE = 'data/0_3_data.sql'
 OUTPUT_SQL = 'generated_inserts.sql'
 
-# --- KONFIGURACJA CZASU (w sekundach) ---
-DEP_MIN = 120   # 2 minuty
-DEP_MODE = 270  # 4.5 minuty
-DEP_MAX = 600   # 10 minut
-ETA_VARIANCE = 0.1 # +/- 10%
+DEP_MIN = 120   # 2 min
+DEP_MODE = 270  # 4.5 min
+DEP_MAX = 600   # 10 min
+ETA_VARIANCE = 0.1
 
 def parse_sql_structure(filename):
     unit_map = {}
     vehicle_map = {}
 
     if not os.path.exists(filename):
-        print(f"BŁĄD: Nie znaleziono pliku {filename}")
+        print(f"ERROR: File {filename} not found")
         return {}, {}
 
     try:
         with open(filename, 'r', encoding='utf-8') as f:
             content = f.read()
 
-        # 1. Parsowanie Units
         unit_pattern = re.compile(r"\((\d+),\s*'([^']+)'")
         for match in unit_pattern.finditer(content):
             u_id = int(match.group(1))
             u_name = match.group(2)
             unit_map[u_name] = u_id
 
-        # 2. Parsowanie Vehicles
         vehicle_pattern = re.compile(r"\((\d+),\s*'.*?',\s*'.*?',\s*(\d+)\)")
         for match in vehicle_pattern.finditer(content):
             v_id = int(match.group(1))
@@ -43,11 +39,11 @@ def parse_sql_structure(filename):
                 vehicle_map[u_id] = []
             vehicle_map[u_id].append(v_id)
 
-        print(f"Załadowano strukturę: {len(unit_map)} jednostek, {sum(len(v) for v in vehicle_map.values())} pojazdów.")
+        print(f"Structure loaded: {len(unit_map)} units, {sum(len(v) for v in vehicle_map.values())} vehicles.")
         return unit_map, vehicle_map
 
     except Exception as e:
-        print(f"Błąd parsowania SQL: {e}")
+        print(f"SQL parsing error: {e}")
         return {}, {}
 
 def generate_random_departure_delay():
@@ -62,10 +58,9 @@ def main():
     unit_name_to_id, unit_id_to_vehicles = parse_sql_structure(INPUT_SQL_STRUCTURE)
 
     if not unit_name_to_id:
-        print("Brak mapowania jednostek. Upewnij się, że plik data.sql zawiera INSERT INTO unit...")
+        print("No unit mapping found. Ensure data.sql contains INSERT INTO unit...")
         return
 
-    # UWAGA: Jeśli w bazie masz już dane, zmień te liczniki na wyższe (np. 1000)
     incident_id_counter = 1
     deployment_id_counter = 1
     deployment_vehicle_id_counter = 1
@@ -73,7 +68,7 @@ def main():
     sql_statements = []
 
     if not os.path.exists(INPUT_JSONL):
-        print(f"Brak pliku {INPUT_JSONL}")
+        print(f"Missing file {INPUT_JSONL}")
         return
 
     try:
@@ -89,7 +84,6 @@ def main():
                 if entry.get('status') != 'SUCCESS':
                     continue
 
-                # 1. INCIDENT
                 try:
                     alert_time_str = entry['sent_at']
                     alert_time = datetime.fromisoformat(alert_time_str)
@@ -104,7 +98,6 @@ def main():
                 current_incident_id = incident_id_counter
                 incident_id_counter += 1
 
-                # 2. INCIDENT DEPLOYMENT
                 response_units = entry.get('response', [])
                 if not response_units: continue
 
@@ -126,7 +119,6 @@ def main():
                     current_deployment_id = deployment_id_counter
                     deployment_id_counter += 1
 
-                    # 3. INCIDENT DEPLOYMENT VEHICLES (TUTAJ ZMIANA NAZWY TABELI)
                     available_vehicles = unit_id_to_vehicles.get(u_id, [])
 
                     if available_vehicles:
@@ -140,7 +132,6 @@ def main():
                             base_eta = unit_data['estimatedTravelDurationInSeconds']
                             arrival_time = generate_arrival_time(departure_time, base_eta)
 
-                            # --- POPRAWKA: incident_deployment_vehicles ---
                             sql_statements.append(
                                 f"INSERT INTO incident_deployment_vehicles (id, incident_deployment_id, vehicle_id, arrival_time, departure_time) "
                                 f"VALUES ({deployment_vehicle_id_counter}, {current_deployment_id}, {v_id}, '{arrival_time}', '{departure_time}');"
@@ -148,13 +139,12 @@ def main():
                             deployment_vehicle_id_counter += 1
 
         with open(OUTPUT_SQL, 'w', encoding='utf-8') as f_out:
-            f_out.write("-- Wygenerowane dane testowe (poprawiona nazwa tabeli)\n")
             f_out.write("\n".join(sql_statements))
 
-        print(f"SUKCES! Wygenerowano {len(sql_statements)} zapytań SQL w pliku {OUTPUT_SQL}")
+        print(f"Successfully generated {len(sql_statements)} SQL statements in {OUTPUT_SQL}")
 
     except Exception as e:
-        print(f"Wystąpił błąd: {e}")
+        print(f"An error occurred: {e}")
 
 if __name__ == "__main__":
     main()

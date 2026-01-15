@@ -1,4 +1,3 @@
--- Wygenerowane dane testowe (poprawiona nazwa tabeli)
 INSERT INTO incident (id, is_false_alarm) VALUES (1, false);
 INSERT INTO incident_deployment (id, incident_id, unit_id, alert_time) VALUES (1, 1, 3, '2026-01-13 02:36:59.464471');
 INSERT INTO incident_deployment_vehicles (id, incident_deployment_id, vehicle_id, arrival_time, departure_time) VALUES (1, 1, 6, '2026-01-13 02:59:34.464471', '2026-01-13 02:42:08.464471');
