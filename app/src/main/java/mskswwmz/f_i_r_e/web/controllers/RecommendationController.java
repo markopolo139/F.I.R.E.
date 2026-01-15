@@ -9,6 +9,9 @@ import org.springframework.messaging.handler.annotation.MessageMapping;
 import org.springframework.messaging.handler.annotation.SendTo;
 import org.springframework.messaging.simp.SimpMessagingTemplate;
 import org.springframework.stereotype.Controller;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.ResponseBody;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -41,7 +44,17 @@ public class RecommendationController {
 
     @MessageMapping("/recommend")
     @SendTo("/topic/recommendation/final")
-    public List<ProcessedUnitModel> getUnitsRankingForReport(@Valid RawReportModel reportModel) {
+    public List<ProcessedUnitModel> getUnitsRankingForReportWebsocket(@Valid RawReportModel reportModel) {
+        return processRecommendation(reportModel);
+    }
+
+    @PostMapping("/api/recommend")
+    @ResponseBody
+    public List<ProcessedUnitModel> getUnitsRankingForReportHttp(@RequestBody @Valid RawReportModel reportModel) {
+        return processRecommendation(reportModel);
+    }
+
+    private List<ProcessedUnitModel> processRecommendation(RawReportModel reportModel) {
         RawReport report = ModelMapper.toRawReport(reportModel);
 
         RecommendationResult recommendationResult = recommendationInteractor.getUnitsRankingForReport(report);
