@@ -17,8 +17,6 @@ llm:
     url: ${LLM_API_URL}
 
 recommender:
-  ranking:
-    limit: 3
   additional:
     units:
       search:
@@ -27,6 +25,11 @@ recommender:
 cats:
   units:
     limit: 10
+
+units:
+  statistics:
+    departure:
+      time: 270 # 4.5 min
 
 ---
 # ==========================================

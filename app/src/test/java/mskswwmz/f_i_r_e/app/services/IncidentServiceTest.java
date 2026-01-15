@@ -55,7 +55,7 @@ class IncidentServiceTest {
         var stats = unit.getOrCreateStatistics();
         var timeSlot = TimeSlot.NIGHT;
 
-        var dispatchEstimation = stats.getOrCreateDispatchEstimation(timeSlot);
+        var dispatchEstimation = stats.getOrDefaultDispatchEstimation(timeSlot);
 
         assertEquals(227, dispatchEstimation.getSeconds());
         assertEquals(timeSlot, dispatchEstimation.getTimeSlot());

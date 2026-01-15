@@ -117,7 +117,7 @@ public class BrigadeEmergencyAssignmentRecommender {
 
     private long getTotalDuration(ProcessedUnit unit, TimeSlot timeSlot) {
         return unit.estimatedTravelDuration().getSeconds()
-                + unit.unitStatistics().getOrCreateDispatchEstimation(timeSlot).getSeconds();
+                + unit.unitStatistics().getOrDefaultDispatchEstimation(timeSlot).getSeconds();
     }
 
     private List<VehicleType> coveredRequirements(Collection<VehicleType> unitsVehicles, Collection<VehicleType> requiredTypes) {

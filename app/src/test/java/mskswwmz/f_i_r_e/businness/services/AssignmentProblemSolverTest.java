@@ -181,7 +181,7 @@ class AssignmentProblemSolverTest {
     private ProcessedUnit createProcessedUnit(Unit unit, Map<Integer, VehicleType> types, int travelSeconds, int dispatchSeconds) {
         UnitStatistics stats = mock(UnitStatistics.class);
         UnitStatisticsDispatchEstimation estimation = new UnitStatisticsDispatchEstimation(TimeSlot.DAY, dispatchSeconds);
-        lenient().when(stats.getOrCreateDispatchEstimation(any(TimeSlot.class))).thenReturn(estimation);
+        lenient().when(stats.getOrDefaultDispatchEstimation(any(TimeSlot.class))).thenReturn(estimation);
 
         return new ProcessedUnit(
                 unit,

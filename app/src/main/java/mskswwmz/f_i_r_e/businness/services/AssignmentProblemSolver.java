@@ -81,7 +81,7 @@ public class AssignmentProblemSolver {
 
                     if (unit.vehicleTypesWithVehicleId().values().stream().anyMatch(v -> v.name().startsWith(requiredType.name()))) {
                         long duration = unit.estimatedTravelDuration().getSeconds()
-                                + unit.unitStatistics().getOrCreateDispatchEstimation(timeSlot).getSeconds();
+                                + unit.unitStatistics().getOrDefaultDispatchEstimation(timeSlot).getSeconds();
                         costMatrix[i][j] = duration;
                     } else {
                         costMatrix[i][j] = COST_INF;
