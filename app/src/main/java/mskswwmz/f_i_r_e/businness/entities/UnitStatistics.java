@@ -19,11 +19,15 @@ public class UnitStatistics {
         return dispatchEstimations.stream()
                 .filter(de -> de.getTimeSlot() == timeSlot)
                 .findFirst()
-                .orElseGet(() -> new UnitStatisticsDispatchEstimation(timeSlot, BusinessProperties.getDefaultDepartureTimeSeconds()));
+                .orElseGet(() -> {
+                    val newDispatchEstimation = new UnitStatisticsDispatchEstimation(timeSlot, BusinessProperties.getDefaultDepartureTimeSeconds());
+                    dispatchEstimations.add(newDispatchEstimation);
+                    return newDispatchEstimation;
+                });
     }
 
     public void createDispatchEstimation(TimeSlot timeSlot, int estimatedSeconds) {
-        UnitStatisticsDispatchEstimation newDispatchEstimation = new UnitStatisticsDispatchEstimation(timeSlot, estimatedSeconds);
-        dispatchEstimations.add(newDispatchEstimation);
+        UnitStatisticsDispatchEstimation newDispatchEstimation = getOrDefaultDispatchEstimation(timeSlot);
+        newDispatchEstimation.setSeconds(estimatedSeconds);
     }
 }
