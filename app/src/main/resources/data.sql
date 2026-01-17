@@ -30,7 +30,7 @@ INSERT INTO unit (id, name, location, latitude, longitude) VALUES
 (28, 'OSP Radzyny', 'Główna 40, 64-530 Radzyny', 52.53968700000001, 16.5800571),
 (29, 'OSP Sokolniki Małe', 'Sokolniki Małe 9, 64-530 Sokolniki Małe', 52.5421706, 16.5139006),
 (30, 'OSP Jaryszewo', 'Jaryszewo 20, 64-520 Jaryszewo', 52.6821958, 16.6255246),
-(31, 'OSP Słopanowo', 'Słopganowo 8, 64-520 Słopanowo', 52.6830013, 16.534473),
+(31, 'OSP Słopanowo', 'Słopanowo 8, 64-520 Słopanowo', 52.6830013, 16.534473),
 (32, 'OSP Binino', 'Binino 38, 64-560 Binino', 52.6404783, 16.3861779),
 (33, 'OSP Bobulczyn', 'Bobulczyn 20, 64-560 Bobulczyn', 52.6704915, 16.3937126),
 (34, 'OSP Kluczewo', '21, Kluczewo, 64-560 Ostroróg, Polska', 52.64472259999999, 16.4689991),
