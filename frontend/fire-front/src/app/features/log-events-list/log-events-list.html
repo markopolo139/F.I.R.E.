@@ -1,0 +1,10 @@
+<h2>Log events</h2>
+<div class="log-events-list">
+  @if (logEvents()) {
+    @for (logEvent of logEvents(); track $index) {
+      <span>
+              {{ logEvent.data | json }}
+      </span>
+    }
+  }
+</div>
