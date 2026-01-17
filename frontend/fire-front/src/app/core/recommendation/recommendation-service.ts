@@ -4,6 +4,7 @@ import {BehaviorSubject} from 'rxjs';
 import {Client, IMessage} from '@stomp/stompjs';
 import {ProcessedUnit} from './ProcessedUnit';
 import {toSignal} from '@angular/core/rxjs-interop';
+import {LogEvent} from './LogEvent';
 
 @Injectable({
   providedIn: 'root',
@@ -12,7 +13,11 @@ export class RecommendationService {
   private stompClient: Client;
   private unitsSubject = new BehaviorSubject<ProcessedUnit[]>([]);
 
-  public units = toSignal(this.unitsSubject)
+  public units = toSignal(this.unitsSubject);
+
+  private logEventsSubject = new BehaviorSubject<LogEvent[]>([]);
+
+  public logEvents = toSignal(this.logEventsSubject);
 
   constructor() {
     this.stompClient = new Client({
@@ -28,14 +33,17 @@ export class RecommendationService {
 
       this.stompClient.subscribe('/topic/recommendation', (message: IMessage) => {
         const newUnits = JSON.parse(message.body);
-        console.log(message.body)
         this.appendUnits(newUnits);
       });
 
       this.stompClient.subscribe('/topic/recommendation/final', (message: IMessage) => {
         console.log('Final recommendation received');
         this.unitsSubject.next(JSON.parse(message.body));
-        console.log(message.body);
+      });
+
+      this.stompClient.subscribe('/topic/recommender-logs', (message: IMessage) => {
+        console.log("Intermediate step")
+        this.deconstructLogData(JSON.parse(message.body));
       });
     };
 
@@ -44,6 +52,7 @@ export class RecommendationService {
 
   public requestRecommendation(reportData: any) {
     this.unitsSubject.next([]);
+    this.logEventsSubject.next([]);
 
     this.stompClient.publish({
       destination: '/app/recommend',
@@ -54,6 +63,106 @@ export class RecommendationService {
   private appendUnits(newUnits: ProcessedUnit[]) {
     const currentUnits = this.unitsSubject.getValue();
     this.unitsSubject.next([...currentUnits, ...newUnits]);
+  }
+
+  private deconstructLogData(json: any): void {
+    const logEvent = json.message;
+    const currentLogEvents = this.logEventsSubject.getValue();
+    switch (logEvent) {
+      case 'Raw Report':
+        console.log(json.rawReport);
+
+        this.logEventsSubject.next([
+          ...currentLogEvents,
+          {
+            type: "RawReport",
+            data: json.rawReport
+          }
+        ]);
+        break;
+
+      case 'Units With Estimated Travel Time':
+        const units = json.units.map((unit: any) => unit.name);
+        console.log(units);
+
+        this.logEventsSubject.next([
+          ...currentLogEvents,
+          {
+            type: "UnitsWithEstimatedTravelTime",
+            data: units
+          }
+        ]);
+        break;
+
+      case 'Processed Units':
+        const processedUnits: any[] = json.processedUnits;
+        const unitsWithTimes = processedUnits.map((pu: any) => ({
+          name: pu.unit.name,
+          estimatedTravelDuration: pu.estimatedTravelDuration
+        }));
+        console.log(unitsWithTimes);
+
+        this.logEventsSubject.next([
+          ...currentLogEvents,
+          {
+            type: "ProcessedUnits",
+            data: unitsWithTimes
+          }
+        ]);
+        break;
+
+      case 'Processed Report':
+        console.log(json.processedReport.classificationResult);
+        this.logEventsSubject.next([
+          ...currentLogEvents,
+          {
+            type: "ProcessedReport",
+            data: json.processedReport.classificationResult
+          }
+        ]);
+        break;
+
+      case 'Required Vehicle Types':
+        console.log(json.requiredVehicleTypes);
+        this.logEventsSubject.next([
+          ...currentLogEvents,
+          {
+            type: "RequiredVehicleTypes",
+            data: json.requiredVehicleTypes
+          }
+        ]);
+        break;
+
+      case 'Additional Units With Estimated Travel Time':
+        const additionalUnits = json.units.map((unit: any) => unit.name);
+        console.log(additionalUnits);
+
+        this.logEventsSubject.next([
+          ...currentLogEvents,
+          {
+            type: "AdditionalUnitsWithEstimatedTravelTime",
+            data: additionalUnits
+          }
+        ]);
+        break;
+
+      case 'Additional Processed Units':
+        const additionalProcessedUnits: any[] = json.processedUnits;
+        const additionalUnitsWithTimes = additionalProcessedUnits.map((pu: any) => ({
+          name: pu.unit.name,
+          estimatedTravelDuration: pu.estimatedTravelDuration
+        }));
+        console.log(additionalUnitsWithTimes);
+
+        this.logEventsSubject.next([
+          ...currentLogEvents,
+          {
+            type: "AdditionalProcessedUnits",
+            data: additionalUnitsWithTimes
+          }
+        ]);
+        break;
+    }
   }
 
 }

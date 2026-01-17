@@ -53,7 +53,11 @@ public class RecommendationInteractor {
             String location, List<VehicleType> notCoveredVehicleTypes, int offset, LocalTime reportTime
     ) {
         val unitsWithEstimatedTravelTime = computedArrivalTimeSystem.getUnitsWithEstimatedTravelDurationMap(location, offset);
+        log.info(Markers.append("units", unitsWithEstimatedTravelTime.keySet())
+                .and(Markers.append("estimatedTravelTimes", unitsWithEstimatedTravelTime.values()))
+                .and(FRONTEND_PUSH), "Additional Units With Estimated Travel Time");
         val processedUnits = processedUnitService.getProcessedUnits(unitsWithEstimatedTravelTime);
+        log.info(Markers.append("processedUnits", processedUnits).and(FRONTEND_PUSH), "Additional Processed Units");
 
         return recommender.getUnitsRankingForReport(
                 notCoveredVehicleTypes, processedUnits, TimeSlot.fromTime(reportTime), false

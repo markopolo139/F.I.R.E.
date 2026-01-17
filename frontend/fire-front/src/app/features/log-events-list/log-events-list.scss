@@ -1,0 +1,12 @@
+:host {
+  display: flex;
+  flex-direction: column;
+  padding: 1rem;
+  gap: 1rem;
+}
+
+.log-events-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
