@@ -8,5 +8,18 @@
 .log-events-list {
   display: flex;
   flex-direction: column;
+  overflow: auto;
   gap: 0.5rem;
+
+  &__item {
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+    padding: 0.1rem;
+
+    div {
+      display: flex;
+      align-items: center;
+    }
+  }
 }

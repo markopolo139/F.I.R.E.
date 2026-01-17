@@ -1,11 +1,17 @@
 import {Component, input} from '@angular/core';
 import {LogEvent} from '../../core/recommendation/LogEvent';
-import {JsonPipe} from '@angular/common';
+import {DurationPipe} from '../../shared/duration-pipe';
+import {MatIcon} from '@angular/material/icon';
+import {MatTooltip} from '@angular/material/tooltip';
+import {MatDivider} from '@angular/material/list';
 
 @Component({
   selector: 'ff-log-events-list',
   imports: [
-    JsonPipe
+    DurationPipe,
+    MatIcon,
+    MatTooltip,
+    MatDivider
   ],
   templateUrl: './log-events-list.html',
   styleUrl: './log-events-list.scss',
