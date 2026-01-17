@@ -8,6 +8,31 @@
 header {
   padding: 1rem;
   flex: 0 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #2c3e50;
+  color: white;
+}
+
+.timer-container {
+  display: flex;
+  align-items: center;
+  font-size: 1.5rem;
+  padding: 0.3rem 1rem;
+  border-radius: 4px;
+  transition: all 0.3s ease;
+}
+
+.timer-container.active {
+  color: #f1c40f;
+  box-shadow: 0 0 10px rgba(241, 196, 15, 0.5);
+}
+
+.time-value {
+  min-width: 80px;
+  display: inline-block;
+  text-align: right;
 }
 
 main {

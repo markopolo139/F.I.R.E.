@@ -1,6 +1,6 @@
-import {Injectable} from '@angular/core';
+import {computed, Injectable, signal} from '@angular/core';
 import SockJS from 'sockjs-client/dist/sockjs';
-import {BehaviorSubject} from 'rxjs';
+import {BehaviorSubject, interval, Subscription} from 'rxjs';
 import {Client, IMessage} from '@stomp/stompjs';
 import {ProcessedUnit} from './ProcessedUnit';
 import {toSignal} from '@angular/core/rxjs-interop';
@@ -18,6 +18,14 @@ export class RecommendationService {
   private logEventsSubject = new BehaviorSubject<LogEvent[]>([]);
 
   public logEvents = toSignal(this.logEventsSubject);
+
+  private startTime: number | null = null;
+  private timerSubscription?: Subscription;
+
+  public recommendationTime = signal<number>(0);
+  public isProcessing = signal<boolean>(false);
+
+  public formattedTime = computed(() => (this.recommendationTime() / 1000).toFixed(2) + 's');
 
   constructor() {
     this.stompClient = new Client({
@@ -37,6 +45,7 @@ export class RecommendationService {
       });
 
       this.stompClient.subscribe('/topic/recommendation/final', (message: IMessage) => {
+        this.stopTimer();
         console.log('Final recommendation received');
         this.unitsSubject.next(JSON.parse(message.body));
       });
@@ -53,6 +62,7 @@ export class RecommendationService {
   public requestRecommendation(reportData: any) {
     this.unitsSubject.next([]);
     this.logEventsSubject.next([]);
+    this.startTimer();
 
     this.stompClient.publish({
       destination: '/app/recommend',
@@ -63,6 +73,27 @@ export class RecommendationService {
   private appendUnits(newUnits: ProcessedUnit[]) {
     const currentUnits = this.unitsSubject.getValue();
     this.unitsSubject.next([...currentUnits, ...newUnits]);
+  }
+
+  private startTimer() {
+    this.stopTimer();
+    this.isProcessing.set(true);
+    this.startTime = performance.now();
+
+    this.timerSubscription = interval(50).subscribe(() => {
+      if (this.startTime) {
+        this.recommendationTime.set(Math.round(performance.now() - this.startTime));
+      }
+    });
+  }
+
+  private stopTimer() {
+    this.timerSubscription?.unsubscribe();
+    this.isProcessing.set(false);
+
+    if (this.startTime) {
+      this.recommendationTime.set(Math.round(performance.now() - this.startTime));
+    }
   }
 
   private deconstructLogData(json: any): void {
