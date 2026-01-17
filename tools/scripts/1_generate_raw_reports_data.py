@@ -1,14 +1,13 @@
 import pandas as pd
 import json
+import os
 from itertools import cycle
 
-with open('data/0_1_descriptions.json', 'r', encoding='utf-8') as f:
-    descriptions_data = json.load(f)
+DESCRIPTIONS_FILE = 'data/0_1_descriptions.json'
+STREETS_FILE = 'data/0_1_streets.csv'
+OUTPUT_FILE = 'data/1_2_generated_reports.csv'
 
-streets_df = pd.read_csv('data/0_1_streets.csv', encoding='utf-8')
-
-descriptions_list = [item['opis'] for item in descriptions_data]
-desc_cycle = cycle(descriptions_list)
+SHUFFLE_DATA = True
 
 def create_address(row):
     street = str(row['Street Name']).strip()
@@ -16,23 +15,55 @@ def create_address(row):
     gmina = str(row['Gmina']).strip()
     return f"ul. {street}, {city}, {gmina}"
 
-target_count = 1000
-streets_subset = streets_df.iloc[:target_count].copy()
+def main():
+    if not os.path.exists(DESCRIPTIONS_FILE):
+        print(f"ERROR: File {DESCRIPTIONS_FILE} not found")
+        return
 
-result_data = []
+    if not os.path.exists(STREETS_FILE):
+        print(f"ERROR: File {STREETS_FILE} not found")
+        return
 
-for index, row in streets_subset.iterrows():
-    description = next(desc_cycle)
-    address_str = create_address(row)
+    try:
+        with open(DESCRIPTIONS_FILE, 'r', encoding='utf-8') as f:
+            descriptions_data = json.load(f)
+    except Exception as e:
+        print(f"Error loading JSON: {e}")
+        return
 
-    result_data.append({
-        'address': address_str,
-        'description': description
-    })
+    try:
+        streets_df = pd.read_csv(STREETS_FILE, encoding='utf-8')
+    except Exception as e:
+        print(f"Error loading CSV: {e}")
+        return
 
-final_df = pd.DataFrame(result_data)
+    descriptions_list = [item['opis'] for item in descriptions_data]
+    desc_cycle = cycle(descriptions_list)
 
-final_df.to_csv('data/1_2_generated_reports.csv', index=False, encoding='utf-8-sig')
+    target_count = 1000
+    streets_subset = streets_df.iloc[:target_count].copy()
 
-print("Done. File saved: 1_2_generated_reports.csv")
-print(final_df.head())
+    result_data = []
+
+    for index, row in streets_subset.iterrows():
+        description = next(desc_cycle)
+        address_str = create_address(row)
+
+        result_data.append({
+            'address': address_str,
+            'description': description
+        })
+
+    final_df = pd.DataFrame(result_data)
+
+    if SHUFFLE_DATA:
+        print("Shuffling data...")
+        final_df = final_df.sample(frac=1).reset_index(drop=True)
+
+    final_df.to_csv(OUTPUT_FILE, index=False, encoding='utf-8-sig')
+
+    print(f"Done. File saved: {OUTPUT_FILE}")
+    print(final_df.head())
+
+if __name__ == "__main__":
+    main()
