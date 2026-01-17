@@ -2,9 +2,106 @@
 <div class="log-events-list">
   @if (logEvents()) {
     @for (logEvent of logEvents(); track $index) {
-      <span>
-              {{ logEvent.data | json }}
-      </span>
+      <mat-divider/>
+      @switch (logEvent.type) {
+        @case ("RawReport") {
+          <div class="log-events-list__item">
+            <h3>Raw report:</h3>
+            <div>Report time: {{ logEvent.data.reportTime }}</div>
+            <div>Location: {{ logEvent.data.location }}</div>
+            <div>Description: {{ logEvent.data.description }}</div>
+          </div>
+        }
+        @case ("UnitsWithEstimatedTravelTime") {
+          <div class="log-events-list__item">
+            <h3>10 nearest units</h3>
+            <div>
+              @for (unitName of logEvent.data; track $index) {
+                {{ unitName }},
+              }
+            </div>
+          </div>
+        }
+        @case ("ProcessedUnits") {
+          <div class="log-events-list__item">
+            <h3>Estimated travel duration</h3>
+            @for (unit of logEvent.data; track $index) {
+              <div>
+                {{ unit.name }} - {{ unit.estimatedTravelDuration | duration }}
+              </div>
+            }
+          </div>
+        }
+        @case ("ProcessedReport") {
+          <div class="log-events-list__item">
+            <h3>Processed report:</h3>
+            <div>Over 2 casualties?:
+              @if (logEvent.data.isOverTwoCasualties) {
+                <mat-icon fontIcon="check"></mat-icon>
+              } @else {
+                <mat-icon fontIcon="close"></mat-icon>
+              }
+            </div>
+            <div>Hazmat?:
+              @if (logEvent.data.isHazmat) {
+                <mat-icon fontIcon="check"></mat-icon>
+              } @else {
+                <mat-icon fontIcon="close"></mat-icon>
+              }
+            </div>
+            <div>
+              Incident location category:
+              <span class="log-events-list__incident-location-category" matTooltip="A - Utility and residential buildings / B - Forests, crops, means of transport / C - Warehouse and industrial facilities">
+                {{ logEvent.data.incidentLocationCategory }}
+              </span>
+            </div>
+            <div>Fire?:
+              @if (logEvent.data.fire) {
+                <mat-icon fontIcon="check"></mat-icon>
+              } @else {
+                <mat-icon fontIcon="close"></mat-icon>
+              }
+            </div>
+            <div>Over second floor?:
+              @if (logEvent.data.overSecondFloor) {
+                <mat-icon fontIcon="check"></mat-icon>
+              } @else {
+                <mat-icon fontIcon="close"></mat-icon>
+              }
+            </div>
+          </div>
+        }
+        @case ("RequiredVehicleTypes") {
+          <div class="log-events-list__item">
+            <h3>Required vehicle types</h3>
+            <div>
+              @for (vt of logEvent.data; track $index) {
+                {{ vt }},
+              }
+            </div>
+          </div>
+        }
+        @case ("AdditionalUnitsWithEstimatedTravelTime") {
+          <div class="log-events-list__item">
+            <h3>Next 10 nearest units</h3>
+            <div>
+              @for (unitName of logEvent.data; track $index) {
+                {{ unitName }},
+              }
+            </div>
+          </div>
+        }
+        @case ("AdditionalProcessedUnits") {
+          <div class="log-events-list__item">
+            <h3>Estimated travel duration for next 10 units</h3>
+            @for (unit of logEvent.data; track $index) {
+              <div>
+                {{ unit.name }} - {{ unit.estimatedTravelDuration | duration }}
+              </div>
+            }
+          </div>
+        }
+      }
     }
   }
 </div>

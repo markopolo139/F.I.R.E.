@@ -53,13 +53,20 @@ export class ReportForm {
       location,
       description,
     });
-    // const payload = {
-    //   reportTime: new Date().toISOString(),
-    //   location: "ul. Kwiatowa 1, 00-001 Warszawa",
-    //   description: "Pożar w budynku mieszkalnym, 3 piętro. Widoczne zadymienie z okien.",
-    // };
-    //
-    // this.rawReport.emit(payload);
+  }
+
+  protected fillExample(): void {
+    const exampleDate = new Date(2026, 0, 10);
+
+    const exampleTime = new Date();
+    exampleTime.setHours(3, 33, 0, 0);
+
+    this.form.patchValue({
+      reportDate: exampleDate,
+      reportTime: exampleTime,
+      location: 'Grzebienisko Lipowa 8',
+      description: 'Pożar mieszkania na 4 piętrze'
+    });
   }
 
   private toLocalISOString(date: Date): string {

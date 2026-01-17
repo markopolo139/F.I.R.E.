@@ -1,5 +1,12 @@
 <header>
   <h1>F.I.R.E Demo dashboard!</h1>
+
+  <div class="timer-container" [class.active]="isProcessing()">
+    @if (isProcessing()) {
+      <mat-icon>timer</mat-icon>
+    }
+    <span class="time-value">{{ formattedTime() }}</span>
+  </div>
 </header>
 <main>
   <div class="left-column">
