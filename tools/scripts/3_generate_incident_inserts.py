@@ -126,7 +126,11 @@ def main():
                         deployed_vehicles = random.sample(available_vehicles, num_vehicles_to_deploy)
 
                         for v_id in deployed_vehicles:
-                            dep_delay = generate_random_departure_delay()
+                            if "JRG" in u_name:
+                                dep_delay = 120
+                            else:
+                                dep_delay = generate_random_departure_delay()
+
                             departure_time = alert_time + timedelta(seconds=dep_delay)
 
                             base_eta = unit_data['estimatedTravelDurationInSeconds']

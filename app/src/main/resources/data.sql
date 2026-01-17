@@ -61,7 +61,8 @@ INSERT INTO unit (id, name, location, latitude, longitude) VALUES
 (59, 'OSP Rzecin', 'Rzecin 9, 64-510 Rzecin', 52.7674831, 16.2965871),
 (60, 'OSP Samołęż', 'Samołęż 47, 64-510 Samołęż', 52.6925284, 16.4212363),
 (61, 'OSP Wartosław', 'Wartosław 76, 64-510 Wartosław', 52.7129371, 16.2857063),
-(62, 'OSP Wróblewo', 'Wróblewo 57, 64-510 Wróblewo', 52.6678839, 16.3084415);
+(62, 'OSP Wróblewo', 'Wróblewo 57, 64-510 Wróblewo', 52.6678839, 16.3084415),
+(63, 'JRG Szamotuły', 'Obornicka 10, 64-500 Szamotuły', 52.61435740424072, 16.586283832820122);
 
 -- Vehicles
 INSERT INTO vehicle (id, type, offroad_capability, unit_id) VALUES 
@@ -150,7 +151,13 @@ INSERT INTO vehicle (id, type, offroad_capability, unit_id) VALUES
 (86, 'GBA', 'URBAN', 59),
 (87, 'GLBM', 'CROSSROAD', 60),
 (88, 'GLM', 'URBAN', 61),
-(30, 'GLBM', 'URBAN', 62);
+(30, 'GLBM', 'URBAN', 62),
+(89, 'GBA', 'CROSSROAD', 63),
+(90, 'GBA', 'CROSSROAD', 63),
+(91, 'GCBA', 'CROSSROAD', 63),
+(92, 'SRt', 'CROSSROAD', 63),
+(93, 'SD', 'URBAN', 63),
+(94, 'SLRr', 'CROSSROAD', 63);
 
 -- Firefighters
 INSERT INTO firefighter (id, unit_id) VALUES 
@@ -1396,7 +1403,27 @@ INSERT INTO firefighter (id, unit_id) VALUES
 (1240, 62),
 (1241, 62),
 (1242, 62),
-(1243, 62);
+(1243, 62),
+(1244, 63),
+(1245, 63),
+(1246, 63),
+(1247, 63),
+(1248, 63),
+(1249, 63),
+(1250, 63),
+(1251, 63),
+(1252, 63),
+(1253, 63),
+(1254, 63),
+(1255, 63),
+(1256, 63),
+(1257, 63),
+(1258, 63),
+(1259, 63),
+(1260, 63),
+(1261, 63),
+(1262, 63),
+(1263, 63);
 
 -- Firefighter Trainings
 INSERT INTO firefighter_training_types (firefighter_id, training_type) VALUES 
@@ -2692,9 +2719,27 @@ INSERT INTO firefighter_training_types (firefighter_id, training_type) VALUES
 (1241, 'KPP'),
 (1242, 'KPP'),
 (1243, 'KPP'),
-(1243, 'KDR');
+(1244, 'KDR'),
+(1245, 'KPP'),
+(1246, 'KPP'),
+(1247, 'KDR'),
+(1248, 'KPP'),
+(1249, 'KPP'),
+(1250, 'KDR'),
+(1251, 'KPP'),
+(1252, 'KPP'),
+(1253, 'KDR'),
+(1254, 'KDR'),
+(1255, 'KPP'),
+(1256, 'KDR'),
+(1257, 'KPP'),
+(1258, 'KPP'),
+(1259, 'KDR'),
+(1260, 'KDR'),
+(1261, 'KPP'),
+(1262, 'KPP'),
+(1263, 'KPP');
 
--- Wygenerowane dane testowe (poprawiona nazwa tabeli)
 INSERT INTO incident (id, is_false_alarm) VALUES (1, false);
 INSERT INTO incident_deployment (id, incident_id, unit_id, alert_time) VALUES (1, 1, 3, '2026-01-13 02:36:59.464471');
 INSERT INTO incident_deployment_vehicles (id, incident_deployment_id, vehicle_id, arrival_time, departure_time) VALUES (1, 1, 6, '2026-01-13 02:59:34.464471', '2026-01-13 02:42:08.464471');
