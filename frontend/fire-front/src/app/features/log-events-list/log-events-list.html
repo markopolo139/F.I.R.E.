@@ -49,9 +49,12 @@
                 <mat-icon fontIcon="close"></mat-icon>
               }
             </div>
-            <div
-              matTooltip="A - Utility and residential buildings / B - Forests, crops, means of transport / C - Warehouse and industrial facilities">
-              Incident location category: {{ logEvent.data.incidentLocationCategory }}</div>
+            <div>
+              Incident location category:
+              <span class="log-events-list__incident-location-category" matTooltip="A - Utility and residential buildings / B - Forests, crops, means of transport / C - Warehouse and industrial facilities">
+                {{ logEvent.data.incidentLocationCategory }}
+              </span>
+            </div>
             <div>Fire?:
               @if (logEvent.data.fire) {
                 <mat-icon fontIcon="check"></mat-icon>
