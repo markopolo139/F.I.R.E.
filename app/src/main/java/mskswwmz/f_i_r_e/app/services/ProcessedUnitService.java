@@ -4,7 +4,6 @@ import lombok.AccessLevel;
 import lombok.AllArgsConstructor;
 import lombok.experimental.FieldDefaults;
 import lombok.val;
-import mskswwmz.f_i_r_e.businness.value.ProcessedUnit;
 import org.springframework.stereotype.Service;
 
 import java.time.Duration;
@@ -13,6 +12,7 @@ import java.util.Map;
 
 import mskswwmz.f_i_r_e.app.entities.AppUnit;
 import mskswwmz.f_i_r_e.app.services.repositories.UnitStatisticsRepository;
+import mskswwmz.f_i_r_e.businness.value.ProcessedUnit;
 
 @Service
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)

@@ -7,5 +7,5 @@ import mskswwmz.f_i_r_e.app.entities.AppIncidentDeployment;
 
 public interface IncidentDeploymentRepository {
     List<AppIncidentDeployment> getByUnitId(Integer unitId);
-    List<AppIncidentDeployment> getAllWithUnitStatistics();
+    List<AppIncidentDeployment> getAllWithUnitStatisticsForCalculatingStatistics();
 }

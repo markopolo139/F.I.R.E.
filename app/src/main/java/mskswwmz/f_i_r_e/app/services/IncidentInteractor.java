@@ -25,7 +25,7 @@ public class IncidentInteractor {
     }
 
     public void calculateAllUnitsDispatchEstimations() {
-        val incidentDeployments = incidentDeploymentRepository.getAllWithUnitStatistics().stream()
+        val incidentDeployments = incidentDeploymentRepository.getAllWithUnitStatisticsForCalculatingStatistics().stream()
                 .map(IncidentDeployment.class::cast).toList();
 
         val businessResult = incidentService.calculateAllUnitsDispatchEstimations(incidentDeployments).stream()

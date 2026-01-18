@@ -7,6 +7,6 @@ import mskswwmz.f_i_r_e.businness.value.UnitExplanation;
 import mskswwmz.f_i_r_e.businness.value.VehicleType;
 
 public record ProcessedUnitModel(
-        UnitModel unit, long estimatedTravelDurationInSeconds, UnitStatistics statistics, List<VehicleType> vehicleTypes,
-        UnitExplanation explanation
+        UnitModel unit, VehicleType selectedVehicle, long estimatedTravelDurationInSeconds, UnitStatistics statistics,
+        List<VehicleType> vehicleTypes, UnitExplanation explanation
 ) { }
