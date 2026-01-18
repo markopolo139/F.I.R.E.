@@ -25,7 +25,11 @@
           <h3 class="unit__vehicle__type">
             {{ cvt }}
           </h3>
-          <button matButton="filled">Deploy!</button>
+          @if (cvt == unit().selectedVehicle) {
+            <button matButton="filled">Deploy!</button>
+          } @else {
+            <button matButton="outlined">Deploy!</button>
+          }
         </div>
       }
       @for (ovt of otherVehicleTypes(); track $index) {

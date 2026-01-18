@@ -4,6 +4,7 @@ import {UnitExplanation} from './UnitExplanation';
 
 export type ProcessedUnit = {
   unit: Unit;
+  selectedVehicle: VehicleType;
   estimatedTravelDurationInSeconds: number;
   statistics: UnitStatistics;
   vehicleTypes: VehicleType[];
