@@ -32,6 +32,7 @@ public class ModelMapper {
 
         return new ProcessedUnitModel(
                 unitModel,
+                rankingUnit.selectedVehicle(),
                 processedUnit.estimatedTravelDuration().toSeconds(),
                 processedUnit.unitStatistics(),
                 vehicleTypes,
