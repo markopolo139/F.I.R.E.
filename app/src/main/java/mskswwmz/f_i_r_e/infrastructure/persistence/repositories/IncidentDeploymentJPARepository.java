@@ -15,11 +15,6 @@ public interface IncidentDeploymentJPARepository extends JpaRepository<IncidentD
     @Query("SELECT d FROM IncidentDeploymentEntity d " +
             "LEFT JOIN FETCH d.deployedVehicles v " +
             "LEFT JOIN FETCH d.unit u " +
-            "LEFT JOIN FETCH v.vehicle vh " +
-            "LEFT JOIN FETCH v.firefighters vf " +
-            "LEFT JOIN FETCH u.firefighters f " +
-            "LEFT JOIN FETCH u.vehicles uv " +
-            "LEFT JOIN FETCH u.incidentHistory ih " +
-            "LEFT JOIN FETCH d.incident i ")
+            "LEFT JOIN FETCH v.vehicle vh ")
     List<IncidentDeploymentEntity> findAllWithUnitStatistics();
 }

@@ -231,6 +231,32 @@ public class EntityConverter {
         return incidentDeploymentFromEntity(entity, true, true);
     }
 
+    AppIncidentDeployment incidentDeploymentFromEntityForStatistics(IncidentDeploymentEntity entity) {
+        AppIncidentDeployment incidentDeployment = incidentDeploymentFromEntity(entity, false, false);
+
+        if (entity.getUnit() != null) {
+            UnitEntity unit = entity.getUnit();
+            AppUnit appUnit = new AppUnit(
+                    unit.getId(),
+                    unit.getName(),
+                    unit.getLocation(),
+                    unit.getLatitude(),
+                    unit.getLongitude(),
+                    new ArrayList<>(),
+                    new ArrayList<>(),
+                    new ArrayList<>()
+            );
+
+            if (unit.getStatistics() != null) {
+                appUnit.setStatistics(unitStatisticsFromEntity(unit.getStatistics()));
+            }
+
+            incidentDeployment.setUnit(appUnit);
+        }
+
+        return incidentDeployment;
+    }
+
     AppIncidentDeployment incidentDeploymentFromEntity(IncidentDeploymentEntity entity, boolean convertIncident, boolean convertUnit) {
         AppIncidentDeployment deployment = new AppIncidentDeployment(
                 entity.getId(),

@@ -33,7 +33,7 @@ public class IncidentDeploymentVehicleEntity extends BaseEntity {
     @Setter
     IncidentDeploymentEntity incidentDeployment;
 
-    @ManyToOne(fetch = FetchType.LAZY)
+    @ManyToOne(fetch = FetchType.EAGER)
     @JoinColumn(name = "vehicle_id")
     VehicleEntity vehicle;
 
@@ -44,7 +44,7 @@ public class IncidentDeploymentVehicleEntity extends BaseEntity {
     @Column(name = "arrival_time")
     LocalDateTime arrivalTime;
 
-    @ManyToMany
+    @ManyToMany(fetch = FetchType.EAGER)
     @JoinTable(
             name = "incident_deployment_vehicle_firefighters", joinColumns = @JoinColumn(name = "incident_deployment_vehicle_id"),
             inverseJoinColumns = @JoinColumn(name = "firefighter_id")

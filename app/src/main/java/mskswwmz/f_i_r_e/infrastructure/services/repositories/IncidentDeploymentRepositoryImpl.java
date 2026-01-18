@@ -25,8 +25,8 @@ public class IncidentDeploymentRepositoryImpl implements IncidentDeploymentRepos
     }
 
     @Override
-    public List<AppIncidentDeployment> getAllWithUnitStatistics() {
+    public List<AppIncidentDeployment> getAllWithUnitStatisticsForCalculatingStatistics() {
         val deployments = incidentDeploymentJPARepository.findAllWithUnitStatistics();
-        return deployments.stream().map(EntityConverter::incidentDeploymentFromEntity).toList();
+        return deployments.stream().map(EntityConverter::incidentDeploymentFromEntityForStatistics).toList();
     }
 }

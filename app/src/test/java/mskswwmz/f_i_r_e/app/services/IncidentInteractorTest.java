@@ -57,14 +57,14 @@ class IncidentInteractorTest {
     void testCalculateAllUnitsDispatchEstimations_AlgorithmFinishedWithoutErrors() {
         val businessUnits = UnitMock.getMockedUnits().stream().map(Unit.class::cast).collect(Collectors.toSet());
 
-        when(incidentDeploymentRepository.getAllWithUnitStatistics())
+        when(incidentDeploymentRepository.getAllWithUnitStatisticsForCalculatingStatistics())
                 .thenReturn(incidentDeployments.stream().toList());
 
         when(incidentService.calculateAllUnitsDispatchEstimations(anyList())).thenReturn(businessUnits);
 
         incidentInteractor.calculateAllUnitsDispatchEstimations();
 
-        verify(incidentDeploymentRepository, times(1)).getAllWithUnitStatistics();
+        verify(incidentDeploymentRepository, times(1)).getAllWithUnitStatisticsForCalculatingStatistics();
         verify(incidentService, times(1)).calculateAllUnitsDispatchEstimations(anyList());
         verify(unitRepository, times(1)).saveAll(
                 argThat(it -> new HashSet<>(it).containsAll(UnitMock.getMockedUnits()))
