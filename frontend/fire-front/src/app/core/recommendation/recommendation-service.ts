@@ -97,102 +97,63 @@ export class RecommendationService {
   }
 
   private deconstructLogData(json: any): void {
-    const logEvent = json.message;
+    const logType = json.message;
     const currentLogEvents = this.logEventsSubject.getValue();
-    switch (logEvent) {
-      case 'Raw Report':
-        console.log(json.rawReport);
+    let eventData: any;
+    let type: LogEvent['type'] | null = null;
 
-        this.logEventsSubject.next([
-          ...currentLogEvents,
-          {
-            type: "RawReport",
-            data: json.rawReport
-          }
-        ]);
+    switch (logType) {
+      case 'Raw Report':
+        type = "RawReport";
+        eventData = json.rawReport;
         break;
 
       case 'Units With Estimated Travel Time':
-        const units = json.units.map((unit: any) => unit.name);
-        console.log(units);
-
-        this.logEventsSubject.next([
-          ...currentLogEvents,
-          {
-            type: "UnitsWithEstimatedTravelTime",
-            data: units
-          }
-        ]);
+        type = "UnitsWithEstimatedTravelTime";
+        eventData = json.units.map((unit: any) => unit.name);
         break;
 
       case 'Processed Units':
-        const processedUnits: any[] = json.processedUnits;
-        const unitsWithTimes = processedUnits.map((pu: any) => ({
+        type = "ProcessedUnits";
+        eventData = json.processedUnits.map((pu: any) => ({
           name: pu.unit.name,
           estimatedTravelDuration: pu.estimatedTravelDuration
         }));
-        console.log(unitsWithTimes);
-
-        this.logEventsSubject.next([
-          ...currentLogEvents,
-          {
-            type: "ProcessedUnits",
-            data: unitsWithTimes
-          }
-        ]);
         break;
 
       case 'Processed Report':
-        console.log(json.processedReport.classificationResult);
-        this.logEventsSubject.next([
-          ...currentLogEvents,
-          {
-            type: "ProcessedReport",
-            data: json.processedReport.classificationResult
-          }
-        ]);
+        type = "ProcessedReport";
+        eventData = json.processedReport.classificationResult;
         break;
 
       case 'Required Vehicle Types':
-        console.log(json.requiredVehicleTypes);
-        this.logEventsSubject.next([
-          ...currentLogEvents,
-          {
-            type: "RequiredVehicleTypes",
-            data: json.requiredVehicleTypes
-          }
-        ]);
+        type = "RequiredVehicleTypes";
+        eventData = json.requiredVehicleTypes;
         break;
 
       case 'Additional Units With Estimated Travel Time':
-        const additionalUnits = json.units.map((unit: any) => unit.name);
-        console.log(additionalUnits);
-
-        this.logEventsSubject.next([
-          ...currentLogEvents,
-          {
-            type: "AdditionalUnitsWithEstimatedTravelTime",
-            data: additionalUnits
-          }
-        ]);
+        type = "AdditionalUnitsWithEstimatedTravelTime";
+        eventData = json.units.map((unit: any) => unit.name);
         break;
 
       case 'Additional Processed Units':
-        const additionalProcessedUnits: any[] = json.processedUnits;
-        const additionalUnitsWithTimes = additionalProcessedUnits.map((pu: any) => ({
+        type = "AdditionalProcessedUnits";
+        eventData = json.processedUnits.map((pu: any) => ({
           name: pu.unit.name,
           estimatedTravelDuration: pu.estimatedTravelDuration
         }));
-        console.log(additionalUnitsWithTimes);
-
-        this.logEventsSubject.next([
-          ...currentLogEvents,
-          {
-            type: "AdditionalProcessedUnits",
-            data: additionalUnitsWithTimes
-          }
-        ]);
         break;
+    }
+
+    if (type) {
+      this.logEventsSubject.next([
+        ...currentLogEvents,
+        {
+          type,
+          data: eventData,
+          timestamp: new Date()
+        }
+      ]);
     }
   }
 

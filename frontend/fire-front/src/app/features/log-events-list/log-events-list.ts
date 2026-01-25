@@ -4,6 +4,7 @@ import {DurationPipe} from '../../shared/duration-pipe';
 import {MatIcon} from '@angular/material/icon';
 import {MatTooltip} from '@angular/material/tooltip';
 import {MatDivider} from '@angular/material/list';
+import {DatePipe} from '@angular/common';
 
 @Component({
   selector: 'ff-log-events-list',
@@ -11,7 +12,8 @@ import {MatDivider} from '@angular/material/list';
     DurationPipe,
     MatIcon,
     MatTooltip,
-    MatDivider
+    MatDivider,
+    DatePipe
   ],
   templateUrl: './log-events-list.html',
   styleUrl: './log-events-list.scss',

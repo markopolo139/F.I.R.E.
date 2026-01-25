@@ -3,6 +3,7 @@
   @if (logEvents()) {
     @for (logEvent of logEvents(); track $index) {
       <mat-divider/>
+      <span class="log-events-list__timestamp">[{{ logEvent.timestamp | date:'dd.MM.yyyy HH:mm:ss' }}]</span>
       @switch (logEvent.type) {
         @case ("RawReport") {
           <div class="log-events-list__item">
